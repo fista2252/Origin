@@ -1,0 +1,471 @@
+{
+ "args": {
+  "seeds": 3,
+  "reg_steps": 3000,
+  "diff_steps": 8000,
+  "samples": 10,
+  "quick": false,
+  "zoo": 2,
+  "head": "mlp",
+  "kinds": "reg",
+  "arms": "A2,B,C_shuf,C_rand,C_perm,D",
+  "out": "results_rep/mlp_z2"
+ },
+ "meta": {
+  "reg/A2/0": {
+   "train_s": 33.28902626037598,
+   "params": 1863201
+  },
+  "reg/A2/1": {
+   "train_s": 33.88611674308777,
+   "params": 1863201
+  },
+  "reg/A2/2": {
+   "train_s": 33.561477184295654,
+   "params": 1863201
+  },
+  "reg/B/0": {
+   "train_s": 29.245866060256958,
+   "params": 1863201
+  },
+  "reg/B/1": {
+   "train_s": 29.25359869003296,
+   "params": 1863201
+  },
+  "reg/B/2": {
+   "train_s": 31.375138998031616,
+   "params": 1863201
+  },
+  "reg/C_shuf/0": {
+   "train_s": 33.98069453239441,
+   "params": 1863201
+  },
+  "reg/C_shuf/1": {
+   "train_s": 35.39677453041077,
+   "params": 1863201
+  },
+  "reg/C_shuf/2": {
+   "train_s": 34.59537482261658,
+   "params": 1863201
+  },
+  "reg/C_rand/0": {
+   "train_s": 37.654841899871826,
+   "params": 1863201
+  },
+  "reg/C_rand/1": {
+   "train_s": 35.50840163230896,
+   "params": 1863201
+  },
+  "reg/C_rand/2": {
+   "train_s": 27.47187328338623,
+   "params": 1863201
+  },
+  "reg/C_perm/0": {
+   "train_s": 26.35026264190674,
+   "params": 1863201
+  },
+  "reg/C_perm/1": {
+   "train_s": 32.421494483947754,
+   "params": 1863201
+  },
+  "reg/C_perm/2": {
+   "train_s": 36.126840114593506,
+   "params": 1863201
+  },
+  "reg/D/0": {
+   "train_s": 34.21359872817993,
+   "params": 1863201
+  },
+  "reg/D/1": {
+   "train_s": 35.762489318847656,
+   "params": 1863201
+  },
+  "reg/D/2": {
+   "train_s": 35.58880424499512,
+   "params": 1863201
+  }
+ },
+ "novelty": [
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 0,
+   "task": "red_square",
+   "ratio": 0.7035550475120544
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 0,
+   "task": "green_circle",
+   "ratio": 0.70090651512146
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 0,
+   "task": "blue_triangle",
+   "ratio": 0.7374482750892639
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 1,
+   "task": "red_square",
+   "ratio": 0.7070854306221008
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 1,
+   "task": "green_circle",
+   "ratio": 0.6987179517745972
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 1,
+   "task": "blue_triangle",
+   "ratio": 0.7337943315505981
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 2,
+   "task": "red_square",
+   "ratio": 0.7045423984527588
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 2,
+   "task": "green_circle",
+   "ratio": 0.7042297720909119
+  },
+  {
+   "kind": "reg",
+   "arm": "A2",
+   "seed": 2,
+   "task": "blue_triangle",
+   "ratio": 0.7314767837524414
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 0,
+   "task": "red_square",
+   "ratio": 0.7291232347488403
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 0,
+   "task": "green_circle",
+   "ratio": 0.7516803741455078
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 0,
+   "task": "blue_triangle",
+   "ratio": 0.7643038630485535
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 1,
+   "task": "red_square",
+   "ratio": 0.7318246364593506
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 1,
+   "task": "green_circle",
+   "ratio": 0.7340784072875977
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 1,
+   "task": "blue_triangle",
+   "ratio": 0.7634596824645996
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 2,
+   "task": "red_square",
+   "ratio": 0.7226381897926331
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 2,
+   "task": "green_circle",
+   "ratio": 0.7441376447677612
+  },
+  {
+   "kind": "reg",
+   "arm": "B",
+   "seed": 2,
+   "task": "blue_triangle",
+   "ratio": 0.7629324793815613
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 0,
+   "task": "red_square",
+   "ratio": 0.7335183024406433
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 0,
+   "task": "green_circle",
+   "ratio": 0.7289503216743469
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 0,
+   "task": "blue_triangle",
+   "ratio": 0.732596218585968
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 1,
+   "task": "red_square",
+   "ratio": 0.7332716584205627
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 1,
+   "task": "green_circle",
+   "ratio": 0.7152665853500366
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 1,
+   "task": "blue_triangle",
+   "ratio": 0.7323474287986755
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 2,
+   "task": "red_square",
+   "ratio": 0.7190325260162354
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 2,
+   "task": "green_circle",
+   "ratio": 0.7219172716140747
+  },
+  {
+   "kind": "reg",
+   "arm": "C_shuf",
+   "seed": 2,
+   "task": "blue_triangle",
+   "ratio": 0.7385576963424683
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 0,
+   "task": "red_square",
+   "ratio": 0.714495837688446
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 0,
+   "task": "green_circle",
+   "ratio": 0.7118717432022095
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 0,
+   "task": "blue_triangle",
+   "ratio": 0.7228006720542908
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 1,
+   "task": "red_square",
+   "ratio": 0.7195189595222473
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 1,
+   "task": "green_circle",
+   "ratio": 0.6998698711395264
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 1,
+   "task": "blue_triangle",
+   "ratio": 0.7246275544166565
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 2,
+   "task": "red_square",
+   "ratio": 0.7082826495170593
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 2,
+   "task": "green_circle",
+   "ratio": 0.7103731036186218
+  },
+  {
+   "kind": "reg",
+   "arm": "C_rand",
+   "seed": 2,
+   "task": "blue_triangle",
+   "ratio": 0.7343530654907227
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 0,
+   "task": "red_square",
+   "ratio": 0.7131266593933105
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 0,
+   "task": "green_circle",
+   "ratio": 0.7452818751335144
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 0,
+   "task": "blue_triangle",
+   "ratio": 0.7780200242996216
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 1,
+   "task": "red_square",
+   "ratio": 0.7313441038131714
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 1,
+   "task": "green_circle",
+   "ratio": 0.7238094806671143
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 1,
+   "task": "blue_triangle",
+   "ratio": 0.7722287774085999
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 2,
+   "task": "red_square",
+   "ratio": 0.7311407923698425
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 2,
+   "task": "green_circle",
+   "ratio": 0.7300209403038025
+  },
+  {
+   "kind": "reg",
+   "arm": "C_perm",
+   "seed": 2,
+   "task": "blue_triangle",
+   "ratio": 0.7750730514526367
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 0,
+   "task": "red_square",
+   "ratio": 0.6962117552757263
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 0,
+   "task": "green_circle",
+   "ratio": 0.7220812439918518
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 0,
+   "task": "blue_triangle",
+   "ratio": 0.7420902252197266
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 1,
+   "task": "red_square",
+   "ratio": 0.7007520198822021
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 1,
+   "task": "green_circle",
+   "ratio": 0.717740535736084
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 1,
+   "task": "blue_triangle",
+   "ratio": 0.7344768047332764
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 2,
+   "task": "red_square",
+   "ratio": 0.691331148147583
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 2,
+   "task": "green_circle",
+   "ratio": 0.7250499725341797
+  },
+  {
+   "kind": "reg",
+   "arm": "D",
+   "seed": 2,
+   "task": "blue_triangle",
+   "ratio": 0.7361844182014465
+  }
+ ],
+ "nn_scale": 30.228412628173828,
+ "zoo_time": 10.830239295959473,
+ "nparam": 545
+}

@@ -1,0 +1,19 @@
+{
+ "args": {
+  "seeds": 5,
+  "reg_steps": 3000,
+  "diff_steps": 8000,
+  "samples": 10,
+  "quick": false,
+  "zoo": 6,
+  "head": "mlp",
+  "kinds": "",
+  "arms": "",
+  "out": "results_rep/ridge_mlp_z6"
+ },
+ "meta": {},
+ "novelty": [],
+ "nn_scale": 30.18902015686035,
+ "zoo_time": 8.910755634307861,
+ "nparam": 545
+}

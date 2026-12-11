@@ -1,0 +1,512 @@
+{
+  "source": [
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1000,
+      "lineage": "1000"
+    },
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1001,
+      "lineage": "1001"
+    },
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1002,
+      "lineage": "1002"
+    },
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1003,
+      "lineage": "1003"
+    },
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1004,
+      "lineage": "1004"
+    },
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1005,
+      "lineage": "1005"
+    },
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1006,
+      "lineage": "1006"
+    },
+    {
+      "family": 0,
+      "a": 0.0,
+      "seed": 1007,
+      "lineage": "1007"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1008,
+      "lineage": "1008"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1009,
+      "lineage": "1009"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1010,
+      "lineage": "1010"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1011,
+      "lineage": "1011"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1012,
+      "lineage": "1012"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1013,
+      "lineage": "1013"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1014,
+      "lineage": "1014"
+    },
+    {
+      "family": 0,
+      "a": 0.2,
+      "seed": 1015,
+      "lineage": "1015"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1016,
+      "lineage": "1016"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1017,
+      "lineage": "1017"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1018,
+      "lineage": "1018"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1019,
+      "lineage": "1019"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1020,
+      "lineage": "1020"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1021,
+      "lineage": "1021"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1022,
+      "lineage": "1022"
+    },
+    {
+      "family": 0,
+      "a": 0.4,
+      "seed": 1023,
+      "lineage": "1023"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1024,
+      "lineage": "1024"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1025,
+      "lineage": "1025"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1026,
+      "lineage": "1026"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1027,
+      "lineage": "1027"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1028,
+      "lineage": "1028"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1029,
+      "lineage": "1029"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1030,
+      "lineage": "1030"
+    },
+    {
+      "family": 0,
+      "a": 0.6,
+      "seed": 1031,
+      "lineage": "1031"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1032,
+      "lineage": "1032"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1033,
+      "lineage": "1033"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1034,
+      "lineage": "1034"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1035,
+      "lineage": "1035"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1036,
+      "lineage": "1036"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1037,
+      "lineage": "1037"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1038,
+      "lineage": "1038"
+    },
+    {
+      "family": 0,
+      "a": 0.8,
+      "seed": 1039,
+      "lineage": "1039"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1040,
+      "lineage": "1040"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1041,
+      "lineage": "1041"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1042,
+      "lineage": "1042"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1043,
+      "lineage": "1043"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1044,
+      "lineage": "1044"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1045,
+      "lineage": "1045"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1046,
+      "lineage": "1046"
+    },
+    {
+      "family": 0,
+      "a": 1.0,
+      "seed": 1047,
+      "lineage": "1047"
+    }
+  ],
+  "auxiliary": [
+    {
+      "family": 1,
+      "a": 0.5,
+      "seed": 2000,
+      "lineage": "2000"
+    },
+    {
+      "family": 1,
+      "a": 0.5,
+      "seed": 2001,
+      "lineage": "2001"
+    },
+    {
+      "family": 1,
+      "a": 0.5,
+      "seed": 2002,
+      "lineage": "2002"
+    },
+    {
+      "family": 1,
+      "a": 0.5,
+      "seed": 2003,
+      "lineage": "2003"
+    },
+    {
+      "family": 1,
+      "a": 0.5,
+      "seed": 2004,
+      "lineage": "2004"
+    },
+    {
+      "family": 1,
+      "a": 0.5,
+      "seed": 2005,
+      "lineage": "2005"
+    },
+    {
+      "family": 2,
+      "a": 0.5,
+      "seed": 3000,
+      "lineage": "3000"
+    },
+    {
+      "family": 2,
+      "a": 0.5,
+      "seed": 3001,
+      "lineage": "3001"
+    },
+    {
+      "family": 2,
+      "a": 0.5,
+      "seed": 3002,
+      "lineage": "3002"
+    },
+    {
+      "family": 2,
+      "a": 0.5,
+      "seed": 3003,
+      "lineage": "3003"
+    },
+    {
+      "family": 2,
+      "a": 0.5,
+      "seed": 3004,
+      "lineage": "3004"
+    },
+    {
+      "family": 3,
+      "a": 0.5,
+      "seed": 4000,
+      "lineage": "4000"
+    },
+    {
+      "family": 3,
+      "a": 0.5,
+      "seed": 4001,
+      "lineage": "4001"
+    },
+    {
+      "family": 3,
+      "a": 0.5,
+      "seed": 4002,
+      "lineage": "4002"
+    },
+    {
+      "family": 3,
+      "a": 0.5,
+      "seed": 4003,
+      "lineage": "4003"
+    },
+    {
+      "family": 3,
+      "a": 0.5,
+      "seed": 4004,
+      "lineage": "4004"
+    }
+  ],
+  "reference": [
+    {
+      "family": 0,
+      "a": 0.1,
+      "seed": 5000,
+      "lineage": "5000"
+    },
+    {
+      "family": 0,
+      "a": 0.1,
+      "seed": 5001,
+      "lineage": "5001"
+    },
+    {
+      "family": 0,
+      "a": 0.1,
+      "seed": 5002,
+      "lineage": "5002"
+    },
+    {
+      "family": 0,
+      "a": 0.1,
+      "seed": 5003,
+      "lineage": "5003"
+    },
+    {
+      "family": 0,
+      "a": 0.7,
+      "seed": 5004,
+      "lineage": "5004"
+    },
+    {
+      "family": 0,
+      "a": 0.7,
+      "seed": 5005,
+      "lineage": "5005"
+    },
+    {
+      "family": 0,
+      "a": 0.7,
+      "seed": 5006,
+      "lineage": "5006"
+    },
+    {
+      "family": 0,
+      "a": 0.7,
+      "seed": 5007,
+      "lineage": "5007"
+    },
+    {
+      "family": 0,
+      "a": 0.3,
+      "seed": 5008,
+      "lineage": "5008"
+    },
+    {
+      "family": 0,
+      "a": 0.3,
+      "seed": 5009,
+      "lineage": "5009"
+    },
+    {
+      "family": 0,
+      "a": 0.3,
+      "seed": 5010,
+      "lineage": "5010"
+    },
+    {
+      "family": 0,
+      "a": 0.3,
+      "seed": 5011,
+      "lineage": "5011"
+    },
+    {
+      "family": 0,
+      "a": 0.5,
+      "seed": 5012,
+      "lineage": "5012"
+    },
+    {
+      "family": 0,
+      "a": 0.5,
+      "seed": 5013,
+      "lineage": "5013"
+    },
+    {
+      "family": 0,
+      "a": 0.5,
+      "seed": 5014,
+      "lineage": "5014"
+    },
+    {
+      "family": 0,
+      "a": 0.5,
+      "seed": 5015,
+      "lineage": "5015"
+    },
+    {
+      "family": 0,
+      "a": 0.9,
+      "seed": 5016,
+      "lineage": "5016"
+    },
+    {
+      "family": 0,
+      "a": 0.9,
+      "seed": 5017,
+      "lineage": "5017"
+    },
+    {
+      "family": 0,
+      "a": 0.9,
+      "seed": 5018,
+      "lineage": "5018"
+    },
+    {
+      "family": 0,
+      "a": 0.9,
+      "seed": 5019,
+      "lineage": "5019"
+    }
+  ]
+}

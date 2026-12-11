@@ -1,0 +1,52 @@
+{
+  "source_archives": [
+    {
+      "experiment": "01_gpu_weight_generation",
+      "source_archive": "ORIGIN_archive_2026-12-11.zip",
+      "archive_sha256": "12b80b3fac5daa22df3e1ae5b0b68c48f25cac0c52233ca2d0567695339c6584",
+      "retained_files": 99
+    },
+    {
+      "experiment": "02_cpu_graph_flow",
+      "source_archive": "ORIGIN_Research_Prototype.zip",
+      "archive_sha256": "0c2caf98b6eff7e68cc4dd610c34263fd38d36ca90dd2b1dd093b015bcf4035b",
+      "retained_files": 20
+    },
+    {
+      "experiment": "03_composer",
+      "source_archive": "ORIGIN_Composer_Pilot.zip",
+      "archive_sha256": "b54f09da5c47a85c4af0f665d2b41062d0987d35878f39450b3d49f09b81cb04",
+      "retained_files": 6
+    },
+    {
+      "experiment": "04_vision",
+      "source_archive": "ORIGIN_Vision_Pilot.zip",
+      "archive_sha256": "1c95f50a087dd0534d3824d35afab0e9be79f247095c6ef202bbfe1b743b11d5",
+      "retained_files": 7
+    },
+    {
+      "experiment": "05_moe",
+      "source_archive": "ORIGIN_MoE_Pilot.zip",
+      "archive_sha256": "40b8023d1fdc5df317147c98a24c9c4ce856de23fc4b3cfde290327b661567a2",
+      "retained_files": 5
+    },
+    {
+      "experiment": "06_stitch",
+      "source_archive": "ORIGIN_Stitch_Pilot.zip",
+      "archive_sha256": "c0b654421e77c26e4c9e971d6faa3fa67fd5c3e528c2ab3cda2a74e03b14e63a",
+      "retained_files": 7
+    },
+    {
+      "experiment": "07_deep_stitch",
+      "source_archive": "ORIGIN_DeepStitch_Pilot.zip",
+      "archive_sha256": "65583448284dbe0b7bd128ff3d5abf00af3e2e0d4df4cf755c94e951fc0259ab",
+      "retained_files": 13
+    }
+  ],
+  "excluded_original_entries": {
+    "internal planning, duplicate reports, diagnostics": 10,
+    "execution logs / tracebacks": 101,
+    "generated checkpoints / binary arrays": 148
+  },
+  "notes": "Source code and numerical result files copied without changes. Markdown reports edited for publication; duplicate and internal documents omitted. No license selected. Binary checkpoints can be regenerated; original archives should be retained separately."
+}

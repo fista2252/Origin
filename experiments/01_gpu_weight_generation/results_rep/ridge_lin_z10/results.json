@@ -1,0 +1,19 @@
+{
+ "args": {
+  "seeds": 5,
+  "reg_steps": 3000,
+  "diff_steps": 8000,
+  "samples": 10,
+  "quick": false,
+  "zoo": 10,
+  "head": "linear",
+  "kinds": "",
+  "arms": "",
+  "out": "results_rep/ridge_lin_z10"
+ },
+ "meta": {},
+ "novelty": [],
+ "nn_scale": 5.13832950592041,
+ "zoo_time": 3.1361005306243896,
+ "nparam": 33
+}

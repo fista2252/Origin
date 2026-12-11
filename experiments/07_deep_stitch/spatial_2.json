@@ -1,0 +1,1085 @@
+{
+  "seconds": 8.645793178000531,
+  "rows": [
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9511111378669739,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.948888897895813,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.897777795791626,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9133333563804626,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.7755555510520935,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8244444727897644,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9599999785423279,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9622222185134888,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.902222216129303,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9155555367469788,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8333333134651184,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8377777934074402,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9444444179534912,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9555555582046509,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9155555367469788,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9399999976158142,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8533333539962769,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8533333539962769,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.95333331823349,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9555555582046509,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9333333373069763,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9422222375869751,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8888888955116272,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8666666746139526,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9288889169692993,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9333333373069763,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9044444561004639,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.8933333158493042,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8088889122009277,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8866666555404663,
+      "params": 2180
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9266666769981384,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9399999976158142,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.8911111354827881,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.8955555558204651,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8577777743339539,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 0,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8755555748939514,
+      "params": 1744
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9333333373069763,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9444444179534912,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.902222216129303,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9311110973358154,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8422222137451172,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8933333158493042,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9266666769981384,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9444444179534912,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.897777795791626,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9244444370269775,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.7644444704055786,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 0,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.7822222113609314,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.8755555748939514,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9377777576446533,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9355555772781372,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9555555582046509,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8644444346427917,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.9111111164093018,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.8688889145851135,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9355555772781372,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9466666579246521,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9511111378669739,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8355555534362793,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 1,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8333333134651184,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.8377777934074402,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9133333563804626,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.7644444704055786,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.8666666746139526,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8822222352027893,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.9355555772781372,
+      "params": 2172
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.7888888716697693,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9111111164093018,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.7622222304344177,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.851111114025116,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8777777552604675,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 1,
+      "source_task": 2,
+      "target_arch": 2,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8822222352027893,
+      "params": 2896
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.9444444179534912,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.95333331823349,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9244444370269775,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9088888764381409,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.9111111164093018,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.9111111164093018,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.948888897895813,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.948888897895813,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9044444561004639,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9155555367469788,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.846666693687439,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 0,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8777777552604675,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.8355555534362793,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9266666769981384,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9133333563804626,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9399999976158142,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.8244444727897644,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.902222216129303,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.8911111354827881,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.9444444179534912,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.9355555772781372,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.9511111378669739,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.7133333086967468,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 1,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.851111114025116,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.7866666913032532,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.8666666746139526,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.8111110925674438,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.8844444155693054,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.800000011920929,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 0,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8799999952316284,
+      "params": 1740
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "uniform",
+      "accuracy": 0.695555567741394,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 0,
+      "method": "real",
+      "accuracy": 0.8355555534362793,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "uniform",
+      "accuracy": 0.8155555725097656,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 1,
+      "method": "real",
+      "accuracy": 0.8622221946716309,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "uniform",
+      "accuracy": 0.804444432258606,
+      "params": 2900
+    },
+    {
+      "zoo": 2,
+      "source_arch": 2,
+      "source_task": 2,
+      "target_arch": 1,
+      "target_task": 2,
+      "method": "real",
+      "accuracy": 0.8355555534362793,
+      "params": 2900
+    }
+  ]
+}
