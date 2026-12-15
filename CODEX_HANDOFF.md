@@ -124,3 +124,11 @@ See [audits/H1_PRIOR_ART_MODELZOO_READINESS_2026-12-16.md](audits/H1_PRIOR_ART_M
 | Branch | Commit | Evidence / decision |
 |---|---|---|
 | research/h1-prior-art-modelzoo-audit | pending final verification | 16 Dec: prior-art correction; public ModelZoos/SANE artifacts identified; no training scores; strict H1 gap narrowed and next reproduction specified |
+
+
+## 2026-12-16 — CIFAR-10 sample readiness audit
+
+- Audit: `audits/CIFAR10_SAMPLE_LINEAGE_READINESS.md` on `research/cifar10-sample-readiness-audit`.
+- The 44.8 MB Zenodo CIFAR-10 CNN sample is explicitly a rapid pipeline sample, not the exact paper models. Epoch 21–25 files must not be counted as independent lineages unless provenance proves distinct training runs.
+- Verdict: suitable conditionally for loader/replay smoke tests; not certified for confirmatory H1. Download, MD5 verification, archive inventory and run-ID grouping remain unperformed because the dataset download/API route was unavailable this cycle. Do not report model scores or lineage counts.
+- Next discriminating step: verify archive MD5 and metadata, group by independent training run, then run lineage-held-out retrieval/PCA/ridge/SANE comparisons only if at least five source and three target lineages are identifiable. Freeze scoring before held-out evaluation. Keep adaptation/distillation separate from strict weight-only synthesis.
