@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use ORIGIN in your research, please cite this repository and identify the commit and experiment."
+title: "ORIGIN: Neural Model Generation and Computational Reuse"
+type: software
+authors:
+  - name: "ORIGIN project"
+repository-code: "https://github.com/fista2252/Origin"
+url: "https://github.com/fista2252/Origin"
+license: MIT
+abstract: "An exploratory research project investigating neural model construction through weight-space learning, mathematical composition, learned donor reuse, and fitted solvers. Includes reproducible experiments, baselines, and negative results."
+keywords:
+  - neural-network-weight-generation
+  - weight-space-learning
+  - model-composition
+  - model-stitching
+  - meta-learning
+  - few-shot-learning
+  - reproducible-research

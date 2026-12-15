@@ -1,4 +1,14 @@
-# ORIGIN
+# ORIGIN — Neural model generation and computational reuse
+
+[![License: MIT (original code)](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Good first issues](https://img.shields.io/github/issues/fista2252/Origin/good%20first%20issue)](https://github.com/fista2252/Origin/labels/good%20first%20issue)
+
+**Research goal:** reduce the cost of building new neural networks by reusing learned computations, generating weights, and solving for task-specific parameters instead of repeating full training.
+
+ORIGIN is a Python/PyTorch/NumPy research prototype for weight-space learning, model composition, meta-learning, model stitching, few-shot adaptation, and standalone model construction. It publishes negative results and strong simple baselines alongside positive findings; it is not a general-purpose pretrained weight generator.
+
+**Join the research:** [Contributing guide](CONTRIBUTING.md) · [Good first issues](https://github.com/fista2252/Origin/labels/good%20first%20issue) · [Open research tasks](https://github.com/fista2252/Origin/issues) · [How to cite](CITATION.cff)
 
 ORIGIN investigates how to build a runnable model for a new task by reusing computation or solving for new weights. It began with a weight-only hypothesis: could a generator trained on a population of checkpoints synthesize better target networks? Retrieval and simple fitted baselines repeatedly won. The later work moved to narrower questions about which parts of a model could be compiled, reused, or fitted cheaply. This repository contains the successful models, the controls they lost to, and the software and measurements behind both.
 
@@ -79,4 +89,4 @@ The evidence supports standalone exports, closed-form construction on structured
 
 This is exploratory research. Metrics are benchmark-specific. Some repetitions share underlying data, and software checks cover implementation behavior. [Historical validation](VALIDATION.md) · [Original archive provenance](PROVENANCE.json) · [Export checksums](lab/EXPORTS.json)
 
-No repository-wide license has been selected. Publication does not grant reuse rights to the project code or weights. Third-party datasets have their own terms, listed in the [benchmark data index](generator/benchmarks/README.md) and applicable study reports.
+Original ORIGIN source code and associated documentation, to the extent the project copyright holders can license them, are available under the [MIT License](LICENSE). Model weights, datasets, third-party material, and other non-code research artifacts are not automatically covered. See [licensing scope](LICENSING.md), the [benchmark data index](generator/benchmarks/README.md), and applicable study reports for separate terms. Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
