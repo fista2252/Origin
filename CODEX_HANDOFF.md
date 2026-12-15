@@ -47,3 +47,11 @@ Every new experiment gets a separate research branch or isolated subdirectory on
 ## New audit — 15 December 2026
 
 - `research/h1-pilot27-audit`: independent static audit of experiment 27 raw CSV and frozen protocol. Parsed 756 method rows representing 54 target episodes, not 756 independent replications. Heterogeneous canonical mean NMSE 0.732211 vs homogeneous 0.651262; heterogeneous is worse in all three synthetic families. The result confirms the existing negative gate but is not an independent rerun and does not falsify broad H1. See `audits/H1_PILOT27_AUDIT.md`. Next discriminating test: a lineage-disjoint public checkpoint population with matched target exposure and strong retrieval/interpolation/PCA baselines; block rather than substitute synthetic data if licensed weights are unavailable.
+
+
+## 16 December 2026 — paired H1 pilot-27 audit
+
+- `research/h1-paired-delta-audit`: independent deterministic re-analysis of the 54 paired experiment-27 CSV episodes. Homogeneous mean NMSE 0.6512617932; heterogeneous 0.7322113960; paired mean delta +0.0809496027; heterogeneous worse on 37/54 episodes. All three synthetic families have positive mean delta. See `audits/H1_PILOT27_PAIRED_DELTA_AUDIT.md`.
+- This is a secondary calculation on existing raw rows, **not** fresh training or independent replication. Rows share three seeds and one synthetic grammar. It strengthens the specific negative decision for this protocol but does not falsify broad H1.
+- Latest observed research heads at this review: `research/h1-pilot27-audit` b51e7ebbcd4a4436f87d5b412130005e8c2130d7; `research/weight-covariance-pilot` 89d676a3e6c17d511ae560a96b09a43197a4e1cb; this paired audit branch is now current. The handoff snapshot on the original `research/codex-handoff-45-46` remains historical; use this branch's handoff for the newer audit ledger.
+- Next decision remains a lineage-disjoint, public, licensed checkpoint population with matched target-family exposure and compute, strict zero-update synthesis, and retrieval/aligned-interpolation/PCA-ridge controls. No compatible public checkpoint population was downloaded or evaluated in this run; availability/provenance is a prerequisite. Do not substitute another synthetic grammar and call it cross-domain evidence.
