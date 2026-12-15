@@ -83,3 +83,12 @@ The branch list also contained main and the foundational refs already listed abo
 H1 remains open and unsupported. Do not use the CIFAR sample for confirmatory H1 scoring until its archive checksum, member manifest, and independent training-run identities are verified. The next high-information step remains archive retrieval and safe metadata inspection, followed by lineage-disjoint split validation. No epoch-level split may substitute for independent lineages.
 
 This update is documentation-only. No new training or accuracy result is claimed. See [the full branch-coverage audit](audits/HANDOFF_BRANCH_COVERAGE_AUDIT.md).
+
+
+## 16 December 2026 — strict H1 evidence taxonomy audit
+
+`research/h1-evidence-taxonomy-audit` adds `audits/H1_EVIDENCE_TAXONOMY_AUDIT.md`. This is a documentary cross-check of the original strict information boundary against the research journey, V1 checklist, 45–46 handoff, covariance pilot, and CIFAR readiness audit. It does not add new model measurements.
+
+Decision: H1 remains open and unsupported. Original weight-only pilots and H1 pilot 27 are relevant (the latter's tested heterogeneous method loses); target-anchored transport/tomography, trajectory forecasting, stitching/adapters, active target feedback, 45–46 function approximation/pruning, covariance compression, and support-conditioned donor/compiler work are separate regimes. In particular, the donor compiler's positive evidence uses 32/64 target labels and cannot be counted as strict H1. Pruning, distillation, initialization and adaptation must remain separately named.
+
+The next action remains the public CIFAR sample archive provenance gate: verify MD5 `7d210344db91280ee0943dae089188b0`, inspect safe archive metadata, recover independent training-run IDs, and group epoch snapshots by lineage. Do not score H1 unless at least five independent source lineages and three held-out target lineages can be established. This run did not download the archive or run training; no new empirical result is claimed.
