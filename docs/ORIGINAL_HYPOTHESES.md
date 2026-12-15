@@ -37,7 +37,7 @@ The broad idea of predicting neural-network parameters is already established. O
 - **Generative Modeling of Weights: Generalization or Memorization?** (CVPR 2026): four investigated generators were dominated by copying/interpolation and simple baselines were competitive; a central threat to ORIGIN's evaluation. [6]
 - **A Night at the LLM Zoo** (November 2026 preprint): conditional full-checkpoint language-model synthesis using a curated population of GPT-2-style models, with 51M, 124M and 355M tiers. This is not evidence that arbitrary cross-modality transfer or scale extrapolation works. [7]
 
-**Potential contribution:** a rigorous test of whether *additional heterogeneous weight data* improves complete zero-update target-model synthesis, under matched target exposure and compute, with explicit tests for nontrivial functional novelty and held-out task conditions. The proposed architecture is a candidate, not necessarily novel. An AI research agent must review the latest literature, including cited works and follow-up papers, before claiming any novelty. If prior work has already answered the proposed question, replicate it or revise the research question explicitly.
+**Potential contribution:** a rigorous test of whether *additional heterogeneous weight data* improves complete zero-update target-model synthesis, under matched target exposure and compute, with explicit tests for nontrivial functional novelty and held-out task conditions. The proposed architecture is a candidate, not necessarily novel. Researchers should review the latest literature, including cited works and follow-up papers, before claiming any novelty. If prior work has already answered the proposed question, replicate it or revise the research question explicitly.
 
 ## 3. Formal problem and information boundary
 
@@ -210,7 +210,7 @@ Primary metric in synthetic tasks: MSE normalized by target test variance (NMSE)
 | Best simple baseline | TBD | TBD | TBD | TBD | TBD | TBD |
 | Conventional reference | TBD | TBD | TBD | N/A | TBD | TBD |
 
-## 11. Limitations and unresolved research questions
+## 8. Limitations and unresolved research questions
 
 - Numeric weight distributions can be similar while behavior differs; symmetries can obscure meaningful comparisons. A good reconstruction loss is not a reliable substitute for actual performance.
 - The effective source population size is the number of sufficiently independent lineages and tasks, not the total scalar count. Millions of weights from one checkpoint are not millions of independent models.

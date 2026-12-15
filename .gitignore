@@ -26,3 +26,18 @@ log.txt
 private/
 internal/
 *.zip
+
+# Local experiment output and unpublished working material
+runs/
+.envrc
+*.local
+*.p12
+*.pfx
+*.trace
+.coverage
+htmlcov/
+node_modules/
+_site/
+.DS_Store
+# Keep the comprehensive private archive out of the public repository.
+ORIGIN_Complete_Research_Archive.md
