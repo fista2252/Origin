@@ -1,15 +1,27 @@
-# ORIGIN
+<p align="center">
+  <img src="docs/assets/origin-masthead.svg" alt="ORIGIN — neural model construction through computational reuse" width="100%">
+</p>
 
-**Research on constructing neural models from existing computation.**
+<p align="center">
+  <a href="https://fista2252.github.io/Origin/"><strong>Project website ↗</strong></a> &nbsp;·&nbsp;
+  <a href="docs/JOURNEY.md">Research</a> &nbsp;·&nbsp;
+  <a href="docs/MODELS.md">Models</a> &nbsp;·&nbsp;
+  <a href="docs/REPRODUCE.md">Reproduce</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-[Website](https://fista2252.github.io/Origin/) · [Research](docs/JOURNEY.md) · [Models](docs/MODELS.md) · [Contribute](CONTRIBUTING.md)
+<p align="center">
+  <a href="https://github.com/fista2252/Origin/actions/workflows/ci.yml"><img alt="CPU checks" src="https://github.com/fista2252/Origin/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT code license" src="https://img.shields.io/badge/code%20license-MIT-blue.svg"></a>
+</p>
 
-[![CPU checks](https://github.com/fista2252/Origin/actions/workflows/ci.yml/badge.svg)](https://github.com/fista2252/Origin/actions/workflows/ci.yml)
-[![MIT code license](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
+## Research question
 
 Can previously learned computation be reused to build useful neural networks for new tasks, at a lower total cost than repeated full training? ORIGIN investigates weight generation, model composition, analytical solvers, and adaptation. It is an experimental research project, not a general-purpose weight generator or a production foundation model.
 
 ## Try ORIGIN
+
+### 01 · Replay a published model
 
 Replay a published standalone regression model. Python and NumPy are sufficient; no GPU or training is required.
 
@@ -22,7 +34,9 @@ python -B lab/demo.py
 
 The command verifies 1,024 saved predictions and recomputes the recorded NMSE of 0.002335473895. This is a selected passing example, not an estimate of general performance.
 
-To construct a new model from a labeled numeric CSV:
+### 02 · Construct a model from a CSV
+
+From the cloned repository, construct a standalone model from labeled numeric examples:
 
 ```sh
 cd generator
@@ -33,7 +47,10 @@ python runs/resistor/model.py --data examples/resistor_input.csv --out resistor_
 
 Expected predictions: approximately 3, 9 and 15 volts. The exported model runs independently. Windows users can also open [Start_ORIGIN.cmd](generator/Start_ORIGIN.cmd). See the [generator guide](generator/README.md) for supported inputs and the [reproduction guide](docs/REPRODUCE.md) for more examples.
 
-## Selected results
+## Research evidence
+
+> **Current focus:** automatic model assembly from independently trained donors, with fresh target examples and matched controls. General model generation and a lifecycle-cost advantage remain open.
+
 
 | Study | Result | Limitation |
 | --- | --- | --- |
@@ -45,7 +62,7 @@ Expected predictions: approximately 3, 9 and 15 volts. The exported model runs i
 
 Evidence snapshot: 15 December 2026. Results are benchmark-specific and cannot be pooled. The donor compiler emits independently reloadable models with 206,086–309,131 effective parameters. Cross-family transfer, matched lifecycle savings, and integrated V1 readiness remain open. See the [V1 criteria](docs/V1_CHECKLIST.md) and [full evidence record](docs/PROGRESS.md).
 
-## Repository guide
+## Explore the repository
 
 | Path | Purpose |
 | --- | --- |
