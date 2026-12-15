@@ -18,6 +18,7 @@ The default solver includes affine, projected ReLU, approximate radial, and univ
 
 | Study | Packaged model | Contract and usage |
 | --- | --- | --- |
+| 103k-donor compiler | [Six TorchScript exports and probes](../experiments/09_donor_compiler/models) | Batch × 8 real-valued coordinates in [−1,1] → scalar prediction. Two independently trained donor branches yield 206,086 scalars total, while three yield 309,131. Each export fixes one target and support budget. [Replay and fit commands](../experiments/09_donor_compiler/README.md) · [Export manifest](../experiments/09_donor_compiler/export_manifest.json) |
 | Original compiler | [Weights](../lab/work/compiler/test/example_weights.npz) | Four numeric coordinates per row → scalar prediction. NumPy loader and replay inputs in the [compiler lane](../lab/work/compiler/REPORT.md). |
 | Learned shrinkage | [Legendre generated weights](../lab/work/meta/polynomial_test_generated.npz), [MLP generated weights](../lab/work/meta/mlp_test_generated.npz) | Four numeric coordinates per row → scalar prediction. The artifacts cover held-out task heads; the lane also supplies fitted upstream checkpoints and an [inference module](../lab/work/meta/inference.py). [Learned shrinkage](../lab/work/meta/README.md) |
 | Adaptive compiler | [Mixed-wave weights](../lab/work/adaptive/standalone/weights.npz) | Four numeric coordinates per row → scalar prediction. [Replay](../lab/demo.py) compares 1,024 outputs to saved predictions and clean targets. |

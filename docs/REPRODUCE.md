@@ -91,3 +91,15 @@ python fewshot/followup.py --data data/digits.csv.gz --splits data/splits.json -
 ```
 
 Compare reloaded predictions with the score files in the [recorded examples](../transfer/proof/README.md). See the [transfer guide](../transfer/README.md) for inputs, dataset attribution, and checksums.
+
+## 103k-donor compiler
+
+From `experiments/09_donor_compiler/`, load the six published models independently and verify their outputs and digests. Replay is CPU-only. Use a new directory for a scored rerun.
+
+```sh
+python -m pip install -r requirements.txt
+python replay.py
+python benchmark.py --out fresh_run
+```
+
+When called without an existing bank in the output directory, the benchmark refits the independently trained donors. Generation and timings can vary with hardware and PyTorch. The replay compares all six published models on their frozen query probes. [Inputs, compiler usage and run record](../experiments/09_donor_compiler/README.md)

@@ -4,6 +4,8 @@ ORIGIN investigates how to build a runnable model for a new task by reusing comp
 
 [Research journey](docs/JOURNEY.md) · [Model catalog](docs/MODELS.md) · [Reproduction guide](docs/REPRODUCE.md) · [V1 checklist](docs/V1_CHECKLIST.md) · [Dated progress](docs/PROGRESS.md) · [Research handoff](docs/HANDOFF.md)
 
+**Latest experiment, 15 December 2026.** ORIGIN automatically assembled 206,086–309,131-parameter models from independently trained donors. With 32 or 64 support labels, all 96 pair and triple trials scored below 0.05 NMSE, while none of the matched random or unrelated-donor trials did. On a saturating-link stress test, only 5 of 32 trials passed the same threshold. Six standalone models and their probe data are available to replay. The result establishes useful donor reuse within one controlled regression domain. V1 remains open on breadth and lifecycle cost. [Stand-alone experiment](experiments/09_donor_compiler/README.md) · [Prior work](docs/PRIOR_ART.md)
+
 ## Try it
 
 ### Generate a model from a CSV
@@ -63,6 +65,7 @@ The evidence supports standalone exports, closed-form construction on structured
 | 06 · Learned and analytic adapters | [Report](experiments/06_stitch/README.md) |
 | 07 · Cross-architecture and spatial stitching | [Report](experiments/07_deep_stitch/README.md) |
 | 08 · Exact function algebra, attribution, probing, and depth | [Report](experiments/08_function_lab/README.md) |
+| 09 · Automatic pair and triple assembly with independently trained 103k-parameter donors | [Report, weights, and replay](experiments/09_donor_compiler/README.md) |
 
 | Continued experiments | Code, protocol, and results |
 | --- | --- |
