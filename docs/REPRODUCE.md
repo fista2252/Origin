@@ -2,6 +2,10 @@
 
 Run software checks to validate implementation behavior, replay released models to verify the artifacts, and use the linked protocols for fresh benchmark runs. Several historical scripts write results in place. Use a fresh copy for reruns.
 
+## Automated checks
+
+The [CPU checks workflow](https://github.com/fista2252/Origin/actions/workflows/ci.yml) runs software tests, numerical smoke checks, and published model replays on pushes and pull requests to main. It uses Python 3.11 on a Linux CPU runner. It does not rerun the full research benchmarks or verify scientific generalization. Inspect the workflow logs for exact installed dependency versions and failures.
+
 ## Original experiments and Function Lab
 
 Use Python 3.11–3.13 with compatible PyTorch, NumPy, SciPy, and scikit-learn. CPU works for the small pilots and test suites. Install a compatible CUDA PyTorch build separately if rerunning the GPU studies.

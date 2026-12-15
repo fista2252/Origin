@@ -1,6 +1,7 @@
 # ORIGIN — Neural model generation and computational reuse
 
 [![License: MIT (original code)](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
+[![CPU checks](https://github.com/fista2252/Origin/actions/workflows/ci.yml/badge.svg)](https://github.com/fista2252/Origin/actions/workflows/ci.yml)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Good first issues](https://img.shields.io/github/issues/fista2252/Origin/good%20first%20issue)](https://github.com/fista2252/Origin/labels/good%20first%20issue)
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORIGIN | Neural model generation and computational reuse</title>
+<meta name="description" content="Independent AI research on neural weight generation, computational reuse, model composition and cheaper model construction. Explore experiments, reproducible artifacts and open research tasks.">
+<meta property="og:title" content="ORIGIN — Can we build new models without repeating full training?">
+<meta property="og:description" content="An open research project with executable models, controlled experiments, negative results and open contribution opportunities.">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:light dark;--bg:#f8fafc;--fg:#182333;--muted:#4c6072;--line:#dbe3ec;--card:#fff;--accent:#075c69}
+@media(prefers-color-scheme:dark){:root{--bg:#101820;--fg:#e6edf4;--muted:#a6b7c6;--line:#34434f;--card:#17232e;--accent:#75d6df}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}main,footer{max-width:1000px;margin:auto;padding:30px 24px}header{padding:38px 0 24px;border-bottom:1px solid var(--line)}h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.08;letter-spacing:-.055em;margin:.15em 0}h2{font-size:1.45rem;margin:1.6em 0 .5em}p{margin:.7em 0}a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.eyebrow{font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:var(--accent)}.lead{font-size:1.18rem;max-width:750px;color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:18px;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:10px}.number{font-size:1.65rem;font-weight:750;letter-spacing:-.035em}.small{color:var(--muted);font-size:.9rem}pre{overflow:auto;padding:16px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:.9rem}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Independent machine learning research</p>
+<h1>ORIGIN</h1>
+<p class="lead">Can we construct useful new neural networks by reusing learned computation, generating weights, and solving for parameters instead of repeating full training?</p>
+<div class="links"><a href="https://github.com/fista2252/Origin">Source code and results</a><a href="https://github.com/fista2252/Origin/issues">Join the research</a><a href="https://github.com/fista2252/Origin/blob/main/docs/REPRODUCE.md">Reproduce experiments</a></div>
+<p class="small">Research prototype · MIT-licensed original code · No claim of universal weight generation</p>
+</header>
+<section>
+<h2>What the evidence shows</h2>
+<div class="grid">
+<article class="card"><div class="number">96/96</div><p>Pair and triple donor-assembly trials below 0.05 NMSE, using 32 or 64 support labels in one synthetic regression domain.</p><a href="https://github.com/fista2252/Origin/tree/main/experiments/09_donor_compiler">Donor compiler study</a></article>
+<article class="card"><div class="number">206k–309k</div><p>Effective parameters in standalone assembled models. The same study passed only 5 of 32 saturating-link trials.</p><a href="https://github.com/fista2252/Origin/blob/main/docs/MODELS.md">Model catalog</a></article>
+<article class="card"><div class="number">0.055 vs 0.070</div><p>Nearest checkpoint versus best diffusion generator NMSE in an earlier mixture benchmark. Simple retrieval won.</p><a href="https://github.com/fista2252/Origin/blob/main/docs/RESEARCH_REVIEW.md">Negative results</a></article>
+</div>
+<p class="small">Evidence snapshot: 15 December 2026. These metrics come from separate controlled studies and are not directly comparable. General cross-family transfer and lifecycle savings remain unproven.</p>
+</section>
+<section>
+<h2>Try a standalone model</h2>
+<p>Replay the released mixed-wave regression model using Python and NumPy. It verifies 1,024 predictions against the bundled reference.</p>
+<pre><code>git clone https://github.com/fista2252/Origin.git
+cd Origin
+python -m pip install numpy
+python -B lab/demo.py</code></pre>
+<p>Recorded NMSE: 0.002335473895. This is a selected passing example, not an estimate of general model quality. <a href="https://github.com/fista2252/Origin/blob/main/docs/REPRODUCE.md">More reproduction commands</a>.</p>
+</section>
+<section>
+<h2>Help answer the next questions</h2>
+<div class="grid">
+<article class="card"><strong>Reproduce an export</strong><p>Test a published model on a fresh CPU environment.</p><a href="https://github.com/fista2252/Origin/issues/1">Starter issue #1</a></article>
+<article class="card"><strong>Improve portability</strong><p>Verify the Linux and macOS setup instructions.</p><a href="https://github.com/fista2252/Origin/issues/2">Starter issue #2</a></article>
+<article class="card"><strong>Test learned donor reuse</strong><p>Replicate with new source populations and matched random controls.</p><a href="https://github.com/fista2252/Origin/issues/3">Research issue #3</a></article>
+</div>
+<p><a href="https://github.com/fista2252/Origin/blob/main/CONTRIBUTING.md">Contribution guide</a> · <a href="https://github.com/fista2252/Origin/blob/main/docs/V1_CHECKLIST.md">V1 research milestones</a> · <a href="https://github.com/fista2252/Origin/blob/main/CITATION.cff">Citation</a></p>
+</section>
+</main>
+<footer>ORIGIN research project · <a href="https://github.com/fista2252/Origin/blob/main/LICENSING.md">Licensing and artifact terms</a> · No tracking or external scripts.</footer>
+</body>
+</html>
