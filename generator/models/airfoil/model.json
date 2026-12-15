@@ -1,0 +1,50 @@
+{
+  "format": "origin",
+  "version": 1,
+  "task": "regression",
+  "input_columns": [
+    "log10_frequency_hz",
+    "attack_angle_degrees",
+    "chord_length_m",
+    "free_stream_velocity_m_s",
+    "log10_displacement_thickness_m"
+  ],
+  "target": "target",
+  "classes": [],
+  "training_rows": 1133,
+  "seed": 1931,
+  "donors": [],
+  "networks": [
+    {
+      "raw": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "features": [],
+      "layers": [
+        [
+          "W0",
+          "b0"
+        ],
+        [
+          "W1",
+          "b1"
+        ]
+      ]
+    }
+  ],
+  "engine_name": "origin",
+  "engine": {
+    "family": "relu",
+    "option": true,
+    "regularization": 1e-06,
+    "validation_score": 0.057951144493615166,
+    "validation_examples": 249,
+    "layers": 2,
+    "parameters": 2710,
+    "optimizer_steps": 0
+  }
+}

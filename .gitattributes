@@ -1,0 +1,4 @@
+# Preserve release bytes and the published verification hashes.
+/lab/** -text
+/generator/** -text
+/experiments/08_function_lab/** -text

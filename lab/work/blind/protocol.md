@@ -1,0 +1,9 @@
+# Frozen holdout protocol
+
+Run seeds 719, 811 and 947 on `bench.tasks("fresh", seed)`. Each seed contains 24 tasks across the four reserved primitive pairs. Report mean query NMSE and the count at or below 0.01. Score all 1,024 clean query labels per episode using each query set's population target variance. Freeze against the validation-trained polynomial checkpoint and the existing compiler code. Use the common degree-10 sampled Legendre donor bank, with the original precision of each implementation.
+
+Evaluate all 72 episodes with the original 32 support rows, the first eight support rows, and 32 support rows with independent zero-mean Gaussian noise of standard deviation 0.05 times the clean response standard deviation. Use deterministic noise seeded independently per episode. Use the original support response scale and leave query targets clean.
+
+Check one additional out-of-grammar family on the 24 sum episodes. Replace the target with sine of 1.75 times that episode's original affine combination of the same two donors. Keep its sampled support and query inputs. Score this condition separately. Run the original compiler, frozen learned reweighting, same-donor fixed reweighting, and same-donor uniform ridge. Keep the tanh link selection identical across the three ridge methods. Include the frozen MLP-donor learned method as a secondary donor-quality check.
+
+Separate prediction inputs from query targets and task metadata. Finish all predictions before opening scoring targets and metadata in the scorer. Hash the frozen inputs and prediction streams. Report CPU generation and query inference timing separately including feature evaluation, excluding disk export. Time and count upfront donor preparation and use the frozen training record for upstream gate costs. Report range-gating exposure for noisy tanh tasks.
