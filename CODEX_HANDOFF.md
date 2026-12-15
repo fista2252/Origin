@@ -39,6 +39,17 @@ D. Real licensed pretrained cross-lineage adapters (34–36): when local weights
 
 E. Strict H1/H2 decisive pilot: same target-family anchor checkpoint exposure across conditions, additional matched auxiliary counts/compute, train separate homogeneous and heterogeneous generators, include retrieval/aligned interpolation/PCA/ridge and trained target reference; no target anchors, target data or refinement at synthesis. Hold out task conditions AND source lineage. Report per-family paired results and weight/functional novelty. Stop or redesign if auxiliary weights offer no repeatable functional gain. Only then scale H4/H6 and lifecycle audit (40–42).
 
+## Evidence ledger update — 16 December 2026
+
+- `research/circuit45-46-math-audit` @ ddd505eb824810085b7d8bc35a68f008d44400f4: independent mathematical spot-audit of the 45–46 analytic ReLU Gram and greedy selection core. Four closed-form Gram discrepancies were 0, 0, 1.9491e-17, 0; redundancy fixture selected [0,2] and had 0.0 float64 residual. Limited numerical spot check, not a full reproduction.
+- Reconfirmed the 45–46 overall gate FAILED: CNN balanced accuracy 84.01% vs teacher 95.97%, below the chance-adjusted 95% retention criterion. MLP-only gains do not rescue the joint gate.
+- Category: function approximation / analytic pruning-readout refit, not strict H1/H2 weight-only synthesis. CNN unrolling is exact representation conversion and expands stored scalar count relative to the original compact CNN.
+- Companion ZIP with raw rows and exports was not present in the inspected branch tree; no four-seed training replay or export replay was performed.
+
+## Next discriminating experiment
+
+Do not repeat the isotropic-Gaussian digits pilot. If a second public dataset and weights can be acquired under the free CPU budget, test a non-isotropic, source-weight-only functional metric against identical-width random, magnitude pruning, data-free pruning and calibration/distillation controls. Keep calibration-based methods out of the strict weight-only track. This remains compression/function approximation, not H1. H1 still requires independent training lineages, held-out task conditions, full target weights, zero target anchors/examples/updates, and retrieval/PCA/ridge baselines.
+
 ## Standing research rules
 
 Every new experiment gets a separate research branch or isolated subdirectory on a research-only branch. Do not touch main, change repository settings, force-push or merge. Record exact commands, versions, seeds, local freeze hash, raw metrics and exclusions; separate exploratory revisions from confirmatory results. Include source creation, search, fit, serialization, validation, inference, storage and amortization for lifecycle claims. No fabricated tests, fake independent replication, inflated counts or scientific novelty claims. No paid compute, private sample reconstruction, secrets, or remote-code execution from untrusted models. Use bounded CPU jobs, leave memory headroom, avoid concurrent oversubscription and thermal risks. If compute or data access is blocked, document the specific blocker and switch to a distinct feasible task. Do not waste repeated runs on a failed gate. Do not automatically merge even positive results. User retains decision authority.
