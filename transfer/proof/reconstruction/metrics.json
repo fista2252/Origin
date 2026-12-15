@@ -1,0 +1,19 @@
+{
+  "task": "few-shot digit classification",
+  "method": "reconstruction",
+  "digits": [
+    5,
+    7,
+    9
+  ],
+  "shots_per_digit": 3,
+  "target_support_rows": 9,
+  "evaluation_rows": 256,
+  "accuracy": 0.88671875,
+  "build_seconds": 3.9483973999740556,
+  "model": "model.pt",
+  "model_sha256": "cb1c7593fd883f7d90a0f49b89aff031f2eaa3791246c5fc012a84d6425e76bb",
+  "donor_sha256": "4ac07d69ab6ea7b14ea549dfc670c16c58ab17aa9f11fa84d2ab93dfa7fc6c1b",
+  "donor_unchanged": true,
+  "source_prior_sha256": "aa34032d10e0f8a04785ac11afcf15d2e01a34d776a5b1817f208cb48a1bca60"
+}

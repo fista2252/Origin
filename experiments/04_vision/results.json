@@ -1,0 +1,286 @@
+{
+  "seeds": [
+    {
+      "joint_trained": {
+        "class_accuracy": 0.5740740895271301,
+        "mean_iou": 0.6871613264083862,
+        "detection_at_50": 0.5472221970558167,
+        "detection_at_75": 0.20555555820465088,
+        "parameters": 14270
+      },
+      "parallel_specialists": {
+        "class_accuracy": 0.6712962985038757,
+        "mean_iou": 0.7849550247192383,
+        "detection_at_50": 0.6629629731178284,
+        "detection_at_75": 0.5046296119689941,
+        "parameters": 27854
+      },
+      "parallel_independent": {
+        "class_accuracy": 0.6712962985038757,
+        "mean_iou": 0.7830292582511902,
+        "detection_at_50": 0.6638888716697693,
+        "detection_at_75": 0.49351853132247925,
+        "parameters": 27854
+      },
+      "random_localizer": {
+        "class_accuracy": 0.6712962985038757,
+        "mean_iou": 0.0,
+        "detection_at_50": 0.0,
+        "detection_at_75": 0.0,
+        "parameters": 27854
+      },
+      "early_localizer": {
+        "class_accuracy": 0.6712962985038757,
+        "mean_iou": 0.3789701759815216,
+        "detection_at_50": 0.17685185372829437,
+        "detection_at_75": 0.008333333767950535,
+        "parameters": 27854
+      },
+      "classification_plus_segmentation": {
+        "class_accuracy": 0.6712962985038757,
+        "mean_iou": 0.8180552124977112,
+        "detection_at_50": 0.6675925850868225,
+        "detection_at_75": 0.5222222208976746,
+        "parameters": 40202
+      },
+      "three_expert_box_average": {
+        "class_accuracy": 0.6712962985038757,
+        "mean_iou": 0.8021727204322815,
+        "detection_at_50": 0.6666666865348816,
+        "detection_at_75": 0.5305555462837219,
+        "parameters": 53982
+      },
+      "naive_merge_shared_init": {
+        "class_accuracy": 0.14351852238178253,
+        "mean_iou": 0.2811006009578705,
+        "detection_at_50": 0.007407407276332378,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "aligned_merge_shared_init": {
+        "class_accuracy": 0.15555556118488312,
+        "mean_iou": 0.3200496435165405,
+        "detection_at_50": 0.012962962500751019,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "first_layer_merge_shared_init": {
+        "class_accuracy": 0.5833333134651184,
+        "mean_iou": 0.5487462878227234,
+        "detection_at_50": 0.38148146867752075,
+        "detection_at_75": 0.02500000037252903,
+        "parameters": 27774
+      },
+      "naive_merge_independent": {
+        "class_accuracy": 0.2370370328426361,
+        "mean_iou": 0.11220170557498932,
+        "detection_at_50": 0.0,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "aligned_merge_independent": {
+        "class_accuracy": 0.10925926268100739,
+        "mean_iou": 0.41720542311668396,
+        "detection_at_50": 0.017592592164874077,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "first_layer_merge_independent": {
+        "class_accuracy": 0.3018518388271332,
+        "mean_iou": 0.5322675704956055,
+        "detection_at_50": 0.20277777314186096,
+        "detection_at_75": 0.013888888992369175,
+        "parameters": 27774
+      }
+    },
+    {
+      "joint_trained": {
+        "class_accuracy": 0.46574074029922485,
+        "mean_iou": 0.6643494963645935,
+        "detection_at_50": 0.43611112236976624,
+        "detection_at_75": 0.17037037014961243,
+        "parameters": 14270
+      },
+      "parallel_specialists": {
+        "class_accuracy": 0.5972222089767456,
+        "mean_iou": 0.7941563129425049,
+        "detection_at_50": 0.5944444537162781,
+        "detection_at_75": 0.46388888359069824,
+        "parameters": 27854
+      },
+      "parallel_independent": {
+        "class_accuracy": 0.5972222089767456,
+        "mean_iou": 0.7812007069587708,
+        "detection_at_50": 0.5944444537162781,
+        "detection_at_75": 0.4305555522441864,
+        "parameters": 27854
+      },
+      "random_localizer": {
+        "class_accuracy": 0.5972222089767456,
+        "mean_iou": 0.0,
+        "detection_at_50": 0.0,
+        "detection_at_75": 0.0,
+        "parameters": 27854
+      },
+      "early_localizer": {
+        "class_accuracy": 0.5972222089767456,
+        "mean_iou": 0.2617640793323517,
+        "detection_at_50": 0.0416666679084301,
+        "detection_at_75": 0.0,
+        "parameters": 27854
+      },
+      "classification_plus_segmentation": {
+        "class_accuracy": 0.5972222089767456,
+        "mean_iou": 0.8051343560218811,
+        "detection_at_50": 0.595370352268219,
+        "detection_at_75": 0.43518519401550293,
+        "parameters": 40202
+      },
+      "three_expert_box_average": {
+        "class_accuracy": 0.5972222089767456,
+        "mean_iou": 0.800291121006012,
+        "detection_at_50": 0.595370352268219,
+        "detection_at_75": 0.46388888359069824,
+        "parameters": 53982
+      },
+      "naive_merge_shared_init": {
+        "class_accuracy": 0.1666666716337204,
+        "mean_iou": 0.42013224959373474,
+        "detection_at_50": 0.04444444552063942,
+        "detection_at_75": 0.0027777778450399637,
+        "parameters": 14270
+      },
+      "aligned_merge_shared_init": {
+        "class_accuracy": 0.16111111640930176,
+        "mean_iou": 0.38550305366516113,
+        "detection_at_50": 0.046296294778585434,
+        "detection_at_75": 0.004629629664123058,
+        "parameters": 14270
+      },
+      "first_layer_merge_shared_init": {
+        "class_accuracy": 0.4861111044883728,
+        "mean_iou": 0.7558162808418274,
+        "detection_at_50": 0.4861111044883728,
+        "detection_at_75": 0.2768518626689911,
+        "parameters": 27774
+      },
+      "naive_merge_independent": {
+        "class_accuracy": 0.15648147463798523,
+        "mean_iou": 0.28769785165786743,
+        "detection_at_50": 0.006481481250375509,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "aligned_merge_independent": {
+        "class_accuracy": 0.11666666716337204,
+        "mean_iou": 0.36711257696151733,
+        "detection_at_50": 0.010185184888541698,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "first_layer_merge_independent": {
+        "class_accuracy": 0.16388888657093048,
+        "mean_iou": 0.677229106426239,
+        "detection_at_50": 0.1537037044763565,
+        "detection_at_75": 0.04722222313284874,
+        "parameters": 27774
+      }
+    },
+    {
+      "joint_trained": {
+        "class_accuracy": 0.44907405972480774,
+        "mean_iou": 0.6811023950576782,
+        "detection_at_50": 0.4166666567325592,
+        "detection_at_75": 0.14259259402751923,
+        "parameters": 14270
+      },
+      "parallel_specialists": {
+        "class_accuracy": 0.6694444417953491,
+        "mean_iou": 0.7806132435798645,
+        "detection_at_50": 0.6657407283782959,
+        "detection_at_75": 0.46851852536201477,
+        "parameters": 27854
+      },
+      "parallel_independent": {
+        "class_accuracy": 0.6694444417953491,
+        "mean_iou": 0.7765696048736572,
+        "detection_at_50": 0.664814829826355,
+        "detection_at_75": 0.4592592716217041,
+        "parameters": 27854
+      },
+      "random_localizer": {
+        "class_accuracy": 0.6694444417953491,
+        "mean_iou": 0.0,
+        "detection_at_50": 0.0,
+        "detection_at_75": 0.0,
+        "parameters": 27854
+      },
+      "early_localizer": {
+        "class_accuracy": 0.6694444417953491,
+        "mean_iou": 0.28371450304985046,
+        "detection_at_50": 0.0555555559694767,
+        "detection_at_75": 0.0,
+        "parameters": 27854
+      },
+      "classification_plus_segmentation": {
+        "class_accuracy": 0.6694444417953491,
+        "mean_iou": 0.8152018785476685,
+        "detection_at_50": 0.6675925850868225,
+        "detection_at_75": 0.4981481432914734,
+        "parameters": 40202
+      },
+      "three_expert_box_average": {
+        "class_accuracy": 0.6694444417953491,
+        "mean_iou": 0.8008233904838562,
+        "detection_at_50": 0.6666666865348816,
+        "detection_at_75": 0.5175926089286804,
+        "parameters": 53982
+      },
+      "naive_merge_shared_init": {
+        "class_accuracy": 0.24722221493721008,
+        "mean_iou": 0.13088177144527435,
+        "detection_at_50": 0.0,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "aligned_merge_shared_init": {
+        "class_accuracy": 0.24074074625968933,
+        "mean_iou": 0.4335935115814209,
+        "detection_at_50": 0.09537036716938019,
+        "detection_at_75": 0.0018518518190830946,
+        "parameters": 14270
+      },
+      "first_layer_merge_shared_init": {
+        "class_accuracy": 0.30092594027519226,
+        "mean_iou": 0.7684568762779236,
+        "detection_at_50": 0.29814815521240234,
+        "detection_at_75": 0.1805555522441864,
+        "parameters": 27774
+      },
+      "naive_merge_independent": {
+        "class_accuracy": 0.17499999701976776,
+        "mean_iou": 0.029458947479724884,
+        "detection_at_50": 0.0,
+        "detection_at_75": 0.0,
+        "parameters": 14270
+      },
+      "aligned_merge_independent": {
+        "class_accuracy": 0.1935185194015503,
+        "mean_iou": 0.3930157721042633,
+        "detection_at_50": 0.06666667014360428,
+        "detection_at_75": 0.0055555556900799274,
+        "parameters": 14270
+      },
+      "first_layer_merge_independent": {
+        "class_accuracy": 0.11759259551763535,
+        "mean_iou": 0.6931496262550354,
+        "detection_at_50": 0.11296296119689941,
+        "detection_at_75": 0.05740740895271301,
+        "parameters": 27774
+      }
+    }
+  ],
+  "seconds": 15.799604090999992,
+  "epochs": 12,
+  "torch": "2.10.0+cpu"
+}

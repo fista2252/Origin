@@ -1,0 +1,43 @@
+# Generated environments and private local files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Generated checkpoints and runtime logs
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.safetensors
+*.log
+*.out
+log.txt
+# Local/private research material
+private/
+internal/
+*.zip
+
+# Local experiment output and unpublished working material
+runs/
+.envrc
+*.local
+*.p12
+*.pfx
+*.trace
+.coverage
+htmlcov/
+node_modules/
+_site/
+.DS_Store
+# Keep the comprehensive private archive out of the public repository.
+ORIGIN_Complete_Research_Archive.md
