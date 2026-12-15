@@ -60,3 +60,26 @@ Every new experiment gets a separate research branch or isolated subdirectory on
 ## New readiness audit — 15 December 2026
 
 `research/h1-public-lineage-readiness` adds `audits/H1_PUBLIC_LINEAGE_READINESS.md`. Literature review reinforces that weight-generation evaluations must test nearest-checkpoint memorization and strong simple baselines (Zeng et al., CVPR 2026). MergeBench distinguishes common-base task-vector merging methods (Task Arithmetic, TIES, DARE, etc.) from strict weight-only synthesis; calibration/output-space projection is adaptation, not the strict track. No new model training or scoring was done in this cycle because a compatible, provenance- and license-verified public checkpoint corpus with lineage metadata and accessible weight files was not established. This is a blocker, not a negative result. Next action: build a candidate checkpoint manifest (model ID, license, base lineage, architecture/tensor schema, download size/accessibility) before any H1 generator training. Freeze lineage-disjoint splits, matched source counts/compute, nearest retrieval, valid aligned interpolation/model soup, PCA/ridge and target-trained reference controls before scoring. Use Task Arithmetic/TIES/DARE only for common-base fine-tune merging, explicitly separate from synthesis. See `audits/H1_PUBLIC_LINEAGE_READINESS.md` for citations, gates and taxonomy.
+
+## Evidence ledger update — 16 December 2026
+
+A repository branch-coverage audit found that this handoff snapshot omitted several later, material research-only refs. They are not assumed to be ancestors of this branch. Inspect each at its pinned head before relying on its claims.
+
+| Branch | Observed head | Evidence / decision |
+|---|---|---|
+| research/codex-handoff-45-46 | 5cfcec27958cac4e5776be870a4addf64e279507 | Experiments 45–46; restricted weight-only function approximation, not new-task synthesis |
+| research/h1-pilot27-audit | b51e7ebbcd4a4436f87d5b412130005e8c2130d7 | Independent audit of H1 pilot 27; heterogeneous synthetic population lost |
+| research/h1-paired-delta-audit | 15f6c696e7eb27c7af1bf4d6562d6ea1e7b30afa | Paired re-analysis of the same pilot 27 data; not an independent experiment |
+| research/h1-prior-art-modelzoo-audit | 8553a2c42570a17a0798598be8382d5144ef9f37 | Prior-art and public model-zoo review; broad premise overlaps prior work |
+| research/h1-public-lineage-readiness | 55a218dad4f14aee8c01e2fa0b3c2ce244df3dfb | Public checkpoint lineage readiness; archive metadata unresolved |
+| research/cifar10-sample-readiness-audit | 696ed035565bd5522f1b0b9651c33b749afbe080 | 44.8 MB CIFAR sample candidate; not certified for lineage-disjoint scoring |
+| research/weight-covariance-pilot | 89d676a3e6c17d511ae560a96b09a43197a4e1cb | Functional covariance compression pilot; failed cross-configuration generalization gate |
+| research/active-spec-repro-audit | 7c19b2cd44f509746b77e110ab6158ecc3618d0a | Active task-specification structural audit; uses target feedback, not strict H1 |
+| research/handoff-ledger-refresh | 37dcf1254f1d1d0621e12dd39207fd62295e8adb | Prior evidence-ledger refresh; metadata audit, not new model result |
+
+The branch list also contained main and the foundational refs already listed above. Head SHAs are point-in-time observations, not a claim that these branches are merged or mutually ancestral.
+
+### Updated decision
+H1 remains open and unsupported. Do not use the CIFAR sample for confirmatory H1 scoring until its archive checksum, member manifest, and independent training-run identities are verified. The next high-information step remains archive retrieval and safe metadata inspection, followed by lineage-disjoint split validation. No epoch-level split may substitute for independent lineages.
+
+This update is documentation-only. No new training or accuracy result is claimed. See [the full branch-coverage audit](audits/HANDOFF_BRANCH_COVERAGE_AUDIT.md).
