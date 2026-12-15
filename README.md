@@ -1,64 +1,79 @@
-# ORIGIN — Weight-space learning and neural model composition
+# ORIGIN
 
-**Research archive · 11 December 2026 · Status: shelved / exploratory**
+ORIGIN investigates how to build a runnable model for a new task by reusing computation or solving for new weights. It began with a weight-only hypothesis: could a generator trained on a population of checkpoints synthesize better target networks? Retrieval and simple fitted baselines repeatedly won. The later work moved to narrower questions about which parts of a model could be compiled, reused, or fitted cheaply. This repository contains the successful models, the controls they lost to, and the software and measurements behind both.
 
-ORIGIN investigates whether a system can learn from populations of trained neural-network weights and synthesize useful parameters for new tasks without optimizing a target model on its original training examples. This repository documents negative results and limited positive findings. It is not a pretrained foundation model or a claim of a novel state-of-the-art method.
+[Research journey](docs/JOURNEY.md) · [Model catalog](docs/MODELS.md) · [Reproduction guide](docs/REPRODUCE.md) · [V1 checklist](docs/V1_CHECKLIST.md) · [Dated progress](docs/PROGRESS.md) · [Research handoff](docs/HANDOFF.md)
 
-## Findings
+## Try it
 
-| Study | Reported result | Interpretation |
-|---|---|---|
-| Synthetic regression and diffusion | Nearest checkpoint 0.055 NMSE; best diffusion 0.070 | Retrieval wins; diffusion frequently copies checkpoints. |
-| Zoo scaling, 48–768 target networks | Regression 0.131 → 0.104 NMSE | Retrieval remains better; fixed training-step budget confounds scaling. |
-| Vision attribute composition | Auxiliary weights improve generator error by 25–31% across 10 zoos | Ridge regression wins; held-out combinations occurred in training images without combination labels. |
-| Graph flow and dictionaries | Diverse 1.292 NMSE vs target-only 1.104 | No positive transfer. |
-| Function composition | Learned 0.001070 NMSE; larger linear combination 0.000472 | Known functions compose; simple baseline wins. |
-| Specialist vision composition | Classification + localization 64.10% detection@50 | Manual composition works; weight averaging fails. |
-| MoE | Semantic sparse MoE BCE 0.3065 → 0.3267 with auxiliary weights | Reduced interference, not positive transfer. |
-| Synthetic-probe stitching | Early 92.58%; deep spatial 86.91% accuracy | Small-CNN calibration works; fitted random-source control missing. |
+### Generate a model from a CSV
 
-Metrics are benchmark-specific and cannot be pooled. The proposed leakage-free compositional confirmation was not run. The experiments do not establish universal cross-modal weight generation.
+On Windows, open [Start_ORIGIN.cmd](generator/Start_ORIGIN.cmd). The desktop app offers the digits, airfoil, and resistor examples and accepts a labeled numeric CSV for classification or regression. Each run exports a self-contained NumPy predictor, a JSON description, and a weight archive. The [desktop guide](generator/DESKTOP.md) covers Python and Tk setup.
 
-## Documentation
-
-- [Consolidated research review](docs/RESEARCH_REVIEW.md)
-- [Original scientific hypotheses](docs/ORIGINAL_HYPOTHESES.md)
-- [Archive provenance](PROVENANCE.json)
-
-## Experiments
-
-| Directory | Contents |
-|---|---|
-| [01_gpu_weight_generation](experiments/01_gpu_weight_generation/REPORT.md) | Main GPU study, scaling sweep, frozen vision protocol, replication, ridge baselines |
-| [02_cpu_graph_flow](experiments/02_cpu_graph_flow/RESEARCH_REPORT.md) | Flat and graph flow, dictionary ablation, partial sensitivity run |
-| [03_composer](experiments/03_composer/README.md) | Mathematical function composition |
-| [04_vision](experiments/04_vision/README.md) | Specialist CNN composition |
-| [05_moe](experiments/05_moe/README.md) | Dense and expert-routed weight generation |
-| [06_stitch](experiments/06_stitch/README.md) | Learned and analytical adapters |
-| [07_deep_stitch](experiments/07_deep_stitch/README.md) | Cross-architecture stitching and spatial adapters |
-
-Each folder retains original experiment code, tests and numerical results. Run commands from the relevant experiment directory. Generated checkpoints and runtime logs are excluded; regenerate checkpoints using the source training scripts. Use fresh working copies or output directories to avoid overwriting the archived measurements.
-
-## Reproduction
-
-Use Python 3.11–3.13 with compatible versions of PyTorch, NumPy, SciPy and scikit-learn. A virtual environment is recommended. Install a compatible CUDA PyTorch wheel separately if needed. CPU is adequate for the small pilots and test suites.
+From the repository root, this CPU-only example builds a regression model and runs the exported predictor. Expected predictions are approximately **3, 9, and 15 volts**. Choose a fresh output directory for another training run.
 
 ```sh
+cd generator
 python -m pip install -r requirements.txt
-python run_tests.py
+python origin.py train --data examples/resistor_train.csv --target voltage_v --task regression --out runs/resistor
+python runs/resistor/model.py --data examples/resistor_input.csv --out resistor_predictions.csv
 ```
 
-To reanalyze existing replication measurements without training:
+[Generator CLI and CSV format](generator/README.md) · [Measured real-data benchmark](generator/REAL_RESULTS.md) · [Learned-weight reuse study](generator/REUSE.md)
 
-```sh
-cd experiments/01_gpu_weight_generation
-python analyze_rep.py
-```
+### Replay a held-out model
 
-See the experiment reports for historical training commands. The original `replicate.sh` references a Windows virtual environment; adapt its interpreter path to your environment. Software and hardware differences can change numerical results. Tests check implementation behavior, not scientific validity.
+From the repository root with NumPy installed, run `python -B lab/demo.py`. It reloads a 4,170-byte mixed-wave model, checks 1,024 saved predictions, and recomputes **0.002335473895 NMSE** against the **0.01** pass threshold. The demo uses a passing episode selected after scoring. [Full lab results and bundle map](lab/ORIGIN_results.md)
 
-## Publication and limitations
+### Generate a digit classifier from a frozen donor
 
-This is a curated exploratory research archive, not a peer-reviewed paper. No large pretrained language, image or audio models were used. Several experiments share source models or data splits. The vision composition result has a known instance-exposure confound, and the spatial stitching extension is exploratory. Strong simple baselines frequently outperform the learned generators.
+From `transfer/`, with NumPy installed, run `python transfer.py zero --positive 2,3,5,7`. The prime classifier used zero target membership labels and scored **446/450** on the recorded holdout. The source learned a representation of all ten digits. The separate few-shot experiment adapted from digits 0–4 to digits 5–9. At five examples per class, the trained CNN with a ridge head reached **79.48%**, versus **89.24%** for the matched random CNN and **91.47%** for augmented pixel RBF across 13 fixed support draws. [Transfer guide](transfer/README.md) · [Standalone scoring examples](transfer/proof/README.md)
 
-Internal agent prompts, speculative designs, redundant copies, execution logs, tracebacks and regenerable binaries were excluded. Original scientific code and numerical CSV/JSON are retained; reports were edited for public presentation. No license has been selected, and no reuse permission is implied by publication. The bibliography is historical and has not been independently reverified in this packaging pass.
+### See the motion comparison
+
+[![Animated motion study across six held-out appearance and motion combinations](lab/work/video/results/motion_study.gif)](lab/work/video/README.md)
+
+The motion study measures how well pretrained glyph decoders combine with separately fitted trajectory rules. Across 144 clips, the family-specific model reached **0.291 px** center RMSE, versus **5.049 px** for pooled dynamics and **31.332 px** for constant velocity. All three start from the same initial positions and velocities. The clips use a fixed low-resolution renderer and synthetic motion rules. [Motion protocol and raw results](lab/work/video/README.md)
+
+## Results at a glance
+
+| Study | Result | Scope of the measurement |
+| --- | --- | --- |
+| Original weight generators | Best mixture diffusion **0.070 NMSE** vs nearest checkpoint **0.055**. More diverse auxiliary weights hurt, and near-copying explained the strongest diffusion results. | Small aligned MLP populations and interpolated synthetic tasks. [Original review](docs/RESEARCH_REVIEW.md) |
+| Function Lab | Compiled addition and nesting of scalar ReLU models matched source behavior to about **10⁻¹⁵**. At depth 14, one exact flat representation grew from **85** to **49,153 parameters**. | Bounded 1D functions with supplied operations. [Function Lab](experiments/08_function_lab/README.md) |
+| Adaptive scalar compiler | **72/72** noisy-support and **48/48** periodic tasks passed. Original compiler **50/72** and **2/48**. | Fresh coefficients and seeds within known donor and link families. [Adaptive confirmation](lab/work/adaptive/README.md) |
+| New scalar donors | Sparse-index solver **168/168**, frozen adaptive solver **54/168**, and raw-input RBF **4/168**. A separate residual follow-up corrected asymmetric-link failures. | Synthetic donor functions, target support labels, and sparse projections. [Transfer](lab/work/transfer/README.md) · [Residual follow-up](lab/work/residual/README.md) |
+| Digits, detection and generation | ReLU detection spline matched the exact probability product at **3.01%** standard and **10.18%** shifted balanced error. The generated images reproduced a procedural style effect, while simpler controls scored higher on recognition. | Real 8×8 glyphs with synthetic colors and styles. [Detection](lab/work/vision/README.md) · [Generation](lab/work/generation/REPORT.md) |
+| Character language modeling | The fresh hybrid gained **0.025–0.055 bits per character** over an adapted 5-gram. Generating its neural head accounted for **0.0004–0.0015** against the matched untouched-head hybrid. | Three fresh novels, shared source checkpoint, and the same author support passages. [Language](lab/work/language/REPORT.md) |
+| Portable CSV generator | Default ORIGIN reached median **97.74%** digit accuracy and **0.801 R²** on airfoil. Best tested controls reached **98.87%** and **0.878 R²**. | Three frozen splits on each dataset. [Paired benchmark](generator/REAL_RESULTS.md) |
+| Learning from reusable weights | On 13 five-shot draws, trained-donor routing reached **89.93%**, scratch routing **90.12%**, and raw RBF **90.85%**. Fresh source-only selection assigned both donor channels zero weight. | Controlled digits 0–4 → 5–9 transfer. [Reuse and fresh-blind follow-up](generator/REUSE.md) |
+| Digit membership and few-shot transfer | **98.89%** average balanced accuracy over 1,008 non-auxiliary digit subsets on one holdout. Supervised CNN transfer lost to matched random CNN features at all three support sizes. | Zero-example remapping of learned labels and a separate few-shot test of source-disjoint digit labels. [Subset sweep](transfer/zero/README.md) · [Few-shot controls](transfer/fewshot/README.md) |
+
+The evidence supports standalone exports, closed-form construction on structured tasks, and specific deployment tradeoffs. General positive transfer from heterogeneous checkpoints and lifecycle savings at matched quality on larger models remain open. The dated V1 checklist records the acceptance criteria and scaling decision. [V1 checklist](docs/V1_CHECKLIST.md) · [Study limitations](docs/JOURNEY.md)
+
+## Study index
+
+| Original experiment | Code, protocol, and results |
+| --- | --- |
+| 01 · GPU regression, diffusion, scaling, and Vision-mini | [Report](experiments/01_gpu_weight_generation/REPORT.md) |
+| 02 · CPU flat flow, graph flow, and dictionary ablation | [Report](experiments/02_cpu_graph_flow/RESEARCH_REPORT.md) |
+| 03 · Composition of trained scalar functions | [Report](experiments/03_composer/README.md) |
+| 04 · Classification, localization, and segmentation specialists | [Report](experiments/04_vision/README.md) |
+| 05 · Dense and sparse expert-routed generation | [Report](experiments/05_moe/README.md) |
+| 06 · Learned and analytic adapters | [Report](experiments/06_stitch/README.md) |
+| 07 · Cross-architecture and spatial stitching | [Report](experiments/07_deep_stitch/README.md) |
+| 08 · Exact function algebra, attribution, probing, and depth | [Report](experiments/08_function_lab/README.md) |
+
+| Continued experiments | Code, protocol, and results |
+| --- | --- |
+| Scalar compilation and learned shrinkage | [Compiler](lab/work/compiler/REPORT.md) · [Learned shrinkage](lab/work/meta/README.md) · [Reserved-pair audit](lab/work/blind/README.md) · [Adaptive compiler](lab/work/adaptive/README.md) |
+| New donor family and asymmetric links | [Sparse-index transfer](lab/work/transfer/README.md) · [Affine residual](lab/work/residual/README.md) |
+| Vision, image synthesis, and motion | [Detection](lab/work/vision/README.md) · [Image generation](lab/work/generation/REPORT.md) · [Motion](lab/work/video/README.md) |
+| Character modeling | [Language](lab/work/language/REPORT.md) |
+| Numeric CSV generation and transfer | [Technical details and Claude Opus 5.5 attribution](generator/engine_notes.md) · [Real-data measurements](generator/REAL_RESULTS.md) · [Reuse controls](generator/REUSE.md) |
+
+## Archive and licensing
+
+This is exploratory research. Metrics are benchmark-specific. Some repetitions share underlying data, and software checks cover implementation behavior. [Historical validation](VALIDATION.md) · [Original archive provenance](PROVENANCE.json) · [Export checksums](lab/EXPORTS.json)
+
+No repository-wide license has been selected. Publication does not grant reuse rights to the project code or weights. Third-party datasets have their own terms, listed in the [benchmark data index](generator/benchmarks/README.md) and applicable study reports.
