@@ -132,3 +132,15 @@ See [audits/H1_PRIOR_ART_MODELZOO_READINESS_2026-12-16.md](audits/H1_PRIOR_ART_M
 - The 44.8 MB Zenodo CIFAR-10 CNN sample is explicitly a rapid pipeline sample, not the exact paper models. Epoch 21–25 files must not be counted as independent lineages unless provenance proves distinct training runs.
 - Verdict: suitable conditionally for loader/replay smoke tests; not certified for confirmatory H1. Download, MD5 verification, archive inventory and run-ID grouping remain unperformed because the dataset download/API route was unavailable this cycle. Do not report model scores or lineage counts.
 - Next discriminating step: verify archive MD5 and metadata, group by independent training run, then run lineage-held-out retrieval/PCA/ridge/SANE comparisons only if at least five source and three target lineages are identifiable. Freeze scoring before held-out evaluation. Keep adaptation/distillation separate from strict weight-only synthesis.
+
+
+## 16 December 2026 — independent covariance-pilot gate audit
+
+- Audit: `audits/COVARIANCE_PILOT_INDEPENDENT_GATE_AUDIT.md` on `research/covariance-pilot-independent-gate-audit`.
+- Reviewed pinned pilot commit `89d676a3e6c17d511ae560a96b09a43197a4e1cb`, its frozen protocol, source diff, aggregate per-configuration report and focused tests/replay claims.
+- The predeclared 32-unit gate requires >=10% lower logit NMSE than both isotropic and random-prior controls in every configuration. Published means: digits MLP 0.015041 vs 0.021108/0.020665 (passes); digits CNN 0.246666 vs 0.270063/0.286404 (8.7% improvement vs isotropic; fails); cancer MLP 0.000725 vs 0.000696/0.001086 (worse than isotropic; fails). Overall gate failed.
+- Taxonomy correction: this is teacher-dependent shallow ReLU feature selection plus ridge readout (function approximation/compression), not strict H1 synthesis. Real-probe comparator uses 256 unlabeled target-training examples and is calibration/adaptation. CNN dense representation at width 32 is 2,378 scalars vs 1,024 original parameters, so it is not compression at that width. Timing excludes Gram construction and teacher training; no lifecycle conclusion.
+- No new model scores, local rerun, or per-seed raw archive verification in this audit. The aggregate results remain source-reported. Three focused tests and three export replays were reported by the pilot; parent full suite was not run.
+- Decision: stop covariance-heuristic tuning on this proxy; do not relabel it H1. Return to the public checkpoint archive/lineage verification gate. Strict H1 remains unsupported, not disproven.
+- Literature anchors reviewed: SANE (ICML 2024, https://proceedings.mlr.press/v235/schurholt24a.html); heterogeneous model-zoo WSL (arXiv:2504.10141, https://arxiv.org/abs/2504.10141); weight-generation memorization audit (CVPR 2026, https://openaccess.thecvf.com/content/CVPR2026/papers/Zeng_Generative_Modeling_of_Weights_Generalization_or_Memorization_CVPR_2026_paper.pdf).
+- No training/download/private data/paid compute. Main untouched; no merge, force-push, or settings changes.
