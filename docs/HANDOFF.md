@@ -20,3 +20,11 @@
 - Update the dated record after a run. When any gate fails, write down the smallest next test that could change the scaling decision.
 
 The multi-domain results share data or generated rules in several lanes. The 103k-donor protocol was fixed locally before scoring and committed publicly afterward. Use a public commit before future scoring when an independent timestamp matters. The evidence index links the raw measurements and the conditions behind each result. [Dated evidence](PROGRESS.md#evidence-index)
+
+## Independent donor-pair uncertainty audit (16 December 2026)
+
+The 1,408-row Experiment 09 CSV contains 12 pair-task groups, two task seeds per group, nested 32/64 support budgets, and one shared donor bank. A deterministic 50,000-replicate audit compared the few-shot trained compiler with the Opus Bayesian quadratic comparator.
+
+At 32 labels, mean group delta was +0.00011282315149736164 and the group-cluster interval crossed zero. At 64 labels, mean group delta was -0.00022431182971407840 and the interval remained below zero. A nested seed-resampling sensitivity analysis widened the 32-label interval but did not change the qualitative decision. Both analyses remain conditional on one donor bank.
+
+This is few-shot donor composition with target labels and a fitted interaction head, not strict H1 weight-only synthesis. The next discriminating experiment is replication across at least three independently trained donor banks and fresh target groups. See [nested uncertainty audit](../audits/donor_pair_nested_bootstrap_audit/README.md) and [current CODEX handoff](../CODEX_HANDOFF.md).
