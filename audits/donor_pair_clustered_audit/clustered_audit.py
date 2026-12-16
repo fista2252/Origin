@@ -56,6 +56,7 @@ def audit(path):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("csv", nargs="?", default="../results.csv")
+    ap.add_argument("csv", nargs="?", default=None)
     args = ap.parse_args()
-    print(json.dumps(audit(Path(args.csv)), indent=2, sort_keys=True))
+    csv_path = Path(args.csv) if args.csv else Path(__file__).resolve().parents[2] / "experiments" / "09_donor_compiler" / "results.csv"
+    print(json.dumps(audit(csv_path), indent=2, sort_keys=True))
