@@ -1,0 +1,22 @@
+{
+  "runtime": {"python": "3.13.5", "numpy": "installed", "torch": "2.10.0+cpu (available but unused)", "device": "CPU"},
+  "truth_seeds": [51001,51002,51003,51004,51005],
+  "input_seeds": [61001,61002,61003,61004,61005],
+  "initialization_seeds_reserved_only": [71001,71002,71003,71004,71005],
+  "minibatch_seeds_reserved_only": [81001,81002,81003,81004,81005],
+  "evaluation_seed": 91001,
+  "truth_sha256": ["79b130106b4aaf64e6b5bc445c69e03c00fd3777142f3c34936196ddd86b42cb","6ebead106b4c5c1ecc73a08cc0278b89b961a3e0513b6fc9e7ea774c43e936ded","d10173b0b2ff56c3c15c346fb463ef51bb479ba027b2784f511c7b924be5e60c","05bf4fe600a0902ba88c3925e52616a62c9eeb146a09a0267cd444eb14ea74ad","7932341eb9ed78be8a532363a21d67f533c8286142cbf962fcce36f7077e9e1b"],
+  "input_sha256": ["4bfad7d670ef992d05fe56e9523cd11017169745e6385476abdae4ae37259668","f8a97f4ddb47947908cb50ebf7a7373458fb0fe6f16dc012fd034f2a3dfb8e82","5ce3dc4dd1b67d0ce877c897284f0483f2707c23f232742fa973231b9171d658","03d762d96eb11034d5224d8e432fe29d2e799122649b71c46f8838f19f2051cb","894bac8961c418e9e79b1ff6dfbe53239e6b512151d3e34d66c0d1953d075cc1"],
+  "distinct_truth_hashes": 5,
+  "distinct_input_hashes": 5,
+  "distinct_reserved_seed_count": 20,
+  "within_abs_pearson_pairs": 330,
+  "cross_abs_pearson_pairs": 1440,
+  "within_abs_pearson_median": 0.18016734779236493,
+  "within_abs_pearson_p95": 0.4708995050057264,
+  "cross_abs_pearson_median": 0.1729566479290944,
+  "cross_abs_pearson_p95": 0.4798724494655353,
+  "cross_abs_pearson_max": 0.7750113604646238,
+  "donor_training_performed": false,
+  "target_scoring_performed": false
+}
