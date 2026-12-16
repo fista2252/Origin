@@ -42,10 +42,13 @@ def run():
             (within if i // DONORS == j // DONORS else cross).append(abs(float(corr[i, j])))
     truth_hashes = [sha(a) for a in bank_arrays]
     input_hashes = [sha(a) for a in input_arrays]
+    row_sets = [set(map(tuple, a.tolist())) for a in input_arrays]
+    row_overlaps = [len(row_sets[i] & row_sets[j]) for i in range(5) for j in range(i + 1, 5)]
     # Distinct seed namespaces are also checked, not just uniqueness within a namespace.
     reserved_seeds = TRUTH_SEEDS + INPUT_SEEDS + INIT_SEEDS + BATCH_SEEDS
     assert len(set(truth_hashes)) == 5
     assert len(set(input_hashes)) == 5
+    assert row_overlaps == [0] * 10
     assert len(set(reserved_seeds)) == 20
     assert all(a.shape == (10_000, 12) and np.isfinite(a).all() for a in bank_arrays)
     assert all(a.shape == (24_576, 8) and np.isfinite(a).all() for a in input_arrays)
@@ -55,6 +58,7 @@ def run():
         "minibatch_seeds_reserved_only": BATCH_SEEDS, "evaluation_seed": EVAL_SEED,
         "truth_sha256": truth_hashes, "input_sha256": input_hashes,
         "distinct_reserved_seed_count": len(set(reserved_seeds)),
+        "pairwise_exact_source_input_row_overlaps": row_overlaps,
         "within_abs_pearson_pairs": len(within), "cross_abs_pearson_pairs": len(cross),
         "within_abs_pearson_median": float(np.median(within)),
         "within_abs_pearson_p95": float(np.quantile(within, .95)),
