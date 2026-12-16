@@ -37,7 +37,7 @@ def main() -> int:
     print(f"EVIDENCE present={len(EXPECTED)-len(missing)}/{len(EXPECTED)} missing={len(missing)}")
     for name in missing:
         print(f"MISSING {name}")
-    return 1 if bad else 0
+    return 1 if bad or missing else 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
