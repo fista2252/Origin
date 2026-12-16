@@ -25,8 +25,8 @@ Delta is trained-compiler NMSE minus Opus Bayesian comparator NMSE; negative fav
 
 | Support | Group-cluster 95% | Nested seed-sensitivity 95% |
 |---|---:|---:|
-| 32 | [-0.0007094639332894407, +0.0012714105502513917] | [-0.000881368848703892, +0.00175290541050511] |
-| 64 | [-0.0003484288497215449, -0.00009786534867845874] | [-0.0003867196489528019, -0.00007627251078825519] |
+| 32 | [-0.000709367614939022, +0.0012714166114980582] | [-0.0008813296210531793, +0.0017529121211158727] |
+| 64 | [-0.0003484220428637924, -0.00009786513738472736] | [-0.0003866962565932769, -0.00007627161589584754] |
 
 Interpretation: no clear advantage at 32; small conditional within-bank advantage at 64. The nested interval is a sensitivity diagnostic, not a well-powered estimate of seed-population uncertainty. Both intervals condition on one donor bank. No H1 claim follows.
 
