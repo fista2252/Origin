@@ -20,3 +20,16 @@
 - Update the dated record after a run. When any gate fails, write down the smallest next test that could change the scaling decision.
 
 The multi-domain results share data or generated rules in several lanes. The 103k-donor protocol was fixed locally before scoring and committed publicly afterward. Use a public commit before future scoring when an independent timestamp matters. The evidence index links the raw measurements and the conditions behind each result. [Dated evidence](PROGRESS.md#evidence-index)
+
+
+## 2026-12-16 — CIFAR sample lineage/provenance readiness audit
+
+- Branch: `research/cifar-sample-lineage-provenance-audit`.
+- Audit: `audits/cifar_sample_lineage_provenance_audit/README.md`; machine-readable candidate manifest and standard-library validator/tests are alongside it.
+- Candidate: Zenodo 13144018 CIFAR-10 CNN sample, published 44.8 MB, MD5 `7d210344db91280ee0943dae089188b0`, filename `cifar10_cnn_sample_ep21-25.zip`. The SANE download script confirms the URL but does not verify the checksum or provide lineage mapping.
+- Important split rule: five epoch snapshots are not five independent lineages. Model count, run IDs, seeds, parent relationships, full tensor schema, and exact record-level licensing remain unverified.
+- Larger alternatives inspected: CIFAR-10 ResNet-18 archive 164.9 GB; CIFAR-100 ResNet-18 archive 41.7 GB. They exceed this bounded storage budget.
+- Download blocker: sample archive bytes could not be retrieved in this execution environment; published MD5 is recorded but not verified. No extraction, model loading, training, or scoring was performed.
+- CPU verification: 3/3 manifest validator tests passed; manifest has 0 schema errors and 2 epoch-snapshot warnings.
+- Decision: candidate corpus is not H1-eligible. This is a readiness blocker, not a negative H1 result. Do not train or score until checksum, exact license, architecture/tensor schema, and lineage-disjoint split are verified.
+- Next action: obtain the 44.8 MB archive in an environment with working Zenodo access; verify MD5; inspect ZIP member names and safe metadata only; map model IDs to run/seed/parent and epochs. If insufficient independent lineages, reject this sample for confirmatory H1 and identify another small licensed zoo.
