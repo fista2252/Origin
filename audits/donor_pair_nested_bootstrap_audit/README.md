@@ -23,8 +23,8 @@ Delta = trained-compiler NMSE minus Opus Bayesian NMSE; negative favors the comp
 
 | Support | Group-cluster 95% interval | Nested seed-sensitivity 95% interval |
 |---|---:|---:|
-| 32 | [-0.0007094639332894407, +0.0012714105502513917] | [-0.000881368848703892, +0.00175290541050511] |
-| 64 | [-0.0003484288497215449, -0.00009786534867845874] | [-0.0003867196489528019, -0.00007627251078825519] |
+| 32 | [-0.000709367614939022, +0.0012714166114980582] | [-0.0008813296210531793, +0.0017529121211158727] |
+| 64 | [-0.0003484220428637924, -0.00009786513738472736] | [-0.0003866962565932769, -0.00007627161589584754] |
 
 Group-cluster resampling draws 12 groups and retains each group's two-seed mean. Nested sensitivity resampling draws groups, then two seed observations within each sampled group. The nested interval is a sensitivity diagnostic only: two seeds are too few to estimate a broad seed population. Both intervals condition on one donor bank and cannot estimate donor-bank uncertainty.
 
