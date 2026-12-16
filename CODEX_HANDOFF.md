@@ -112,3 +112,13 @@ No new training or scoring was performed in this ledger-refresh cycle. No paid c
 - No training or target scoring was performed. A static audit script and two tests were added; tests were not executed in this remote-only environment.
 - Next experiment: at least five independently generated donor-bank populations, held out at bank level, with identical architecture/compute and frozen retrieval, kernel, RBF, random, unrelated, and support-only controls. Compute uncertainty over banks, not episodes. This is still support-labelled adaptation/assembly, not strict H1.
 - Main was not written. This branch is based directly on main commit `6a5cb7d60c7142c099a1cedc4b66fbe724558ca9`; verify branch and main refs after commit.
+
+
+## 16 December 2026 — Experiments 45–46 evidence completeness audit
+
+- Branch: `research/45-46-evidence-completeness-audit`.
+- Static source/protocol review of `research/codex-handoff-45-46/experiments/45_46_circuit_analysis`. CNN receptive-field unrolling and pooling-to-readout mapping are source-level consistent with the stated architecture; exact ReLU Gaussian Gram is appropriate for isotropic Gaussian inputs, not necessarily the digits distribution.
+- Evidence packaging blocker: source branch contains protocol, code, focused tests, replay script and freeze manifest, but not the claimed 4 per-seed CSVs, checks JSONs, two exports and two probe bundles. REPRODUCE.md says these reside in a companion ZIP supplied in chat. This run could not independently verify its hashes, execute tests, replay models or recompute the 144-row summary; no such execution is claimed.
+- Protocol gate does not require beating random-refit, empirical-input greedy kernel, or data-free distillation. Real-calibration uses 256 unlabeled training images and is privileged adaptation; it is not the weight-only arm. Existing report correctly records the CNN quality-retention gate failure and does not claim CNN compression.
+- Added `audits/45_46_evidence_completeness_audit/` with a packaging/hash checker, minimal tests, and decision report. This audit is not a new benchmark score and does not alter the prior negative result.
+- Next: recover/publish the companion evidence bundle with checksums before numerical reproduction. For a new pruning/function-approximation study, use a different real dataset and include empirical-kernel and data-free-distillation baselines. Strict H1 remains blocked on a licensed, accessible, lineage-disjoint public checkpoint corpus; do not relabel pruning/adaptation as synthesis.
