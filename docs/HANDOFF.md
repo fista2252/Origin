@@ -20,3 +20,12 @@
 - Update the dated record after a run. When any gate fails, write down the smallest next test that could change the scaling decision.
 
 The multi-domain results share data or generated rules in several lanes. The 103k-donor protocol was fixed locally before scoring and committed publicly afterward. Use a public commit before future scoring when an independent timestamp matters. The evidence index links the raw measurements and the conditions behind each result. [Dated evidence](PROGRESS.md#evidence-index)
+
+
+## Latest independent audit — 17 December 2026
+
+- Static source review found that Experiment 09 adds one scalar `rng.uniform(-0.35, 0.35)` offset per target episode, broadcast across all support and query rows. This is a common-mode target intercept, not iid observation noise.
+- Existing results are unchanged and remain valid for the stated clean composition task; they do not establish robustness to noisy labels. See [audit](../audits/target_common_mode_offset_audit/README.md).
+- No benchmark was rerun. The hosted session had GitHub connector access but no repository checkout/runtime; committed AST audit and tests were not executed here.
+- Next discriminating follow-up, only if noisy-label robustness is in scope: freeze a separate paired stress protocol with iid support/query noise at predeclared target-relative scales. Do not mutate Experiment 09's frozen protocol or mix noisy and clean scores.
+- This is support-labelled composition/adaptation, not strict H1 weight-only synthesis, pruning, or distillation. H1 remains unsupported.
