@@ -20,3 +20,9 @@
 - Update the dated record after a run. When any gate fails, write down the smallest next test that could change the scaling decision.
 
 The multi-domain results share data or generated rules in several lanes. The 103k-donor protocol was fixed locally before scoring and committed publicly afterward. Use a public commit before future scoring when an independent timestamp matters. The evidence index links the raw measurements and the conditions behind each result. [Dated evidence](PROGRESS.md#evidence-index)
+
+## 17 December 2026 — five-bank RNG preflight
+
+A bounded NumPy CPU preflight created five distinct truth-function banks using seeds 51001–51005 and five distinct 24,576-row source-input streams using 61001–61005. Initialization and minibatch seeds (71001–71005 and 81001–81005) are reserved for the full run but were not exercised here. All five truth and input hashes were distinct. Across 60 functions, median absolute Pearson correlation was 0.180167 within banks and 0.172957 across banks; max cross-bank correlation was 0.775011. These descriptive correlations do not prove statistical independence. No donor training or target scoring occurred. See [preflight protocol and exact hashes](../audits/five_bank_seed_preflight/README.md).
+
+**Decision:** proceed to a full five-bank run only with independent truth, input, Torch initialization, minibatch, task, support and query RNG streams, and bank-level uncertainty. This preflight is not an Experiment 09 reproduction and remains support-labelled composition/adaptation, not strict H1.
