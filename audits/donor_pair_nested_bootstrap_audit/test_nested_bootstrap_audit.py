@@ -1,6 +1,6 @@
 import unittest
 from pathlib import Path
-from nested_bootstrap_audit import load,summary
+from audits.donor_pair_nested_bootstrap_audit.nested_bootstrap_audit import load,summary
 ROOT=Path(__file__).parents[2]
 class AuditTests(unittest.TestCase):
  def test_structure_and_points(self):
