@@ -20,3 +20,8 @@
 - Update the dated record after a run. When any gate fails, write down the smallest next test that could change the scaling decision.
 
 The multi-domain results share data or generated rules in several lanes. The 103k-donor protocol was fixed locally before scoring and committed publicly afterward. Use a public commit before future scoring when an independent timestamp matters. The evidence index links the raw measurements and the conditions behind each result. [Dated evidence](PROGRESS.md#evidence-index)
+
+
+## 17 December 2026 — literature decision update
+
+See [December 2026 weight-generation prior-art audit](../audits/dec_2026_weight_generation_prior_art/README.md). Config2Weights (arXiv:2612.18451), Weight Space Reasoning (arXiv:2612.13259), and ICML 2026 NNiT materially expand the baseline map. Do not conflate adapter initialization followed by training with strict zero-update weight synthesis. Add structurally aligned generation and SANE/MultiZoo-SANE to the H2 comparison; keep prompt-based weight reasoning as a separate baseline. Literature audit only; no numerical reproduction or new ORIGIN score is claimed. Next execution-dependent test remains five genuinely independent donor populations, followed by a separately frozen H1/H2 comparison against retrieval, aligned interpolation, PCA/Gaussian, SANE/MultiZoo-SANE and NNiT-style structure-aware generation.
