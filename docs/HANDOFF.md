@@ -20,3 +20,12 @@
 - Update the dated record after a run. When any gate fails, write down the smallest next test that could change the scaling decision.
 
 The multi-domain results share data or generated rules in several lanes. The 103k-donor protocol was fixed locally before scoring and committed publicly afterward. Use a public commit before future scoring when an independent timestamp matters. The evidence index links the raw measurements and the conditions behind each result. [Dated evidence](PROGRESS.md#evidence-index)
+
+
+## 17 December 2026 — hierarchical RNG audit
+
+- New branch `research/five-bank-hierarchical-rng-audit` audits the prior paired-control seed plan.
+- Finding: one truth seed per bank did not fully specify distinct relevant and unrelated truth populations; one initialization seed also needed an explicit paired-clone operation.
+- Corrected protocol uses separate relevant/unrelated truth seeds, shared within-bank input/init/minibatch streams with explicit state cloning and schedule reuse, and bank-specific task/support/query streams. All 40 seeds are unique; diagnostic seed is isolated.
+- Local namespace assertions passed. No donor training or target scoring was performed. This is a protocol correction, not new H1 evidence.
+- Next: implement the full manifest generator, hash all generated arrays/states/schedules, then run the five-bank adaptation/composition replication. Keep strict H1 separate and zero-target-information.
