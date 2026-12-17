@@ -20,3 +20,9 @@
 - Update the dated record after a run. When any gate fails, write down the smallest next test that could change the scaling decision.
 
 The multi-domain results share data or generated rules in several lanes. The 103k-donor protocol was fixed locally before scoring and committed publicly afterward. Use a public commit before future scoring when an independent timestamp matters. The evidence index links the raw measurements and the conditions behind each result. [Dated evidence](PROGRESS.md#evidence-index)
+
+## 17 December 2026 — covariance-pilot aggregation audit
+- Independently recomputed the 32-unit gate from all four per-seed rows in the committed covariance-pilot CSV. Gate failure confirmed: digits MLP passes; digits CNN misses the isotropic 10% threshold (8.66% reduction); cancer MLP is 4.13% worse than isotropic. Do not average configurations to hide failures.
+- The full covariance prior is a teacher-compression/kernel-prior heuristic, not strict H1 synthesis. The real-input comparator uses 256 unlabeled training examples and is privileged calibration/adaptation. The 32-unit dense CNN export (2,378 scalars) exceeds the original compact CNN (1,024), so it is not compression.
+- Added an independent aggregation checker and test on `research/covariance-pilot-seed-aggregation-audit`. It audits 72 width-32 rows (3 configurations × 6 methods × 4 seeds); split seed is the unit. It does not replay teacher training.
+- Decision: archive this covariance heuristic as gate-failed; no further tuning absent a genuinely different mechanism. Next priority: strict H1 matched-exposure testing on public licensed, lineage-disjoint model weights with retrieval, aligned interpolation, PCA/ridge, and homogeneous-vs-heterogeneous controls. Five-bank synthetic composition remains a separate adaptation track.
