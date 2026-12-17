@@ -33,3 +33,14 @@ Use bounded CPU jobs with memory headroom. No paid jobs or external spending. No
 - Decision: sample remains NOT H1-eligible. This audit corrects a fail-open software gate; it does not prove the candidate dataset passes provenance requirements or establish H1.
 - Next: obtain the 44.8 MB public archive, verify its bytes against MD5 `7d210344db91280ee0943dae089188b0`, inspect only safe metadata, and map independent training lineages. Reject as confirmatory H1 data if 5 source + 3 disjoint held-out target lineages cannot be demonstrated.
 - New branch: `research/strict-h1-corpus-gate-audit`, based on `research/cifar-sample-lineage-provenance-audit`. Main remains `6a5cb7d60c7142c099a1cedc4b66fbe724558ca9`; no main write, merge, force-push, paid compute or external spending.
+
+
+## 17 December 2026 — active-library mismatch confidence audit
+
+- New branch: `research/active-library-mismatch-audit`, based on the strict-H1 corpus-gate research line. Report: `audits/active_library_mismatch_audit/REPORT.md`.
+- Audited the published 96-trial active task-specification pilot's committed README, code, and aggregate summary. This is target-query active identification/adaptation, explicitly outside strict H1/H2.
+- At 16 answers, out-of-library XOR mean posterior vs held-out accuracy was 0.849836 vs 0.473796 (clean answers; gap +0.376040), and 0.749050 vs 0.476725 (10% answer noise; gap +0.272325). In-library adaptive accuracy was 1.000000 clean and 0.982829 noisy.
+- At 16 answers, out-of-library adaptive accuracy was below passive ridge, fixed-design and passive-query baselines in both noise conditions. This is a descriptive aggregate audit, not a calibration curve or significance test.
+- Decision: posterior normalized over a misspecified candidate library is not a calibrated probability of correctness. Do not tune a rejection threshold on these same trials. A future mismatch detector needs independent validation task families and must report coverage, accepted-task error and in-library false rejects; abstentions do not count as successful construction.
+- Limitations: inspected published aggregate `summary.json`; raw per-trial stdout/predictions were not available in the inspected path. The pilot was not rerun. No new model score or public-benchmark result was produced. No strict H1/H2 claim changes.
+- Primary next step remains obtaining the public checkpoint archive and passing the fail-closed corpus gate before strict H1/H2 scoring. No paid compute, private samples, checkpoint deserialization, or main-branch writes.
