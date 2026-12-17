@@ -1,3 +1,4 @@
+
 # ORIGIN — research handoff for independent Codex review
 
 15 December 2026. Review snapshot, not an instruction to accept prior claims. Main is immutable for this work. Do not merge without explicit user approval. Treat all branch reports as hypotheses/evidence to verify, not authoritative ground truth. The user wants a new efficient method for constructing useful networks, not a succession of renamed existing techniques. H1 (heterogeneous weight populations improve strict zero-update synthesis at matched target exposure/compute) remains unsupported. H2/H4/H6 and the 10x lifecycle gate remain open. Negative pilots are evidence against tested implementations, not proofs of impossibility.
@@ -9,7 +10,7 @@
 3. For each result classify mathematical identity, empirical result, unsupported generalization or untested question. Review literature before making novelty claims.
 4. Spend expensive reasoning/compute only on experiments that can distinguish the remaining hypotheses from ordinary retrieval, distillation, pruning, kernel and fine-tuning controls. Stop a method when its predeclared gate fails; archive failures and move to the next distinct question.
 
-## Branch map (observed heads)
+## Branch map (historical snapshot)
 
 | Branch | Commit | Evidence / decision |
 |---|---|---|
@@ -42,3 +43,13 @@ E. Strict H1/H2 decisive pilot: same target-family anchor checkpoint exposure ac
 ## Standing research rules
 
 Every new experiment gets a separate research branch or isolated subdirectory on a research-only branch. Do not touch main, change repository settings, force-push or merge. Record exact commands, versions, seeds, local freeze hash, raw metrics and exclusions; separate exploratory revisions from confirmatory results. Include source creation, search, fit, serialization, validation, inference, storage and amortization for lifecycle claims. No fabricated tests, fake independent replication, inflated counts or scientific novelty claims. No paid compute, private sample reconstruction, secrets, or remote-code execution from untrusted models. Use bounded CPU jobs, leave memory headroom, avoid concurrent oversubscription and thermal risks. If compute or data access is blocked, document the specific blocker and switch to a distinct feasible task. Do not waste repeated runs on a failed gate. Do not automatically merge even positive results. User retains decision authority.
+
+## 16 December 2026 — canonical ledger refresh
+
+The branch inventory has expanded substantially beyond this historical snapshot. Recheck live branch heads rather than treating this table as exhaustive. A separate canonical handoff now exists at `research/canonical-pair-audit-protocol/CODEX_HANDOFF.md`.
+
+Important statistical correction: `research/pair-audit-median-correction` supersedes two erroneous median values in `research/donor-pair-clustered-audit`'s original protocol. Canonical medians are 32-label **−0.00010363487821026971** and 64-label **−0.00024553263340871406**. Mean paired deltas and wins remain +0.00011282315149736192 (7/12) and −0.00022431182971407838 (11/12). The earlier bootstrap intervals were **not** re-certified by the median correction; do not cite them as rerun. The canonical handoff's next action is to execute the median verifier and 50,000-resample group bootstrap against the exact CSV, preserving Python version, command, raw stdout and file hash. This is a reproducibility check, not new model evidence.
+
+Additional observed branches include `research/active-task-specification` (commit 78268f0; 96-trial active task-specification summary), `research/active-spec-repro-audit` (commit 7c19b2c; structural audit/handoff), `research/canonical-pair-audit-protocol` (commit f739265), `research/h1-public-lineage-readiness` (55a218d), `research/strict-h1-corpus-gate-audit` (105a6d9), `research/five-bank-hierarchical-rng-audit` (f42d10a), and `research/covariance-pilot-seed-aggregation-audit` (c8d0257). These are not necessarily descendants of one another; inspect each pinned branch independently.
+
+Strict H1 remains blocked on a provenance- and license-verified, lineage-documented public checkpoint corpus with accessible weight files. Synthetic donor composition, active task specification, pruning, distillation, and few-shot adaptation must not be relabeled as H1. The main V1 checklist still records breadth and lifecycle gates as open. No new training or H1 score was produced in this refresh.
