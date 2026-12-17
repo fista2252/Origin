@@ -22,4 +22,5 @@ class InitializationLineageTests(unittest.TestCase):
         self.assertTrue(all(row["parameter_count"] == 2464 for row in result["records"]))
 
 
-if __(true)
+if __name__ == "__main__":
+    unittest.main()
