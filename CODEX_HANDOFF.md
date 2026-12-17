@@ -53,3 +53,19 @@ Important statistical correction: `research/pair-audit-median-correction` supers
 Additional observed branches include `research/active-task-specification` (commit 78268f0; 96-trial active task-specification summary), `research/active-spec-repro-audit` (commit 7c19b2c; structural audit/handoff), `research/canonical-pair-audit-protocol` (commit f739265), `research/h1-public-lineage-readiness` (55a218d), `research/strict-h1-corpus-gate-audit` (105a6d9), `research/five-bank-hierarchical-rng-audit` (f42d10a), and `research/covariance-pilot-seed-aggregation-audit` (c8d0257). These are not necessarily descendants of one another; inspect each pinned branch independently.
 
 Strict H1 remains blocked on a provenance- and license-verified, lineage-documented public checkpoint corpus with accessible weight files. Synthetic donor composition, active task specification, pruning, distillation, and few-shot adaptation must not be relabeled as H1. The main V1 checklist still records breadth and lifecycle gates as open. No new training or H1 score was produced in this refresh.
+
+
+## 17 December 2026 — Experiment 09 exact paired-inference audit
+
+New branch: `research/experiment09-exact-paired-inference-audit`.
+
+A deterministic exhaustive sign-flip analysis was performed on the main-branch Experiment 09 pair-family `trained_compiler - opus_bayes` contrasts. The source CSV Git blob is `fe6b45bf3b56f819ba167a3fce6d0dc04f94157d`. Inferential unit is 12 task groups; each group contrast averages seeds 40109 and 40111. All 4096 sign assignments were enumerated separately at support 32 and 64.
+
+- Support 32: mean delta +0.00011282315149736164; 7/12 compiler wins; exact two-sided sign-flip p=0.93408203125; Holm p=0.93408203125; leave-one-group-out mean range crosses zero.
+- Support 64: mean delta -0.00022431182971407838; 11/12 wins; exact sign-flip p=0.0078125; Holm p=0.015625; leave-one-group-out mean remains negative [-0.0002648962266864127, -0.0001899353336488988]. Secondary sign test p=0.00634765625, Holm p=0.0126953125.
+
+Decision: support-specific evidence only. 64-label pair condition is directionally consistent against Opus Bayesian comparator; 32-label condition is not. This does not repair the disputed percentile-bootstrap intervals and does not establish H1. Experiment 09 is few-shot donor composition with fitted heads, not strict zero-target-information weight synthesis.
+
+Committed standard-library script, unit tests, frozen protocol, machine-readable contrasts and report are under `audits/experiment09_exact_inference/`. The exact enumeration was computed in the analysis runtime; the committed Python script/tests were not executed from a local checkout in this session. Clean-checkout script execution remains open.
+
+Next discriminating empirical experiment remains the frozen five-bank confirmatory donor replication with independent bank-level contrasts and within-bank paired relevant/unrelated controls. Strict H1 remains separate and blocked on a licensed, lineage-verified public checkpoint corpus. Do not conflate weight-only synthesis with few-shot adaptation, pruning, or distillation.
