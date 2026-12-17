@@ -120,3 +120,17 @@ Branch: `research/modelzoo-cross-dataset-init-lineage-audit` (based on `research
 
 **Next gate:** obtain and checksum a licensed raw archive; inspect trial/config metadata safely; compare actual checkpoint tensor hashes without unsafe pickle execution; create a lineage manifest grouped by seed across datasets. Only then consider strict H1 scoring. H1 remains unsupported; H2 open. No target examples/anchors/refinement in the strict track. Adaptation, pruning, and distillation remain separate.
 
+
+
+## 17 December 2026 — Model Zoo initializer evidence-scope correction
+
+Branch: `research/modelzoo-init-lineage-proof-audit`.
+
+- Review artifacts: `audits/modelzoo_init_lineage_proof/REPORT.md`, `PROTOCOL.md`, `test_evidence_scope.py`, and `prior_audit_source_excerpt.py`.
+- Finding: the previous `audit.py` calls the same seed-only `initialized_state_hash(seed)` function twice for each purported MNIST/Fashion-MNIST pair. Dataset identity/config is not an input to the function. Thus 6/6 is deterministic self-repeat, not an independently instantiated cross-dataset execution comparison.
+- Correction: preserve the prior report but downgrade the 6/6 cross-dataset measurement. The separate source review still supports a **conditional source-level inference**: both inspected generator scripts use the same visible CNN construction settings and seed grid; the shared wrapper resets Torch/NumPy seeds immediately before constructing the same CNN; the CNN initializer is deterministic under the same runtime. This predicts same-seed initial states if the inspected source path is what the archives used.
+- Not observed: no raw archive, initial checkpoint, trained checkpoint, trial lineage, or archive hash was inspected. Do not claim actual checkpoint equality. Trained weights are expected to diverge after training on different datasets.
+- Decision: keep equal numeric seeds across MNIST/Fashion-MNIST grouped as paired-lineage candidates for future splits, but mark this as a source-derived dependency pending archive validation. This is not H1/H2 evidence and no training/scoring was performed.
+- Next action: obtain licensed archives, verify checksums, inventory run/config/seed/parent metadata without deserializing payloads, then safely compare actual saved checkpoint hashes. If inaccessible with free resources, stop the corpus route and record the concrete blocker.
+- Classification remains strict H1 unsupported, H2 open. Adaptation, pruning, distillation, initialization and weight-only synthesis remain separate.
+- Resource/integrity: no paid compute, external spending, private data, or secrets. No main write, merge, force-push, or settings change.
