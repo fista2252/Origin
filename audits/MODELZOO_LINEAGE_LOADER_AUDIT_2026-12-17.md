@@ -36,7 +36,7 @@ The CIFAR-10 small uniform generator inspected here:
 - Writes Ray Tune trial directories, `config.json`, and per-trial `result.json` records.
 - Saves checkpoints at each configured output epoch.
 
-This is useful because independent initialization/training seeds can define candidate model-run lineages while keeping the dataset and architecture fixed. It does **not** provide independent datasets or independent task families.
+This is useful because independent initialization/training seeds can define candidate model-run lineages while keeping the dataset and architecture fixed. The inspected model wrapper calls `torch.manual_seed(seed)` and `np.random.seed(seed)` before constructing the model, and the MNIST/Fashion-MNIST scripts reuse the same seed range. This creates a testable opportunity for paired initializations across the two zoos: verify whether same-seed initial checkpoint hashes match before assuming they do. It does **not** provide independent datasets or independent task families.
 
 ## Loader-level lineage finding
 
@@ -63,7 +63,7 @@ The published loader calls `torch.load(...)` on checkpoint files without an expl
 
 ## Recommended candidate design
 
-Start with a small, same-architecture, grayscale CNN-s set (for example MNIST, Fashion-MNIST, and USPS) rather than mixing arbitrary architectures. Before treating these as comparable, inspect each zoo's exact model config and layer tensor shapes. A matching architecture label is not sufficient if parameter shapes or preprocessing differ.
+Start with MNIST and Fashion-MNIST CNN-s, whose inspected generator scripts specify the same visible CNN settings (one input channel, tanh, zero dropout, uniform initialization, batch size 10, 50 epochs, learning rate 3e-4, weight decay 0, seeds 1–1000, dataset seed 42). USPS is a possible third zoo, but its script uses a different weight decay (1e-3), so it should be a separate matched-configuration stratum or explicitly harmonized rather than silently pooled. The inspected CNN constructor has a fixed 10-output final linear layer; the generator scripts' differing `model::o_dim` values are not visibly consumed by that constructor, so confirm actual tensor shapes from archive metadata/checkpoints before declaring compatibility. A matching architecture label is not sufficient if parameter shapes or preprocessing differ.
 
 For every candidate checkpoint, build a manifest with at least:
 - dataset/zoo DOI and exact archive version;
@@ -136,5 +136,9 @@ No benchmark scores should be produced until this gate passes.
 - Dataset auxiliaries: https://github.com/ModelZoos/ModelZooDataset/blob/main/code/checkpoints_to_datasets/dataset_auxiliaries.py
 - Training wrapper: https://github.com/ModelZoos/ModelZooDataset/blob/main/code/model_definitions/def_NN_experiment.py
 - CIFAR-10 small uniform generator: https://github.com/ModelZoos/ModelZooDataset/blob/main/code/zoo_generators/train_zoo_cifar10_small_uniform.py
+- MNIST generator: https://github.com/ModelZoos/ModelZooDataset/blob/main/code/zoo_generators/train_zoo_mnist_uniform.py
+- Fashion-MNIST generator: https://github.com/ModelZoos/ModelZooDataset/blob/main/code/zoo_generators/train_zoo_f_mnist_uniform.py
+- USPS generator: https://github.com/ModelZoos/ModelZooDataset/blob/main/code/zoo_generators/train_zoo_usps_uniform.py
+- Model and seed construction: https://github.com/ModelZoos/ModelZooDataset/blob/main/code/model_definitions/def_net.py
 - SANE rapid-evaluation sample readiness audit in ORIGIN: `research/cifar10-sample-readiness-audit`
 - ORIGIN strict H1 prior-art boundary: `research/h1-prior-art-modelzoo-audit`
