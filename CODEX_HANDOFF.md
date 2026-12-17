@@ -53,3 +53,19 @@ Important statistical correction: `research/pair-audit-median-correction` supers
 Additional observed branches include `research/active-task-specification` (commit 78268f0; 96-trial active task-specification summary), `research/active-spec-repro-audit` (commit 7c19b2c; structural audit/handoff), `research/canonical-pair-audit-protocol` (commit f739265), `research/h1-public-lineage-readiness` (55a218d), `research/strict-h1-corpus-gate-audit` (105a6d9), `research/five-bank-hierarchical-rng-audit` (f42d10a), and `research/covariance-pilot-seed-aggregation-audit` (c8d0257). These are not necessarily descendants of one another; inspect each pinned branch independently.
 
 Strict H1 remains blocked on a provenance- and license-verified, lineage-documented public checkpoint corpus with accessible weight files. Synthetic donor composition, active task specification, pruning, distillation, and few-shot adaptation must not be relabeled as H1. The main V1 checklist still records breadth and lifecycle gates as open. No new training or H1 score was produced in this refresh.
+
+
+## 17 December 2026 — independent Experiments 45–46 micro-reproduction
+
+Branch: `research/45-46-independent-repro-audit`. See `audits/EXPERIMENTS_45_46_INDEPENDENT_REPRO_AUDIT_2026-12-17.md`.
+
+- Inspected the frozen 45–46 protocol, README, reproduction instructions, source, tests, and freeze manifest.
+- Independently mirrored the three focused circuit tests on CPU: Gaussian ReLU Gram closed-form entries PASS (4/4 at 1e-12); CNN-to-dense compilation PASS (allclose at 1e-12); redundant-subset residual PASS (0.0, threshold <1e-8).
+- Environment: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, PyTorch 2.10.0+cpu. This is a mathematical micro-reproduction, not direct execution of the repository test runner.
+- Full 144-row/four-seed benchmark reproduction remains BLOCKED: the branch contains the nine source/protocol files but no raw per-seed CSVs, check JSONs, NPZ exports or companion ZIP. The README says those artifacts are in a chat-supplied `ORIGIN_Circuit_45_46.zip`; that archive was not available in this run. Freeze SHA-256 entries were inspected but not independently verified.
+- Preserve the prior overall gate failure: the README reports MLP analytic width-32 balanced accuracy 96.30% vs teacher 96.77%, but CNN 84.01% vs teacher 95.97%, below the frozen 95% retention requirement. No aggregate pass.
+- Method classification: teacher-dependent compression / analytic readout refit, not strict H1/H2. No heterogeneous checkpoint-population generator, no target-zero-update generation, and no H1 score.
+- Independent methodological audit: isotropic Gaussian ReLU Gram is exact for its assumed Gaussian input law, not automatically for the digit distribution; CNN unrolling destroys parameter sharing and the reported 2,378-scalar 32-unit dense model is larger than the original 1,024-parameter CNN; analytic Gram cost is excluded from reported fit timing.
+- Next action: recover and verify the companion ZIP before claiming full reproduction. Then, only as a separate non-H1 function-compression study, test a source-only covariance-informed functional metric on a second public dataset against Gaussian, random, magnitude, data-free distillation and structure-preserving CNN filter pruning. Keep any real-target calibration arm explicitly privileged/adaptation.
+- No new benchmark training or scoring; no paid compute, private data, external spending, or main-branch changes.
+
