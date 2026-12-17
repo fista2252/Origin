@@ -37,3 +37,18 @@ The older `research/codex-handoff-45-46` snapshot lists the earlier solver, fast
 ## Standing constraints
 
 Bound CPU work and retain memory headroom. No paid compute or external spending. Do not reconstruct private samples or access secrets. Preserve raw evidence and failed gates. If runtime/data access is blocked, perform a distinct reproducibility or literature audit and state the blocker. User retains all merge and scaling decisions.
+
+
+## 17 December 2026 — independent pair-bootstrap rerun
+
+A bounded reproducibility rerun was added on `research/pair-bootstrap-independent-rerun` under `audits/pair_bootstrap_independent_rerun/`.
+
+- Source: main `experiments/09_donor_compiler/results.csv`, Git blob SHA `fe6b45bf3b56f819ba167a3fce6d0dc04f94157d`.
+- Retrieved and parsed the full public CSV; verified 12 sorted target groups, both task seeds (40109, 40111), and both comparator methods for each support. Recomputed paired group deltas.
+- Corrected medians reproduce exactly: 32 labels `-0.00010363487821026971`; 64 labels `-0.00024553263340871406`. Mean deltas and wins also reproduce.
+- Independently ran the frozen 50,000-resample algorithm in Python on the extracted ordered group-delta vectors (seed 20261216, RNG reset per support). Obtained 32-label interval `[-0.000709508168889895, 0.0010690172083799626]` and 64-label interval `[-0.0003470143012193044, -0.00011786766220643503]`. These differ from the published intervals in both cases.
+- Integrity limitation: no checked-out repository filesystem was available, so the committed full-CSV runner was not invoked locally against a saved CSV; the run used the complete CSV retrieved through GitHub and the extracted group deltas. Python version/stdout from the original prior run are unavailable. Do not assert why the intervals differ.
+- Decision: bootstrap reproduction gate **FAILED / unresolved**. Do not use either interval as canonical until the committed runner is run against the exact CSV from a checkout and the original ordering/runtime behavior is explained. Corrected point estimates remain valid.
+- Classification: Experiment 09 is few-shot donor composition/head fitting, not strict H1 weight-only synthesis, pruning, or distillation. The single donor bank still prevents independent-population inference.
+
+Next discriminating action: run `python audits/pair_bootstrap_independent_rerun/bootstrap_audit.py experiments/09_donor_compiler/results.csv` from a clean checkout of this branch with Python version and stdout captured; then compare the resulting group order and intervals with both historical implementations. After resolving that, prioritize three independently trained donor banks with fresh target groups. Strict H1 remains blocked on a licensed, provenance-verified checkpoint corpus with accessible weights.
