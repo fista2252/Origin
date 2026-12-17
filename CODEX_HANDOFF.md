@@ -102,3 +102,21 @@ Do not spend another synthetic mixture run. Assemble a provenance- and license-a
 
 ### Resource/integrity statement
 No new training or scoring was performed in this ledger-refresh cycle. No paid compute, external spending, private samples, or secrets were used. No writes to main, merges, force-pushes, or repository-setting changes were made.
+
+
+## 17 December 2026 — Model Zoo cross-dataset initialization-lineage audit
+
+Branch: `research/modelzoo-cross-dataset-init-lineage-audit` (based on `research/modelzoo-lineage-loader-audit`).
+
+- Frozen protocol: `audits/modelzoo_init_lineage/PROTOCOL.md`.
+- Safe source reconstruction: `audits/modelzoo_init_lineage/audit.py`.
+- Tests: `audits/modelzoo_init_lineage/test_audit.py`.
+- Exact fingerprints/environment: `audits/modelzoo_init_lineage/results.json`.
+- Report: `audits/modelzoo_init_lineage/REPORT.md`.
+
+**Result:** reconstructed the public ModelZoo CNN-s initialization and tested seeds 1, 2, 3, 42, 999 and 1000 on CPU. Same-seed MNIST/Fashion-MNIST reconstructions matched exactly for 6/6 pairs; all six distinct seeds produced distinct hashes. Each CNN has 2,464 parameters. Environment: Python 3.13.5, PyTorch 2.10.0+cpu, NumPy 2.3.5, one Torch thread. Three equivalent assertions passed in the analysis runtime. The committed standalone test module still needs clean-checkout execution.
+
+**Interpretation:** source-code-derived paired initialization dependency only. No raw archives were downloaded and no saved initial or trained checkpoints were inspected. Do not claim identical trained weights. For future split design, group equal numeric seeds across these two dataset zoos or explicitly model the paired-seed relation. This strengthens the parent Model Zoo loader/lineage audit; it is not an H1 result.
+
+**Next gate:** obtain and checksum a licensed raw archive; inspect trial/config metadata safely; compare actual checkpoint tensor hashes without unsafe pickle execution; create a lineage manifest grouped by seed across datasets. Only then consider strict H1 scoring. H1 remains unsupported; H2 open. No target examples/anchors/refinement in the strict track. Adaptation, pruning, and distillation remain separate.
+
