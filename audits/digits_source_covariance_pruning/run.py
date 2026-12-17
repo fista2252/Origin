@@ -14,7 +14,7 @@ def choose(G,V,k):
   i=int(np.argmax(score)); sel.append(i); den=np.sqrt(max(diag[i],1e-15)); a=(G[:,i]-L[:,:j]@L[i,:j])/den; L[:,j]=a; rem-=a[:,None]*(rem[i]/den); diag=np.maximum(diag-a*a,0)
  return np.asarray(sel)
 def fit(G,V,s):
- A=G[np.ix_(s,s)]; lam=1e-8*max(float(np.trace(A))/len(s),1e-12); return np.linalg.solve(A+lam*np.eye(len(s)),G[:,s]@V)
+ A=G[np.ix_(s,s)]; lam=1e-8*max(float(np.trace(A))/len(s),1e-12); return np.linalg.solve(A+lam*np.eye(len(s)),G[s,:]@V)
 def run():
  torch.set_num_threads(1); X,y=load_digits(return_X_y=True); tr,te=train_test_split(np.arange(len(y)),test_size=.25,random_state=7319,stratify=y); sc=StandardScaler().fit(X[tr]); Xtr=sc.transform(X[tr]).astype(np.float32); Xte=sc.transform(X[te]).astype(np.float32); rows=[]; teachers=[]
  for seed in (731,733,739,743,751):
