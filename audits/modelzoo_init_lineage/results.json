@@ -1,0 +1,61 @@
+{
+  "scope": "Deterministic source reconstruction only; not trained checkpoints or an H1 score.",
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "device": "CPU",
+    "torch_threads": 1
+  },
+  "procedure": "Reconstructed inspected ModelZoo CNN constructor; torch.manual_seed(seed), np.random.seed(seed), then initialize Conv2d/Linear weights with uniform_ and fill biases with 0.01. SHA-256 covers ordered state-dict names, shapes and tensor bytes.",
+  "seeds": [
+    1,
+    2,
+    3,
+    42,
+    999,
+    1000
+  ],
+  "paired_same_seed_matches": 6,
+  "paired_same_seed_total": 6,
+  "distinct_seed_hashes": 6,
+  "parameter_count": 2464,
+  "records": [
+    {
+      "seed": 1,
+      "sha256": "84b2e059f0de8e1203f2445dc9a498dcfbdf16060023c62ad23b8c776b0a974b",
+      "same_seed_match": true
+    },
+    {
+      "seed": 2,
+      "sha256": "b9890db004b9d3984b61b367da8e57e0f42f0e4f88c0b2025c18a4ca967292be",
+      "same_seed_match": true
+    },
+    {
+      "seed": 3,
+      "sha256": "6b22bfdf234d3938046edf20f24670ba211a9831c3fa8bd7337659e18beec06d",
+      "same_seed_match": true
+    },
+    {
+      "seed": 42,
+      "sha256": "bba3522a65454ccba120cfb92745b2a9f49583b2ce1f606c8f717b5e365c16a3",
+      "same_seed_match": true
+    },
+    {
+      "seed": 999,
+      "sha256": "c3237a77b758a347dc93461217d15cee8347c70b2077614af2da73939236d0c8",
+      "same_seed_match": true
+    },
+    {
+      "seed": 1000,
+      "sha256": "495a52d6b26d932c7b8ed604fd6cf18bc2a01df0f1d79771b7f4d0ab44798e9d",
+      "same_seed_match": true
+    }
+  ],
+  "tests": {
+    "passed": 3,
+    "failed": 0,
+    "description": "Equivalent assertions for same-seed identity, different-seed diversity and parameter count; test file committed for clean-checkout execution."
+  },
+  "decision": "PASS for reconstructed initializer identity. Actual archive initialization and trained-checkpoint lineage remain unverified."
+}
