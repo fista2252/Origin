@@ -37,3 +37,12 @@ The older `research/codex-handoff-45-46` snapshot lists the earlier solver, fast
 ## Standing constraints
 
 Bound CPU work and retain memory headroom. No paid compute or external spending. Do not reconstruct private samples or access secrets. Preserve raw evidence and failed gates. If runtime/data access is blocked, perform a distinct reproducibility or literature audit and state the blocker. User retains all merge and scaling decisions.
+
+
+## 17 December 2026 — independent pair CSV cross-check
+
+A separate JavaScript parser fetched main's `experiments/09_donor_compiler/results.csv` (1,408 rows; blob SHA `fe6b45bf3b56f819ba167a3fce6d0dc04f94157d`) and independently recomputed the pair-family, two-task-seed group aggregates. It exactly reproduced the canonical 32-label mean/median/wins (+0.00011282315149736192 / -0.00010363487821026971 / 7 of 12) and 64-label values (-0.00022431182971407838 / -0.00024553263340871406 / 11 of 12). Full group deltas and ranges are recorded in `audits/pair_csv_independent_crosscheck/REPORT.md` on `research/pair-csv-independent-crosscheck`.
+
+This validates CSV parsing, row selection, seed pairing and point-estimate aggregation independently. It does not certify the 50,000-resample bootstrap, reproduce model training, or provide independent donor-bank replication. The bootstrap discrepancy in `research/pair-bootstrap-reproduction-audit` remains an open historical reproducibility issue. Experiment 09 remains support-labelled donor composition/adaptation, not strict H1, pruning or distillation.
+
+Next empirical discriminator remains the five-bank paired donor replication using the frozen hierarchical seed namespaces, with hashed truth/input/init/order/task/support/query artifacts before any scoring. Strict H1 remains blocked on a license- and lineage-verified public checkpoint corpus. No model training or new performance score was produced in this cross-check.
