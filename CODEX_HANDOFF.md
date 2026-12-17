@@ -37,3 +37,24 @@ The older `research/codex-handoff-45-46` snapshot lists the earlier solver, fast
 ## Standing constraints
 
 Bound CPU work and retain memory headroom. No paid compute or external spending. Do not reconstruct private samples or access secrets. Preserve raw evidence and failed gates. If runtime/data access is blocked, perform a distinct reproducibility or literature audit and state the blocker. User retains all merge and scaling decisions.
+
+
+## 17 December 2026 — strict H1 prior-art and pilot review
+
+New review branch: research/strict-h1-prior-art-discriminating-review. See research_reviews/STRICT_H1_PRIOR_ART_AND_DECISIVE_PILOT_2026-12-17.md.
+
+### Evidence / decision ledger
+- Reviewed the original hypotheses, journey, V1 checklist, historical handoff 45–46, canonical pair handoff, covariance gate audit, covariance per-seed aggregation audit, five-bank seed preflight, and covariance pilot protocol/source/results.
+- Covariance-prior gate is already failed across configurations; do not tune the same heuristic again. It is teacher-dependent functional approximation/unit selection, not H1.
+- Five-bank preflight passed distinct truth/input hash and no exact source-input overlap checks, but did not initialize/train donors or score targets. It is not an empirical replication.
+- Prior art reviewed: SANE (ICML 2024), D2NWG (ICLR 2025), Falk et al. public model-hub representations (2025), and Zeng et al. weight memorization analysis (CVPR 2026). Weight-space representations, conditional diffusion, and heterogeneous public-hub transfer are already prior art. The decisive ORIGIN gap is matched, lineage-disjoint, strict zero-update functional synthesis.
+- No training, dataset download, or new score was performed because this run lacked a local checkout/runtime and verified archive bytes. Do not report this literature review as an experiment.
+
+### Next discriminating action
+1. Acquire or identify a public licensed raw-checkpoint archive with immutable version/checksum and run-level lineage metadata.
+2. Apply the eligibility gate in the new review: >=5 source lineages per condition, >=3 held-out target lineages per condition, architecture/tensor compatibility, no shared initialization/duplicate/resumed lineage across partitions.
+3. Freeze homogeneous vs heterogeneous generators and retrieval, alignment/interpolation, PCA/ridge, noise/Gaussian controls at matched source count and compute before scoring.
+4. Score complete generated states immediately with zero target examples/anchors/updates. Keep target-trained reference privileged and separate.
+5. If corpus eligibility fails, reject it and move to a different corpus; do not substitute synthetic adaptation or teacher pruning and call it H1.
+
+H1 remains unsupported, not disproven. H2 remains open. No main changes, merge, force-push, paid compute, external spending, private data, or secrets.
