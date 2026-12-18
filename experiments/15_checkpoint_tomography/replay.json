@@ -1,0 +1,17 @@
+[
+  {
+    "file": "export_cancer.npz",
+    "max_abs_difference": 3.3306690738754696e-16,
+    "reference_relative_mse": 1.0928771038818615e-28
+  },
+  {
+    "file": "export_diabetes.npz",
+    "max_abs_difference": 3.3306690738754696e-16,
+    "reference_relative_mse": 9.203172693532582e-29
+  },
+  {
+    "file": "export_digits.npz",
+    "max_abs_difference": 2.220446049250313e-16,
+    "reference_relative_mse": 1.708975148649167e-30
+  }
+]
