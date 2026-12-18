@@ -1,0 +1,144 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "c_star": {
+    "0": "T80",
+    "1": "T80",
+    "2": "T80"
+  },
+  "c_star_probe": {
+    "0": 0.06940112828152104,
+    "1": 0.0440810369471549,
+    "2": 0.06172424698918558
+  },
+  "c_star_in_band": true,
+  "G1": true,
+  "G1b": true,
+  "G2": true,
+  "G2_conditions": [
+    [
+      0,
+      "T40"
+    ],
+    [
+      0,
+      "T80"
+    ],
+    [
+      0,
+      "T160"
+    ],
+    [
+      0,
+      "T320"
+    ],
+    [
+      0,
+      "T640"
+    ],
+    [
+      1,
+      "T40"
+    ],
+    [
+      1,
+      "T80"
+    ],
+    [
+      1,
+      "T160"
+    ],
+    [
+      1,
+      "T320"
+    ],
+    [
+      1,
+      "T640"
+    ],
+    [
+      2,
+      "T40"
+    ],
+    [
+      2,
+      "T80"
+    ],
+    [
+      2,
+      "T160"
+    ],
+    [
+      2,
+      "T320"
+    ],
+    [
+      2,
+      "T640"
+    ]
+  ],
+  "G3": true,
+  "status": "PASS",
+  "c_star_rows_64": [
+    {
+      "seed": 0,
+      "support": 64,
+      "condition": "T80",
+      "probe_median": 0.06940112828152104,
+      "episodes": 48,
+      "compiler_median": 0.13368208083086697,
+      "compiler_below_0_05": 0,
+      "exact_group": 48,
+      "donor_rbf_median": 0.3967963154556614,
+      "support_mlp_median": 0.7599197802190202,
+      "raw_rbf_median": 0.5588049592845286,
+      "exact_compiler_median": 1.5152545411359355e-06,
+      "D_support_mlp": 0.6411015172337068,
+      "D_raw_rbf": 0.4206719531896552,
+      "D_donor_rbf": 0.23712075425704932,
+      "wins_vs_support_mlp": 48,
+      "wins_vs_raw_rbf": 48
+    },
+    {
+      "seed": 1,
+      "support": 64,
+      "condition": "T80",
+      "probe_median": 0.0440810369471549,
+      "episodes": 48,
+      "compiler_median": 0.10894687696839687,
+      "compiler_below_0_05": 0,
+      "exact_group": 47,
+      "donor_rbf_median": 0.34045255046090867,
+      "support_mlp_median": 0.7906447485792019,
+      "raw_rbf_median": 0.6106195670429573,
+      "exact_compiler_median": 1.7292318393421885e-06,
+      "D_support_mlp": 0.6946261127415773,
+      "D_raw_rbf": 0.5194242977235763,
+      "D_donor_rbf": 0.22855215147464147,
+      "wins_vs_support_mlp": 48,
+      "wins_vs_raw_rbf": 48
+    },
+    {
+      "seed": 2,
+      "support": 64,
+      "condition": "T80",
+      "probe_median": 0.06172424698918558,
+      "episodes": 48,
+      "compiler_median": 0.1561411100069569,
+      "compiler_below_0_05": 0,
+      "exact_group": 43,
+      "donor_rbf_median": 0.39009901124210467,
+      "support_mlp_median": 0.7126952744269166,
+      "raw_rbf_median": 0.5929380144443055,
+      "exact_compiler_median": 1.4818276752469392e-06,
+      "D_support_mlp": 0.5480083133585791,
+      "D_raw_rbf": 0.4150514341022754,
+      "D_donor_rbf": 0.22768644818880446,
+      "wins_vs_support_mlp": 48,
+      "wins_vs_raw_rbf": 48
+    }
+  ]
+}
