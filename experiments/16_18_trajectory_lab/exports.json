@@ -1,0 +1,17 @@
+[
+  {
+    "dataset": "digits",
+    "sha256": "85feb9bfd8a48abb1020f257755f8417f682a046e5df6bdd53cc45b680b61459",
+    "parameters": 3169
+  },
+  {
+    "dataset": "cancer",
+    "sha256": "64fed540320bc0cdd6e585dd0f3ce9456da2652de0623697826f4e3d0e9b8ed4",
+    "parameters": 3169
+  },
+  {
+    "dataset": "diabetes",
+    "sha256": "bf3551adb36b67bb10d36d2d1df2f367512ba9345d4236e8db58e29b139f087a",
+    "parameters": 3169
+  }
+]

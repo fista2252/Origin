@@ -1,0 +1,40 @@
+{
+  "audit_date": "2026-12-16",
+  "scope": "source-level protocol classification; no model training or benchmark scoring",
+  "upstream": {
+    "repository": "https://github.com/HSG-AIML/MultiZoo-SANE",
+    "commit": "e34cda5b797b7e12a5d8c4dad313818dec8563f4",
+    "files": [
+      "experiments/pretrain_cifar_10_100_res_18.py",
+      "src/mzsane/sampling/get_anchor_embeddings.py",
+      "src/mzsane/sampling/kde_sample_bootstrapped.py",
+      "src/mzsane/sampling/condition_bn.py",
+      "src/mzsane/evaluation/ray_fine_tuning_callback_bootstrapped.py"
+    ]
+  },
+  "inspected_configuration": {
+    "finetuning_epochs": 0,
+    "anchor_sample_number": 5,
+    "bootstrap_iterations": 1,
+    "bootstrap_samples": 200,
+    "bootstrap_keep_top_n": 10,
+    "bn_condition_iters": 50,
+    "reference_dataset": "task-specific image dataset path"
+  },
+  "classifications": {
+    "weight_generation": true,
+    "target_checkpoint_anchors": true,
+    "target_task_candidate_selection": true,
+    "batchnorm_recalibration": true,
+    "gradient_finetuning": false,
+    "pruning": false,
+    "distillation": false
+  },
+  "claims_not_made": [
+    "No paper-level result was reproduced",
+    "No claim that every MultiZoo-SANE experiment uses this exact config",
+    "No dataset archive was downloaded or inspected",
+    "No target test leakage is asserted unless the validation loader is absent and code falls back to test"
+  ],
+  "origin_main": "6a5cb7d60c7142c099a1cedc4b66fbe724558ca9"
+}

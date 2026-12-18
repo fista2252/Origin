@@ -1,0 +1,38 @@
+[
+  {
+    "bank": 31003,
+    "kind": "tanh",
+    "selected": [
+      0,
+      8,
+      10
+    ],
+    "params": 26898,
+    "export_ms": 213.69322300006388,
+    "sha256": "d703c8d370d075fe937a5a0d060567be8c684125d39097938c46fd13825db954"
+  },
+  {
+    "bank": 32003,
+    "kind": "bent",
+    "selected": [
+      2,
+      3,
+      9
+    ],
+    "params": 26899,
+    "export_ms": 143.67214399999284,
+    "sha256": "05ffc536c43b2cf5b6022a3e06ac3af3467427e22c8bbecec68a4dd03e961c61"
+  },
+  {
+    "bank": 33003,
+    "kind": "tanh",
+    "selected": [
+      3,
+      4,
+      5
+    ],
+    "params": 26898,
+    "export_ms": 193.91353499986508,
+    "sha256": "974628baf21ebf59d9b9c6c903e6457e1e4517ce23ec16082b8b6fa67b4e2769"
+  }
+]

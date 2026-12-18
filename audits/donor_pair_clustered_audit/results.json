@@ -1,0 +1,24 @@
+{
+  "source_csv_blob_sha": "fe6b45bf3b56f819ba167a3fce6d0dc04f94157d",
+  "audit_seed": 20261216,
+  "bootstrap_replicates": 50000,
+  "pair_32": {
+    "groups": 12,
+    "trained_compiler_mean_nmse": 0.007512355438354361,
+    "opus_bayes_mean_nmse": 0.007399532286856997,
+    "mean_group_delta_compiler_minus_bayes": 0.00011282315149736192,
+    "median_group_delta": -0.00003611515472195376,
+    "groups_compiler_lower_nmse": 7,
+    "cluster_bootstrap_95_percentile": [-0.000714080757631864, 0.0012848750576209009]
+  },
+  "pair_64": {
+    "groups": 12,
+    "trained_compiler_mean_nmse": 0.005949396267461036,
+    "opus_bayes_mean_nmse": 0.006173708097175115,
+    "mean_group_delta_compiler_minus_bayes": -0.00022431182971407838,
+    "median_group_delta": -0.00020962935930284032,
+    "groups_compiler_lower_nmse": 11,
+    "cluster_bootstrap_95_percentile": [-0.0003474359404694235, -0.000096303119806919]
+  },
+  "interpretation": "Small conditional within-donor-bank advantage at 64 labels; no clear advantage at 32 labels. Not independent source-bank replication and not strict H1."
+}

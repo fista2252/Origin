@@ -1,0 +1,9 @@
+test_canon (test_core.Tests.test_canon) ... ok
+test_expand (test_core.Tests.test_expand) ... ok
+test_interp (test_core.Tests.test_interp) ... ok
+test_recover (test_core.Tests.test_recover) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK

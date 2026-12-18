@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-16",
+  "policy": {
+    "strict_h1_requires": [
+      "public_license_verified",
+      "architecture_and_tensor_schema_verified",
+      "training_lineage_ids_verified",
+      "lineage_disjoint_source_target_split",
+      "downloaded_archive_checksum_verified"
+    ],
+    "epoch_snapshots_are_not_independent_lineages": true
+  },
+  "candidates": [
+    {
+      "id": "zenodo-13144018-cifar10-cnn-sample",
+      "dataset": "Model Zoo Dataset Samples for Scalable Weight Space Learning",
+      "task_family": "CIFAR-10",
+      "architecture": "CNN-s",
+      "record_url": "https://zenodo.org/records/13144018",
+      "archive_filename": "cifar10_cnn_sample_ep21-25.zip",
+      "archive_size_bytes": 44800000,
+      "published_md5": "7d210344db91280ee0943dae089188b0",
+      "snapshot_epochs": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "model_count": null,
+      "lineage_ids_available": false,
+      "license_status": "Record-level license not independently verified; upstream ModelZooDataset repository states CC-BY-4.0",
+      "download_status": "Blocked; archive bytes not retrieved",
+      "strict_h1_eligible": false,
+      "blockers": [
+        "Archive not locally available",
+        "Model count and lineage mapping unverified",
+        "Record-level license not independently verified",
+        "Epoch snapshots must not be counted as independent lineages"
+      ]
+    },
+    {
+      "id": "zenodo-6974029-cifar10-resnet18",
+      "dataset": "Model Zoo: CIFAR-10 ResNet-18",
+      "task_family": "CIFAR-10",
+      "architecture": "ResNet-18",
+      "record_url": "https://zenodo.org/records/6974029",
+      "archive_filename": "cifar10_resnet18_squeezed.zip",
+      "archive_size_bytes": 164900000000,
+      "published_md5": "bb98d0ac70857014bb6b2b47e5602bf6",
+      "snapshot_epochs": [
+        1,
+        10,
+        50
+      ],
+      "model_count": 1000,
+      "lineage_ids_available": false,
+      "license_status": "Upstream dataset repository states CC-BY-4.0; verify archive record and third-party scope",
+      "download_status": "Not downloaded; 164.9 GB",
+      "strict_h1_eligible": false,
+      "blockers": [
+        "Archive exceeds bounded local storage budget",
+        "Lineage and per-checkpoint provenance not inspected",
+        "Epoch snapshots are not independent lineages"
+      ]
+    },
+    {
+      "id": "zenodo-6977382-cifar100-resnet18",
+      "dataset": "Model Zoo: CIFAR-100 ResNet-18",
+      "task_family": "CIFAR-100",
+      "architecture": "ResNet-18",
+      "record_url": "https://zenodo.org/records/6977382",
+      "archive_filename": "cifar100_resnet18_epoch60.zip",
+      "archive_size_bytes": 41700000000,
+      "published_md5": "fe65a18b4184159616d7c86b39865bba",
+      "snapshot_epochs": [
+        60
+      ],
+      "model_count": 1000,
+      "lineage_ids_available": false,
+      "license_status": "Upstream dataset repository states CC-BY-4.0; verify archive record and third-party scope",
+      "download_status": "Not downloaded; 41.7 GB",
+      "strict_h1_eligible": false,
+      "blockers": [
+        "Archive exceeds bounded local storage budget",
+        "Single checkpoint epoch does not establish lineage metadata",
+        "Per-model provenance and tensor schema not inspected"
+      ]
+    }
+  ]
+}

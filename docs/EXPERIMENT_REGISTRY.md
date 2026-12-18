@@ -1,0 +1,127 @@
+# ORIGIN experiment registry
+
+**Single source of truth for what has already been run.** Consolidated on 18 December 2026 from all 62 `research/*` branches, which are now merged into `main`. Every branch head is also preserved as a tag `archive/2026-12-18/<branch-name>`. Nothing was deleted.
+
+## Rules for every agent (read before starting work)
+
+1. **Search this file first.** If your planned experiment or audit matches a row below, do not rerun it. Only rerun when the row says *open* or *blocked* and you can remove the stated blocker.
+2. **Re-auditing finished statistics is not new work.** Experiment 09's pair statistics have already been audited 12 times (rows A1–A12). Do not add another audit of the same numbers.
+3. **Branch from current `main`.** Add one row to this registry in the same branch: what was run, the result, status, and where the artifacts are.
+4. **Edit the canonical handoff (`CODEX_HANDOFF.md` at the repository root).** Do not fork it per branch. Old per-branch versions are archived in `docs/archive/handoffs/`.
+5. **Only report what actually executed.** If your environment cannot execute code or reach the network, say so in one line and stop. Do not produce another literature or arithmetic audit as a substitute.
+
+Status key: **NEG** = ran, gate failed (do not repeat as-is). **POS** = ran, gate passed. **PART** = partial or reduced-scope. **BLOCKED** = not run; blocker stated. **AUDIT** = no new model evidence, a check of existing numbers or source code. **OPEN** = unresolved question.
+
+## Hypothesis status
+
+| Hypothesis | Status |
+|---|---|
+| H1: heterogeneous source weights improve strict zero-target-information, zero-update weight synthesis | **Unsupported, not disproven.** Every strict test so far lost to homogeneous sources (exp 13, exp 27). Blocked on a licensed, lineage-documented public checkpoint corpus. |
+| H2 | Open, untested. |
+| H4/H6, 10x lifecycle gate (V1) | Open. Lifecycle cost gate failed in exp 41. |
+
+## Experiments with real measurements
+
+| ID | Branch | What was tested | Result | Status |
+|---|---|---|---|---|
+| 09 | main | Donor compiler: compose frozen donors with a fitted head, 32/64 target labels | 96/96 pair and triple trials < 0.05 NMSE; matched random/unrelated banks 0/96; saturating links 5/32. One synthetic domain, one donor bank. | POS (restricted) |
+| 11 | solver-independent-pilot | Nonlinear head selection over 3 independent donor populations | Saturating tasks 24/24 (was 3/24); pair/triple unchanged; trained banks beat random/unrelated. | POS (synthetic grammar only) |
+| 12 | fast-solver | Batched algebraic head fitting | 5.07x faster median head fit, same 94/96 passes. Not a lifecycle saving. No noise-robustness gain. | POS (speed only) |
+| 13 | checkpoint-transport | Weight-only checkpoint transport on real digits, homogeneous vs heterogeneous auxiliaries | H1 fails: homogeneous 94.01% beats heterogeneous 93.25%; known inverse warp 96.97%; target-trained 99.82%. | NEG |
+| 14 | learned-neuron-span | Learned-neuron residual transport under occlusion/blur | Coverage selection does not beat unchanged anchor meaningfully (90.25% vs 89.02%); scratch 99.16%. | NEG |
+| 15 | checkpoint-tomography | Recover ridge sufficient statistics from multiple checkpoints | Exact with diagonal-penalty checkpoints (54/54); full Gram fails on diabetes (rank 32). Direct statistics are cheaper. | PART (math identity) |
+| 16–18 | trajectory-lab | Training-trajectory inversion and forecasting | Single-trajectory gate fails; minibatch 0 passes; forecast does not beat hold. Active probes work only for quadratic heads. First run had a preprocessing bug (preserved). | NEG |
+| 19 | queue-19-42 | Statistics vs checkpoints | Storing statistics directly is smaller and faster. | NEG |
+| 20 | queue-19-42 | Optimal probe budget, 10x compression | Smallest payload 19–40% of dense; no 10x. | NEG |
+| 21 | queue-19-42 | Stochastic objective recovery | Numerically works; loses on cost to direct covariance. | NEG (cost) |
+| 22 | queue-19-42 | Quantization and metadata recovery | fp16 fine; int8 fails 1% threshold; unknown LR non-identifiable. | PART |
+| 23 | queue-19-42 | Independent learned representation transfer | Learned ridge 87.24% vs raw RBF 96.53%. | NEG |
+| 24 | queue-19-42 | Capability transplant digits 0–4 to 5–9 | Learned probe 87.24% vs scratch 95.42%. | NEG |
+| 25 | queue-19-42 | Function-preserving width expansion | Exact, but random expansion equally good. | PART |
+| 26 | queue-19-42 | Symmetry-aware weights / matching | Weight matching 99.02% (established method, not new). | PART |
+| 27 | queue-19-42 | **Strict zero-anchor conditional generator (H1 pilot)** | Heterogeneous 0.7322 vs homogeneous 0.6513 mean NMSE; heterogeneous worse on 37/54 episodes and every family. | NEG |
+| 28 | queue-19-42 | Useful diversity (coverage selection) | Loses to nearest on product family. | NEG |
+| 29 | queue-19-42 | Donor trajectory alignment | Does not beat hold. | NEG |
+| 30 | queue-19-42 | Learned optimizer in function space (proxy) | Gate failed. | NEG |
+| 31 | queue-19-42 | Training-process identification | LR/objective scaling non-identifiable (proof). | PART |
+| 32 | queue-19-42 | Nonlinear local secant | Median HVP relative error 0.77; not accurate. | NEG |
+| 33 | queue-19-42 | Controlled deep feature composition | Zero-shot 50% (chance); learned ridge below random/RBF. | NEG |
+| 34–36 | queue-19-42 | Real pretrained adapters, cross-lineage transport, multimodal zoo | Not run: no accessible weights, DNS to Hugging Face failed. | BLOCKED |
+| 37 | queue-19-42 | Nonlinear head sufficient statistics | Local Taylor only; test loss worse than masked. | NEG |
+| 38 | queue-19-42 | Unseen-task information audit | Proof: same source evidence admits opposite unseen semantics. | PART (theory) |
+| 39 | queue-19-42 | Construction grammar out-of-grammar | Sparse 0.3350 vs tuned RBF 0.2643. | NEG |
+| 40 | queue-19-42 | Parameter-scale audit | Blocked by failed upstream gates. | BLOCKED |
+| 41 | queue-19-42 | Complete lifecycle accounting | Payload 12–43x smaller, wall time not 10x faster. | NEG (cost) |
+| 42 | queue-19-42 | Independent final replication | Needs external evaluator and 3 successful families. | BLOCKED |
+| 43 | cross-architecture-43-44 | Affine bridge / paired-response head transfer CNN↔MLP | Fails gate; affine ridge stitching is exactly ridge logit distillation. | NEG |
+| 44 | cross-architecture-43-44 | Synthetic data-free probes with recipient coverage | Fails gate. | NEG |
+| 45–46 | codex-handoff-45-46 | Analytic Gaussian-ReLU circuit compression of MLP/CNN | MLP 96.30% vs teacher 96.77%; CNN 84.01% vs 95.97% (below 95% retention gate). Raw per-seed artifacts were in a chat ZIP and are **not in the repo**. | NEG |
+| AT | active-task-specification | Active query identification over a 112-classifier library | In-library: 100% at 8 answers. Out-of-library XOR: about 85% confidence at about 47% accuracy, worse than passive baselines. | PART |
+| WC | weight-covariance-pilot | Teacher-weight covariance prior for pruning | Gate failed: digits MLP passes; CNN 8.7% (needs 10%); cancer 4% worse. Do not tune this heuristic again. | NEG |
+| BC | breast-cancer-distribution-aware-pruning | Empirical vs analytic-Gaussian calibration pruning, breast cancer | Mixed: better at 16 units, marginally worse at 32. 3 seeds. | PART |
+| DP | digits-source-covariance-pruning | Source-input empirical Gram pruning on digits MLP | 49–54% lower teacher-logit NMSE vs isotropic, 5/5 seeds. | POS (pruning, not H1) |
+| DT | digits-covariance-architecture-transfer | Precommitted second architecture/split replication of DP | Directional replication passed at 12 units (3/3), 2/3 at 24 units. Same dataset, n=3. | POS (modest) |
+
+## Preflights and protocol designs (no scoring yet)
+
+| ID | Branch | What | Status |
+|---|---|---|---|
+| P1 | five-bank-seed-preflight | Five independent donor-bank truth/input seeds; no overlap | Done; next step is the actual five-bank run |
+| P2 | five-bank-paired-control-design-audit | Paired relevant/unrelated control design | Done |
+| P3 | five-bank-hierarchical-rng-audit | Corrected 40-seed hierarchical RNG plan | Done, supersedes P1/P2 seed plan |
+| P4 | strict-h1-corpus-gate-audit | Fail-closed corpus eligibility validator (5 source / 3 target lineages, checksum) | Done; use this gate |
+| P5 | cifar-sample-lineage-provenance-audit | First manifest validator | Superseded by P4 (was fail-open) |
+
+## Audits of existing results (do not repeat)
+
+Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/12 compiler wins, no advantage, exact sign-flip p = 0.934); 64 labels mean −0.000224312 (11/12 wins, p = 0.0078, Holm 0.016). Medians −0.000103635 and −0.000245533.
+
+| ID | Branch | Finding |
+|---|---|---|
+| A1 | donor-pair-clustered-audit | Original bootstrap. Its published medians are wrong (the output does not match what its own script computes). Intervals unverified. |
+| A2 | pair-audit-median-correction | Corrected medians (canonical). |
+| A3 | pair-bootstrap-reproduction-audit | Bootstrap on extracted deltas; intervals differ slightly from A1. |
+| A4 | pair-bootstrap-independent-rerun | Same; marked reproduction gate FAILED/unresolved. |
+| A5 | pair-bootstrap-reproduction-2026-12-18 | Same as A3. |
+| A6 | pair-csv-independent-crosscheck | JS re-parse; point estimates reproduce exactly. |
+| A7 | pair-median-csv-repro-2026-12-18 | Same as A6. |
+| A8 | experiment09-exact-paired-inference-audit | Exact sign-flip test (values above). **Use this instead of the bootstrap.** |
+| A9 | donor-pair-leave-one-group-audit | 64-label effect survives leave-one-group-out. |
+| A10 | donor-pair-nested-bootstrap-audit | Nested bootstrap variant. |
+| A11 | canonical-pair-audit-protocol | Source-of-truth decision for pair values. |
+| A12 | donor-compiler-row-audit | 1,408 rows, 11 methods, 128 rows/method. |
+| A13 | donor-bank-generator-lineage-audit | Exp 09's 12 donors share one generator seed: results are within one bank, not cross-bank. |
+| A14 | target-common-mode-offset-audit | Exp 09 noise is one common-mode offset per episode, not iid label noise. |
+| A15 | h1-pilot27-audit, h1-paired-delta-audit | Exp 27 re-analysis: heterogeneous worse 37/54. |
+| A16 | covariance-pilot-independent-gate-audit, covariance-pilot-seed-aggregation-audit | WC gate failure confirmed per seed. |
+| A17 | circuit45-46-math-audit, 45-46-independent-repro-audit, 45-46-evidence-completeness-audit | 45–46 math checks pass; full reproduction blocked by missing ZIP. |
+| A18 | digits-covariance-inference-boundary-audit | DT arithmetic correct; n=3 too small for population claims. |
+| A19 | active-spec-repro-audit, active-library-mismatch-audit | Active task spec: 2% likelihood floor at "0% noise"; closed-world confidence is not calibrated. |
+| A20 | modelzoo-lineage-loader-audit, modelzoo-cross-dataset-init-lineage-audit, modelzoo-init-lineage-proof-audit | ModelZoo MNIST/Fashion-MNIST same seeds likely share initialization (source-level only). The "6/6 cross-dataset match" was a self-comparison; corrected. |
+| A21 | v1-lifecycle-cost-audit | V1 lifecycle gate still open. |
+| A22 | h1-evidence-taxonomy-audit, h1-information-boundary-clarification, strict-h1-claim-boundary-audit | Defines what counts as strict H1; nothing so far qualifies as positive H1 evidence. |
+| A23 | handoff-ledger-refresh, handoff-branch-coverage-audit, codex-handoff-45-46, canonical-pair-audit-protocol | Handoff bookkeeping only; superseded by this registry. |
+
+## Literature and corpus discovery
+
+| ID | Branch | Finding |
+|---|---|---|
+| L1 | h1-prior-art-modelzoo-audit, h1-public-lineage-readiness | Model zoos and SANE exist; broad premise overlaps prior work. |
+| L2 | multizoo-zero-shot-protocol-audit, sane-zero-shot-boundary-audit | MultiZoo-SANE uses target anchors and selection, so it is not strict H1. Use as a baseline. |
+| L3 | dec-2026-weight-generation-prior-art, strict-h1-prior-art-discriminating-review | Config2Weights, Weight Space Reasoning, NNiT, D2NWG, SANE. ORIGIN's gap is matched, lineage-disjoint, strict zero-update synthesis. |
+| L4 | cifar10-sample-readiness-audit | 44.8 MB Zenodo CIFAR-10 sample (MD5 `7d210344db91280ee0943dae089188b0`): epochs are not independent lineages; never downloaded. |
+| L5 | public-cifar-modelzoo-corpus-discovery | **Best current corpus lead:** `weightspacelabs/eval-zoo-resnet18-cifar10` (10 seeds × 51 epochs, CC BY 4.0) and `weightspacelabs/eval-zoo-vit-cifar10` (MIT, ~86 GB, do not download in full). |
+| L6 | dec18-public-corpus-blocker-review | Root cause of the stall: the agents' execution container cannot resolve github.com. |
+| I1 | ideas-substrate-and-self-evolving-topology | Two untested ideas from the author: computational substrate below weights; self-evolving topology. See `docs/IDEAS_BACKLOG.md`. |
+
+## Open issues
+
+1. **Bootstrap intervals for exp 09 (A1–A5) are unverified.** The committed scripts have never been run end-to-end against the CSV. Use the exact sign-flip test (A8) instead. Resolving the bootstrap needs one execution of `audits/pair_bootstrap_independent_rerun/bootstrap_audit.py experiments/09_donor_compiler/results.csv` with stdout saved, and nothing more.
+2. **Exp 45–46 raw evidence is missing.** It was in a chat-supplied `ORIGIN_Circuit_45_46.zip`. Upload that ZIP or mark the experiment as summary-only.
+3. **Agent execution environment cannot reach github.com or Hugging Face.** Until fixed, no new experiment can run.
+
+## Next experiments (in priority order)
+
+1. **ResNet-18 CIFAR-10 corpus preflight (L5).** File manifest, checksums, safe loading of one final checkpoint per seed, then the P4 gate. If it passes, run the strict H1 comparison: homogeneous vs heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls, target-trained reference.
+2. **Five-bank donor replication** using the P3 seed plan, to turn exp 09 from a one-bank result into a bank-level result.
+3. Optional, separate track: pruning (DP/DT) on a second, genuinely different dataset. It is not H1.
