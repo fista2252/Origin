@@ -60,3 +60,15 @@ Every new experiment gets a separate research branch or isolated subdirectory on
 - The previous bootstrap intervals are not re-certified in this correction. No model training or scoring was performed. Substantive conclusion remains no clear advantage at 32 labels and a small conditional within-bank advantage at 64 labels; this is few-shot composition, not strict H1.
 - Reproduction: `audits/pair_audit_median_correction/verify_pair_audit_medians.py` against main's frozen CSV.
 - Next: execute the prior bootstrap reference in a Python runtime, then prioritize independent donor-bank replication. Do not represent this correction as new model-performance evidence.
+
+
+## 18 December 2026 — independent paired-bootstrap reproduction
+
+- New branch: `research/pair-bootstrap-reproduction-2026-12-18`, based on the median-correction research branch; main was not used as a write target.
+- Re-read the historical `research/codex-handoff-45-46/CODEX_HANDOFF.md`, main hypotheses/journey/checklist, canonical pair audit handoff, corrected median report, and latest H1/corpus/covariance audit ledgers.
+- Retrieved canonical `experiments/09_donor_compiler/results.csv` from main (blob SHA `fe6b45bf3b56f819ba167a3fce6d0dc04f94157d`); counted 1,408 data rows and checked 12 target groups × seeds 40109/40111 × both methods in each support condition.
+- Re-executed the frozen 50,000-resample group bootstrap with Python 3.13.5 and seed 20261216. 32 labels: mean paired delta +0.00011282315149736192, median -0.00010363487821026971, 7/12 wins, 95% interval [-0.000709508168889895, +0.0012771494721614024]. 64 labels: mean -0.00022431182971407838, median -0.00024553263340871406, 11/12 wins, interval [-0.0003470143012193044, -0.00009705739814633886].
+- Reproduction boundary: source rows were independently parsed in the GitHub-connected JavaScript runtime; exact group deltas were passed to Python for the frozen bootstrap. The committed standard-library script was not run end-to-end against a local checkout because the container could not resolve github.com. See `audits/pair_bootstrap_reproduction/REPORT.md` for full disclosure and command.
+- Decision: the 32-label interval crosses zero; 64-label interval excludes zero but reflects one reused synthetic donor bank. No new model training/scoring and no strict H1 evidence. Experiment 09 remains few-shot composition with target labels and a fitted interaction head, not weight-only synthesis.
+- Next discriminating work remains a genuinely independent donor-bank replication, only when at least three independent banks and fresh target groups are available. Do not multiply episodes from the existing bank and call them independent.
+- No paid compute, external spending, private samples, secrets, untrusted checkpoint execution, main writes, merge, or force-push.
