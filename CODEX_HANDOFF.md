@@ -51,3 +51,12 @@ Updated 18 December 2026. This is the only handoff file. Edit it in place; do no
 - All three recovered exact modular and normalized-exponential weighted-sum candidates, including changed modular parameters and six-item weighted-set transfer. MDL selected a smaller scalar quadrature candidate but extrapolated worse (MSE 0.00304 on the disjoint range).
 - **Not a blind-discovery result:** the shared candidate grammar already contained the target structures; target/evaluator and discoverers shared one Python runtime; logs retained query tags/counts/shapes, not exact numeric inputs. Treat as exploratory grammar-conditioned identification only. No new primitive, neural architecture, neural weight generation, or strict H1 evidence.
 - Next: separate evaluator and discoverer processes, exact query I/O logs, frozen matched budgets and code-length scheme, plus out-of-grammar targets and adversarial tests.
+
+## Added 18 Dec 2026 — 64-trial parallel grammar stress batch
+
+- Ran 48 discoverer trials (math search, behavioural probing, MDL; 8 synthetic functions × 2 seeds) plus 16 MLP references. Discoverer concurrency: 24 workers; MLP concurrency: 16 workers.
+- Artifacts: `audits/parallel_grammar_stress_2026-12-18/`; scorecard rules: `docs/EXPERIMENT_SCORECARD_RULES.md`.
+- Strongest results: MDL passed both in-domain and wider-domain gates on polynomial interaction and cubic cross; behavioural selection passed cubic cross. Several other tasks were yellow in-domain but failed extrapolation.
+- **Exploratory only:** supplied grammar contains useful target operations; no evaluator isolation; query counts differ (160 vs 224); exact query logs not retained; two seeds only; FLOPs/peak memory not measured. This is not blind primitive discovery, neural weight generation, or H1 evidence.
+- Use the shared scorecard rules on future runs; report worst seed and extrapolation separately. Do not compare green/yellow/red labels across batches unless protocols and budgets match.
+- Next: isolated evaluator, hidden out-of-grammar targets, exact query I/O logs, matched budgets, transfer to a different semantic family, full cost accounting.
