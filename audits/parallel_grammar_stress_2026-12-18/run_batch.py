@@ -119,6 +119,7 @@ def run_one(task,method,seed):
 def run_mlp(task,seed):
     rng=np.random.default_rng(seed); target=TASKS[task]
     X=rng.uniform(-1,1,(120,2)); y=target(X)
+    Xv=rng.uniform(-1,1,(40,2)); yv=target(Xv)  # reserved validation query budget, not used for MLP fitting
     T=rng.uniform(-1,1,(1200,2)); ty=target(T)
     E=rng.uniform(-1.5,1.5,(1200,2)); ey=target(E)
     model=make_pipeline(StandardScaler(),MLPRegressor(hidden_layer_sizes=(64,64),activation="tanh",
