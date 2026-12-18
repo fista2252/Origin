@@ -17,7 +17,7 @@ Status key: **NEG** = ran, gate failed (do not repeat as-is). **POS** = ran, gat
 | Hypothesis | Status |
 |---|---|
 | H1: heterogeneous source weights improve strict zero-target-information, zero-update weight synthesis | **Unsupported, not disproven.** Every strict test so far lost to homogeneous sources (exp 13, exp 27). Blocked on a licensed, lineage-documented public checkpoint corpus. |
-| H2 | Open, untested. |
+| H2 | Open; SFS-001 passed hand-authored shared-primitive expressivity only. Automatic discovery, neural-network construction and transfer remain untested. |
 | H4/H6, 10x lifecycle gate (V1) | Open. Lifecycle cost gate failed in exp 41. |
 
 ## Experiments with real measurements
@@ -61,6 +61,7 @@ Status key: **NEG** = ran, gate failed (do not repeat as-is). **POS** = ran, gat
 | BC | breast-cancer-distribution-aware-pruning | Empirical vs analytic-Gaussian calibration pruning, breast cancer | Mixed: better at 16 units, marginally worse at 32. 3 seeds. | PART |
 | DP | digits-source-covariance-pruning | Source-input empirical Gram pruning on digits MLP | 49–54% lower teacher-logit NMSE vs isotropic, 5/5 seeds. | POS (pruning, not H1) |
 | DT | digits-covariance-architecture-transfer | Precommitted second architecture/split replication of DP | Directional replication passed at 12 units (3/3), 2/3 at 24 units. Same dataset, n=3. | POS (modest) |
+| SFS-001 | research/sfs-001-shared-function-substrate | One hand-authored typed primitive vocabulary composed into addition and image-rotation graphs on bundled public scikit-learn digits | Addition 100/100 exact; rotation RMSE 1.6605439865e-16 over 5,391 image-angle cases; both graphs <=4 nodes; ablations fail closed. Expressivity only; no discovery or neural-network reconstruction. | POS (expressivity only) |
 
 ## Preflights and protocol designs (no scoring yet)
 
@@ -118,13 +119,13 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 
 1. **Bootstrap intervals for exp 09 (A1–A5) are unverified.** The committed scripts have never been run end-to-end against the CSV. Use the exact sign-flip test (A8) instead. Resolving the bootstrap needs one execution of `audits/pair_bootstrap_independent_rerun/bootstrap_audit.py experiments/09_donor_compiler/results.csv` with stdout saved, and nothing more.
 2. **Exp 45–46 raw evidence is missing.** It was in a chat-supplied `ORIGIN_Circuit_45_46.zip`. Upload that ZIP or mark the experiment as summary-only.
-3. **Agent execution environment cannot reach github.com or Hugging Face.** Until fixed, no new experiment can run.
+3. **Remote checkpoint access remains blocked:** the agent execution environment cannot resolve github.com or Hugging Face. SFS-001 was executable because its public dataset is bundled with scikit-learn; this does not unblock model-zoo checkpoint experiments.
 
 ## Next experiments (in priority order)
 
-1. **ResNet-18 CIFAR-10 corpus preflight (L5).** File manifest, checksums, safe loading of one final checkpoint per seed, then the P4 gate. If it passes, run the strict H1 comparison: homogeneous vs heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls, target-trained reference.
-2. **Five-bank donor replication** using the P3 seed plan, to turn exp 09 from a one-bank result into a bank-level result.
-3. Optional, separate track: pruning (DP/DT) on a second, genuinely different dataset. It is not H1.
+1. **ResNet-18 CIFAR-10 corpus preflight (L5)** once remote files can be fetched: manifest, checksums, safe loading of one final checkpoint per seed, then P4. If it passes, run strict H1 with homogeneous/heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls and target-trained reference.
+2. **SFS-002 automatic primitive discovery** as the next self-contained H2 discriminator; freeze a held-out task suite and compare to typed DSL/program-synthesis and symbolic-regression baselines.
+3. Revisit exp 49 only under the frozen expanded-baseline protocol. Exp 47 five-bank replication is complete. Pruning remains a separate track, not H1.
 
 ## Added 18 Dec 2026 (local runs on a GTX 1660 Ti PC; all verified by an adversarial agent)
 
