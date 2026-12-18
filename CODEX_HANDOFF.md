@@ -1,6 +1,6 @@
 # ORIGIN — research handoff for independent Codex review
 
-15 December 2026. Review snapshot, not an instruction to accept prior claims. Main is immutable for this work. Do not merge without explicit user approval. Treat all branch reports as hypotheses/evidence to verify, not authoritative ground truth. The user wants a new efficient method for constructing useful networks, not a succession of renamed existing techniques. H1 (heterogeneous weight populations improve strict zero-update synthesis at matched target exposure/compute) remains unsupported. H2/H4/H6 and the 10x lifecycle gate remain open. Negative pilots are evidence against tested implementations, not proofs of impossibility.
+16 December 2026. Review snapshot, not an instruction to accept prior claims. Main is immutable for this work. Do not merge without explicit user approval. Treat all branch reports as hypotheses/evidence to verify, not authoritative ground truth. The user wants a new efficient method for constructing useful networks, not a succession of renamed existing techniques. H1 (heterogeneous weight populations improve strict zero-update synthesis at matched target exposure/compute) remains unsupported. H2/H4/H6 and the 10x lifecycle gate remain open. Negative pilots are evidence against tested implementations, not proofs of impossibility.
 
 ## Start here
 
@@ -102,3 +102,25 @@ Do not spend another synthetic mixture run. Assemble a provenance- and license-a
 
 ### Resource/integrity statement
 No new training or scoring was performed in this ledger-refresh cycle. No paid compute, external spending, private samples, or secrets were used. No writes to main, merges, force-pushes, or repository-setting changes were made.
+
+
+## 16 December 2026 — H1 prior-art and dataset correction
+
+See [audits/H1_PRIOR_ART_MODELZOO_READINESS_2026-12-16.md](audits/H1_PRIOR_ART_MODELZOO_READINESS_2026-12-16.md).
+
+**Important correction:** the previous handoff treated external pretrained/model-zoo weights as inaccessible and the public lineage-documented population as an unresolved blocker. That was too broad. The public ModelZoos dataset provides multiple downloadable model zoos (CC-BY 4.0 per its repository README), including CIFAR-10 CNN-s and other image families, with loader code and model metadata. A small 44.8 MB CIFAR-10 CNN sample is listed in the SANE/ICML-2024 sample release; larger ResNet samples are 5.1–5.2 GB. Dataset existence is confirmed; whether metadata supports the strict lineage-disjoint split must be audited before scoring.
+
+**Prior-art correction:** H1's broad proposition is already directly studied. Falk et al. (ICLR Workshop 2025, arXiv:2504.10141) investigate heterogeneous model zoos and zero-shot generation of unseen model weights. Falk et al. (arXiv:2510.02096) report a single WSL backbone trained on heterogeneous public model-hub checkpoints and generation across 30+ architecture/dataset pairs. Do not claim novelty for heterogeneous WSL, cross-architecture representation, or zero-shot weight generation generally. ORIGIN's possible gap is narrower and must be verified against exact protocols: full executable target weights with no target samples, target-family checkpoints/anchors, target-head fitting or gradient updates, under held-out task conditions AND source lineages, beating the published MultiZoo/SANE method and strong retrieval/interpolation/PCA/ridge baselines.
+
+**Evidence ledger addition:**
+- Public ModelZoos dataset and loader: available; artifact/license links documented; metadata split quality not yet audited.
+- Heterogeneous WSL prior art: direct overlap confirmed; full paper/code protocol comparison still required.
+- No fresh training or benchmark score this cycle. HF model-search invocation unavailable and no local dataset/runtime mounted. Do not report a performance result.
+- Experiment 45/46, covariance compression, Experiment 27, and prior negative audits retain their original classifications. None is upgraded to H1 evidence.
+
+**Next discriminating action:** retrieve and hash the small CIFAR-10 CNN-s sample, inspect its metadata for training-seed/configuration lineage, then preregister a strict no-target-information split. Reproduce the closest SANE/MultiZoo baseline first. If metadata cannot support held-out lineages or the published implementation cannot be run within free CPU/memory limits, record the blocker and do not substitute a random split as lineage-disjoint.
+
+## Additional branch
+| Branch | Commit | Evidence / decision |
+|---|---|---|
+| research/h1-prior-art-modelzoo-audit | pending final verification | 16 Dec: prior-art correction; public ModelZoos/SANE artifacts identified; no training scores; strict H1 gap narrowed and next reproduction specified |
