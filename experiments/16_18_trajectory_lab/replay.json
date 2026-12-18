@@ -1,0 +1,14 @@
+[
+  {
+    "dataset": "digits",
+    "max_abs": 0.0
+  },
+  {
+    "dataset": "cancer",
+    "max_abs": 0.0
+  },
+  {
+    "dataset": "diabetes",
+    "max_abs": 0.0
+  }
+]
