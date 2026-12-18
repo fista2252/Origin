@@ -27,3 +27,12 @@ Updated 18 December 2026. This is the only handoff file. Edit it in place; do no
 - Report only what actually executed, with command, Python version and stdout.
 - Keep strict H1 separate from adaptation, pruning, distillation and few-shot composition.
 - No paid compute, private data, secrets or untrusted checkpoint deserialization. The owner decides merges.
+
+
+## Added 18 Dec 2026 — parallel substrate-claim audit
+
+- Branch: `research/parallel-substrate-audit-2026-12-18` (based on main `9c0459bdefdd0563f29785a4c84bae8f4fa271f8`).
+- Ran 50 independent synthetic CPU cases with 30 worker threads; Python 3.13.5, NumPy 2.3.5. Artifacts: `audits/parallel_substrate_audit_2026-12-18/`.
+- Key falsifications: SCALE composition is multiplication, not additive; fixed 1,024-probe fingerprints can miss adversarial differences; zero trainable parameters can hide substantial primitive payload/compute; sigmoid(QK)*V is not softmax attention.
+- Alpha-renaming passed only a tiny 4-node graph check. Symbolic discovery and decoder results remain basis/template-conditioned toy demonstrations. This audit provides no H1 or general neural-weight synthesis evidence.
+- Preserve this branch for review; do not merge automatically. Main remains untouched.
