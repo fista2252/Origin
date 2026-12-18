@@ -73,3 +73,32 @@ Every new experiment gets a separate research branch or isolated subdirectory on
 - H1 status unchanged: pilot-27 synthetic heterogeneous mix remains negative; broad H1 remains unsupported, not disproven. Real licensed lineage-disjoint checkpoint population remains the blocking prerequisite.
 - Next H1 action: build a public checkpoint candidate manifest with model ID, architecture/schema, license, base lineage, tensor size, download availability and provenance before any training. Keep strict synthesis distinct from common-base model merging, adaptation, pruning and distillation.
 - Integrity: main observed as `6a5cb7d60c7142c099a1cedc4b66fbe724558ca9`; no main write or merge.
+
+
+## 16 December 2026 — handoff integrity and evidence-ledger refresh
+
+This branch refreshes the review ledger only; it does not claim a new model result.
+
+### Additional research heads observed
+- `research/active-spec-repro-audit`: `7c19b2cd44f509746b77e110ab6158ecc3618d0a`; finite Boolean-domain structural audit, not full 4,608-row rerun.
+- `research/h1-pilot27-audit`: `b51e7ebbcd4a4436f87d5b412130005e8c2130d7`; static raw-row audit.
+- `research/h1-paired-delta-audit`: `15f6c696e7eb27c7af1bf4d6562d6ea1e7b30afa`; paired re-analysis, not fresh training.
+- `research/h1-public-lineage-readiness`: `55a218dad4f14aee8c01e2fa0b3c2ce244df3dfb`; checkpoint-data readiness blocker.
+- `research/weight-covariance-pilot`: `89d676a3e6c17d511ae560a96b09a43197a4e1cb`; function-approximation pilot, failed generalization gate.
+- `research/codex-handoff-45-46`: `5cfcec27958cac4e5776be870a4addf64e279507`; historical handoff snapshot.
+- `main`: `6a5cb7d60c7142c099a1cedc4b66fbe724558ca9`; unchanged.
+
+### Evidence classifications and decisions
+1. **Strict H1 remains unsupported, not falsified.** Pilot 27: homogeneous mean NMSE 0.6512617932, heterogeneous 0.7322113960, paired delta +0.0809496027, hetero worse 37/54 episodes. These are correlated episodes over three seeds and one grammar, not 54 independent populations.
+2. **45/46 and covariance pilot are function approximation/compression**, not H1. Exact function conversion and weight-only compression do not demonstrate generation of a new task function. Covariance pilot failed its cross-configuration gate.
+3. **Active task specification is target-feedback task identification**, not strict weight-only synthesis. Its audit checked a 112 × 256 prediction matrix and 560 disjoint-triple XOR cases, but did not rerun all 4,608 scored rows. Its nominal 0%-noise update retains a 2% likelihood floor.
+4. Keep adaptation, pruning, distillation, initialization and strict synthesis separate. Target support labels, anchors, optimizer updates or calibration disqualify a result from strict zero-target-information synthesis.
+
+### Review finding: prior handoff was stale
+The historical branch map omitted subsequently published audits and pilots. This supplement records their observed heads and distinguishes re-analysis from fresh runs; it does not overwrite historical evidence.
+
+### Next discriminating experiment
+Do not spend another synthetic mixture run. Assemble a provenance- and license-audited public checkpoint corpus with at least two independent source lineages per eligible architecture/task family. Freeze a lineage-held-out target split and target-family exposure budget. Compare homogeneous and heterogeneous generators against nearest-checkpoint retrieval, aligned interpolation, PCA/ridge, and a trained target reference. No target anchors/examples/updates at synthesis. If compatible public weights and provenance cannot be assembled using free resources, report that concrete blocker rather than substituting synthetic checkpoints.
+
+### Resource/integrity statement
+No new training or scoring was performed in this ledger-refresh cycle. No paid compute, external spending, private samples, or secrets were used. No writes to main, merges, force-pushes, or repository-setting changes were made.
