@@ -1,0 +1,22 @@
+{
+  "environment":{"python":"3.13.5","numpy":"2.3.5","scikit_learn":"1.8.0","scipy":"1.17.0","torch":"2.10.0+cpu","threads":1},
+  "dataset":"sklearn.datasets.load_breast_cancer",
+  "dataset_sha256":"54cbf95e148c6eed11e8b2ac1637b5f44a8053293412279de71c47b345e9eb50",
+  "split":{"test_size":0.30,"random_state":6201,"stratified":true,"scaler_fit":"training partition only"},
+  "teacher_seeds":[
+    {"seed":6101,"balanced_accuracy":0.9531980140186915,"training_seconds":0.13593968200000006},
+    {"seed":6107,"balanced_accuracy":0.9531980140186915,"training_seconds":0.13340371200000334},
+    {"seed":6113,"balanced_accuracy":0.9422459112149533,"training_seconds":0.11289673400000311}
+  ],
+  "aggregate":[
+    {"k":16,"method":"analytic_gaussian","mean_bal_acc":0.9521514797507787,"mean_logit_nmse":0.002038534249218739},
+    {"k":16,"method":"unlabeled_calibration","mean_bal_acc":0.9505938473520249,"mean_logit_nmse":0.0014471118893861917},
+    {"k":16,"method":"magnitude_gaussian_refit","mean_bal_acc":0.9511049454828661,"mean_logit_nmse":0.01039507510928185},
+    {"k":16,"method":"magnitude_mask","mean_bal_acc":0.931391160436137,"mean_logit_nmse":0.3220755929436517},
+    {"k":32,"method":"analytic_gaussian","mean_bal_acc":0.9469431464174454,"mean_logit_nmse":0.0003488803729127324},
+    {"k":32,"method":"unlabeled_calibration","mean_bal_acc":0.9531980140186915,"mean_logit_nmse":0.0003710570325629165},
+    {"k":32,"method":"magnitude_gaussian_refit","mean_bal_acc":0.9469431464174454,"mean_logit_nmse":0.0010508447997157851},
+    {"k":32,"method":"magnitude_mask","mean_bal_acc":0.9516403816199377,"mean_logit_nmse":0.05324759715547269}
+  ],
+  "raw_rows":"24 per-seed rows are preserved in the execution transcript; run.py deterministically regenerates them. The committed results file records aggregate measurements, not the complete 24-row dump."
+}
