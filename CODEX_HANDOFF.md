@@ -36,3 +36,10 @@ Updated 18 December 2026. This is the only handoff file. Edit it in place; do no
 - Key falsifications: SCALE composition is multiplication, not additive; fixed 1,024-probe fingerprints can miss adversarial differences; zero trainable parameters can hide substantial primitive payload/compute; sigmoid(QK)*V is not softmax attention.
 - Alpha-renaming passed only a tiny 4-node graph check. Symbolic discovery and decoder results remain basis/template-conditioned toy demonstrations. This audit provides no H1 or general neural-weight synthesis evidence.
 - Preserve this branch for review; do not merge automatically. Main remains untouched.
+
+
+## Added 18 Dec 2026 — blind discovery preflight
+
+- Preregistered benchmark design and ran 15 MLP baseline trials across Bessel J0, modular arithmetic, and softmax attention. Artifacts: `audits/blind_discovery_preflight_2026-12-18/`.
+- Median MSE: Bessel 0.07795; modular 10.1823; attention 0.03051. This is a baseline preflight only; the blind discoverer has not yet been implemented or scored.
+- Critical next step: implement a query-limited discoverer in a separate process with target names/source hidden, log all queries, and compare under matched query/tuning budgets with MLP, generic symbolic, oracle and fully-costed lookup baselines.
