@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-18",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "status": "exploratory_grammar_conditioned_not_blind_discovery",
+  "limitations": [
+    "candidate grammar supplied the target structure families",
+    "target generator and discoverers shared one Python runtime; no process isolation",
+    "query logs recorded tags/counts/shapes, not exact numeric query values",
+    "MDL description bits are an unvalidated proxy",
+    "MLP comparisons are not matched for query/tuning/implementation budgets"
+  ],
+  "primary": [
+    {
+      "task": "scalar_bessel_like",
+      "method": "math_program_search",
+      "candidate": "quadrature_average",
+      "params": {
+        "samples": 16
+      },
+      "queries": 128,
+      "test_mse": 1.130039391e-28,
+      "disjoint_range_mse": 2.040333293e-19,
+      "description_bits_proxy": 312
+    },
+    {
+      "task": "scalar_bessel_like",
+      "method": "behavioral_invariance",
+      "candidate": "quadrature_average",
+      "params": {
+        "samples": 128
+      },
+      "queries": 200,
+      "test_mse": 9.190705868e-33,
+      "disjoint_range_mse": 1.946842699e-32,
+      "description_bits_proxy": 2128,
+      "diagnostics": {
+        "evenness_max_abs": 0
+      }
+    },
+    {
+      "task": "scalar_bessel_like",
+      "method": "mdl_synthesis",
+      "candidate": "quadrature_average",
+      "params": {
+        "samples": 8
+      },
+      "queries": 128,
+      "test_mse": 3.680890389e-7,
+      "disjoint_range_mse": 0.00304029831,
+      "description_bits_proxy": 176
+    },
+    {
+      "task": "modular",
+      "method": "math_program_search",
+      "candidate": "affine_remainder",
+      "params": {
+        "a": 7,
+        "b": 3,
+        "m": 11
+      },
+      "queries": 256,
+      "test_mse": 0,
+      "disjoint_range_mse": 0,
+      "description_bits_proxy": 20
+    },
+    {
+      "task": "modular",
+      "method": "behavioral_invariance",
+      "candidate": "affine_remainder",
+      "params": {
+        "a": 7,
+        "b": 3,
+        "m": 11
+      },
+      "queries": 272,
+      "test_mse": 0,
+      "disjoint_range_mse": 0,
+      "description_bits_proxy": 20,
+      "diagnostics": {
+        "empirical_period": 11,
+        "period_score": 0
+      }
+    },
+    {
+      "task": "modular",
+      "method": "mdl_synthesis",
+      "candidate": "affine_remainder",
+      "params": {
+        "a": 7,
+        "b": 3,
+        "m": 11
+      },
+      "queries": 256,
+      "test_mse": 0,
+      "disjoint_range_mse": 0,
+      "description_bits_proxy": 20
+    },
+    {
+      "task": "weighted_set_4",
+      "method": "math_program_search",
+      "candidate": "normalized_exponential_weighted_sum",
+      "params": {
+        "temperature": 0.7,
+        "set_size": 4
+      },
+      "queries": 200,
+      "test_mse": 0,
+      "description_bits_proxy": 36
+    },
+    {
+      "task": "weighted_set_4",
+      "method": "behavioral_invariance",
+      "candidate": "normalized_exponential_weighted_sum",
+      "params": {
+        "temperature": 0.7,
+        "set_size": 4
+      },
+      "queries": 240,
+      "test_mse": 0,
+      "description_bits_proxy": 36,
+      "diagnostics": {
+        "permutation_max_abs": 1.665334537e-16,
+        "key_shift_max_abs": 4.440892099e-16
+      }
+    },
+    {
+      "task": "weighted_set_4",
+      "method": "mdl_synthesis",
+      "candidate": "normalized_exponential_weighted_sum",
+      "params": {
+        "temperature": 0.7,
+        "set_size": 4
+      },
+      "queries": 200,
+      "test_mse": 0,
+      "description_bits_proxy": 36
+    }
+  ],
+  "transfer": [
+    {
+      "task": "modular_transfer",
+      "method": "math_program_search",
+      "candidate": "affine_remainder",
+      "params": {
+        "a": 5,
+        "b": 2,
+        "m": 13
+      },
+      "queries": 256,
+      "test_mse": 0
+    },
+    {
+      "task": "modular_transfer",
+      "method": "behavioral_invariance",
+      "candidate": "affine_remainder",
+      "params": {
+        "a": 5,
+        "b": 2,
+        "m": 13
+      },
+      "queries": 272,
+      "test_mse": 0,
+      "diagnostics": {
+        "empirical_period": 13,
+        "period_score": 0
+      }
+    },
+    {
+      "task": "modular_transfer",
+      "method": "mdl_synthesis",
+      "candidate": "affine_remainder",
+      "params": {
+        "a": 5,
+        "b": 2,
+        "m": 13
+      },
+      "queries": 256,
+      "test_mse": 0
+    },
+    {
+      "task": "weighted_set_6_transfer",
+      "method": "math_program_search",
+      "candidate": "normalized_exponential_weighted_sum",
+      "params": {
+        "temperature": 1.1,
+        "set_size": 6
+      },
+      "queries": 200,
+      "test_mse": 0
+    },
+    {
+      "task": "weighted_set_6_transfer",
+      "method": "behavioral_invariance",
+      "candidate": "normalized_exponential_weighted_sum",
+      "params": {
+        "temperature": 1.1,
+        "set_size": 6
+      },
+      "queries": 240,
+      "test_mse": 0,
+      "diagnostics": {
+        "permutation_max_abs": 3.330669074e-16,
+        "key_shift_max_abs": 3.330669074e-16
+      }
+    },
+    {
+      "task": "weighted_set_6_transfer",
+      "method": "mdl_synthesis",
+      "candidate": "normalized_exponential_weighted_sum",
+      "params": {
+        "temperature": 1.1,
+        "set_size": 6
+      },
+      "queries": 200,
+      "test_mse": 0
+    }
+  ],
+  "prior_mlp_reference_median_mse": {
+    "scalar_bessel_j0": 0.07794658723748706,
+    "modular": 10.182347214228912,
+    "weighted_set_attention_4": 0.03050949346369773
+  },
+  "assertions": [
+    "all query counts <= 300",
+    "modular parameters recovered exactly",
+    "period probes found 11 and 13",
+    "six-item weighted-set transfer MSE < 1e-20"
+  ]
+}
