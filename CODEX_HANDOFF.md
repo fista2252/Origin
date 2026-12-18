@@ -43,3 +43,11 @@ Updated 18 December 2026. This is the only handoff file. Edit it in place; do no
 - Preregistered benchmark design and ran 15 MLP baseline trials across Bessel J0, modular arithmetic, and softmax attention. Artifacts: `audits/blind_discovery_preflight_2026-12-18/`.
 - Median MSE: Bessel 0.07795; modular 10.1823; attention 0.03051. This is a baseline preflight only; the blind discoverer has not yet been implemented or scored.
 - Critical next step: implement a query-limited discoverer in a separate process with target names/source hidden, log all queries, and compare under matched query/tuning budgets with MLP, generic symbolic, oracle and fully-costed lookup baselines.
+
+
+## Added 18 Dec 2026 — three-discoverer exploratory run
+
+- Ran mathematical-program search, behavioural/invariance probing, and MDL candidate selection across three synthetic function families: 9 primary and 6 transfer runs. Artifacts: `audits/three_discoverers_exploratory_2026-12-18/`.
+- All three recovered exact modular and normalized-exponential weighted-sum candidates, including changed modular parameters and six-item weighted-set transfer. MDL selected a smaller scalar quadrature candidate but extrapolated worse (MSE 0.00304 on the disjoint range).
+- **Not a blind-discovery result:** the shared candidate grammar already contained the target structures; target/evaluator and discoverers shared one Python runtime; logs retained query tags/counts/shapes, not exact numeric inputs. Treat as exploratory grammar-conditioned identification only. No new primitive, neural architecture, neural weight generation, or strict H1 evidence.
+- Next: separate evaluator and discoverer processes, exact query I/O logs, frozen matched budgets and code-length scheme, plus out-of-grammar targets and adversarial tests.
