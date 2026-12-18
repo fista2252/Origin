@@ -1,0 +1,18 @@
+{
+  "seed": 4601,
+  "anchor_train_seconds": 2.5322735760000796,
+  "conditions": [
+    {
+      "condition": "mask",
+      "source_adapt_seconds": 0.11960461000035139,
+      "scratch_per_model_ms": 14.471750699976837,
+      "finetune_per_model_ms": 8.125517699954798
+    },
+    {
+      "condition": "blur",
+      "source_adapt_seconds": 0.1161491009997917,
+      "scratch_per_model_ms": 22.87679350001781,
+      "finetune_per_model_ms": 8.36103940000612
+    }
+  ]
+}
