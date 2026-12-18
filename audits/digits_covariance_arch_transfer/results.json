@@ -1,0 +1,25 @@
+{
+  "dataset": "scikit-learn load_digits",
+  "split_seed": 20261217,
+  "train_examples": 1347,
+  "test_examples": 450,
+  "architecture": "64-48-10; bias-free hidden layer; ReLU",
+  "teacher_seeds": [8117, 8123, 8129],
+  "updates": 150,
+  "torch_threads": 1,
+  "teacher_accuracy": {"8117":0.9688888888888889,"8123":0.9688888888888889,"8129":0.9666666666666667},
+  "summary": {
+    "budget_12": {
+      "isotropic_gaussian_nmse_mean":0.120978,"empirical_full_nmse_mean":0.109339,"empirical_128_nmse_mean":0.122409,"random_nmse_mean":0.280227,"magnitude_nmse_mean":0.290300,
+      "empirical_full_wins_vs_isotropic":3
+    },
+    "budget_24": {
+      "isotropic_gaussian_nmse_mean":0.031072,"empirical_full_nmse_mean":0.027368,"empirical_128_nmse_mean":0.031837,"random_nmse_mean":0.054115,"magnitude_nmse_mean":0.071296,
+      "empirical_full_wins_vs_isotropic":2
+    }
+  },
+  "decision": "Directional replication criterion passed: empirical_full mean NMSE below isotropic at both budgets and wins >=2/3 seeds at both budgets.",
+  "wall_seconds_approx": 0.54,
+  "interpretation": "Narrow pruning/readout reconstruction result only; not strict weight-only synthesis, H1, or H2.",
+  "raw_csv_sha256": "237a68240beb25ef5fea215460c96163192c9f5c3a33ee8c05508cff7e6431d2"
+}
