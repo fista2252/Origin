@@ -1,0 +1,15 @@
+{
+  "bank": 0,
+  "source_inputs_sha256": "4bfad7d670ef992d05fe56e9523cd11017169745e6385476abdae4ae37259668",
+  "truth_sha256": "d19d90d29afb502d969e4edd4a39ca8a8c3482eaeac7747956b9bb3ddb9d5a17",
+  "schedule_sha256": "213e722dce0a2be324080d357f853eb2856fbeaa4e8ca4890935cbfc0fe8fad6",
+  "initial_sha256": "fc3d1a8703fa43ebcee94a5b531c5f942a4751df67bc32d4fe8056c4cf85cd82",
+  "probe_nmse_relevant_median": 0.0029156222008168697,
+  "probe_nmse_unrelated_median": 0.0030309874564409256,
+  "source_fit_s": 0.0,
+  "source_prepare_s": 0.0,
+  "task_sha256": "e2cf4642ec98c6240a3520a99175e32298b277444542a6c846882ec22e8a62d6",
+  "torch": "2.14.1+cu126",
+  "numpy": "2.5.5",
+  "device": "cuda"
+}
