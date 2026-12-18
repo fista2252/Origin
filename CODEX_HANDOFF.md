@@ -60,3 +60,16 @@ Every new experiment gets a separate research branch or isolated subdirectory on
 ## New readiness audit — 15 December 2026
 
 `research/h1-public-lineage-readiness` adds `audits/H1_PUBLIC_LINEAGE_READINESS.md`. Literature review reinforces that weight-generation evaluations must test nearest-checkpoint memorization and strong simple baselines (Zeng et al., CVPR 2026). MergeBench distinguishes common-base task-vector merging methods (Task Arithmetic, TIES, DARE, etc.) from strict weight-only synthesis; calibration/output-space projection is adaptation, not the strict track. No new model training or scoring was done in this cycle because a compatible, provenance- and license-verified public checkpoint corpus with lineage metadata and accessible weight files was not established. This is a blocker, not a negative result. Next action: build a candidate checkpoint manifest (model ID, license, base lineage, architecture/tensor schema, download size/accessibility) before any H1 generator training. Freeze lineage-disjoint splits, matched source counts/compute, nearest retrieval, valid aligned interpolation/model soup, PCA/ridge and target-trained reference controls before scoring. Use Task Arithmetic/TIES/DARE only for common-base fine-tune merging, explicitly separate from synthesis. See `audits/H1_PUBLIC_LINEAGE_READINESS.md` for citations, gates and taxonomy.
+
+
+## 2026-12-15 scheduled audit: active task specification
+
+- Branch: `research/active-task-specification` at `78268f0cfcd32de99240343648610bcf0064883`.
+- New audit branch: `research/active-spec-repro-audit`.
+- Audit: `audits/ACTIVE_TASK_SPEC_STRUCTURAL_AUDIT.md`.
+- Independent finite-domain checks: reconstructed 112 distinct candidate functions over all 256 Boolean inputs; exhaustively checked 560 ordered disjoint-triple XOR constructions and confirmed none belongs to the candidate library.
+- Source-level caveat: Bayesian updates apply a 2% minimum noise likelihood even in the nominal 0%-noise condition (`max(0.02, flip)`). This is smoothing and should be explicit in future protocol revisions.
+- Scope: no full 4,608-row rerun, no new training, and no independent accuracy replication. This active-query experiment uses target answers and is outside strict H1/H2 zero-target-information weight synthesis.
+- H1 status unchanged: pilot-27 synthetic heterogeneous mix remains negative; broad H1 remains unsupported, not disproven. Real licensed lineage-disjoint checkpoint population remains the blocking prerequisite.
+- Next H1 action: build a public checkpoint candidate manifest with model ID, architecture/schema, license, base lineage, tensor size, download availability and provenance before any training. Keep strict synthesis distinct from common-base model merging, adaptation, pruning and distillation.
+- Integrity: main observed as `6a5cb7d60c7142c099a1cedc4b66fbe724558ca9`; no main write or merge.
