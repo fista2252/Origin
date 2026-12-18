@@ -125,3 +125,17 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 1. **ResNet-18 CIFAR-10 corpus preflight (L5).** File manifest, checksums, safe loading of one final checkpoint per seed, then the P4 gate. If it passes, run the strict H1 comparison: homogeneous vs heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls, target-trained reference.
 2. **Five-bank donor replication** using the P3 seed plan, to turn exp 09 from a one-bank result into a bank-level result.
 3. Optional, separate track: pruning (DP/DT) on a second, genuinely different dataset. It is not H1.
+
+## Added 18 Dec 2026 (local runs on a GTX 1660 Ti PC; all verified by an adversarial agent)
+
+| ID | Experiment | Status | Result |
+|---|---|---|---|
+| 47 | Five-bank replication of exp 09 | **POS** | Trained compiler beats random and unrelated donors, and every baseline, in 5/5 independent banks at 32 and 64 labels. The gate was frozen in commit `ba06ac0`. |
+| 48 | Strict H1, digits model zoo | **POS (narrow)** | Zero-shot hypernetwork AUC 0.974 vs retrieval 0.896 and interpolation 0.963, 5/5 seeds. The edge over interpolation is small (56/100 targets), and a linear ridge map nearly matches it. Heterogeneous vs homogeneous: PARTIAL 4/5, confounded by coverage. |
+| 49 | Exp 09 compiler on real digits | **NEG** (gate) | Probability-output donors blow up under standardisation (median NMSE up to 4355). A post-hoc clipped-logit variant wins all 60 contrasts but is not pre-registered. Rerun it with a frozen gate. |
+| 50 | Distractor donors | **POS** (loose gate) | With 36 distractors at 64 labels, exact-group recovery is still 46–47/48 and NMSE is unchanged. At 32 labels, pair recovery drops (19→11–15 of 24); that drop was not gated. |
+| 51 | Donor-quality curve | **POS** | Donors at probe NMSE 0.04–0.07 still give a compiler NMSE of 0.11–0.16 vs a support MLP's 0.71–0.79 (3/3 seeds). The advantage is lost at probe NMSE ~0.3. |
+| 52 | Weight-space merging | **NEG** | Zero-shot task arithmetic is 176–275× worse than function-space composition, and support-fit merges lose to single-donor retrieval. |
+| A24 | Bootstrap scripts executed | AUDIT | The two scripts agree with each other, but neither committed results.json matches its script. See `audits/bootstrap_executed_2026-12-18/`. |
+
+**Next (from the critic, `docs/SWARM_CRITIQUE_2026-12-18.md`):** add a ridge/logistic baseline over *all* donor outputs and hidden features. Test targets outside the compiler's grammar. Rerun 49 with a frozen logit gate. For H1, test targets with new semantics, not just recombinations.
