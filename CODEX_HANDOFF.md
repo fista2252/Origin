@@ -69,3 +69,20 @@ Branch: `research/45-46-independent-repro-audit`. See `audits/EXPERIMENTS_45_46_
 - Next action: recover and verify the companion ZIP before claiming full reproduction. Then, only as a separate non-H1 function-compression study, test a source-only covariance-informed functional metric on a second public dataset against Gaussian, random, magnitude, data-free distillation and structure-preserving CNN filter pruning. Keep any real-target calibration arm explicitly privileged/adaptation.
 - No new benchmark training or scoring; no paid compute, private data, external spending, or main-branch changes.
 
+
+
+## 18 December 2026 — public CIFAR model-zoo corpus discovery
+
+Branch: `research/public-cifar-modelzoo-corpus-discovery`. Report: `audits/public_cifar_modelzoo_corpus_discovery/REPORT.md`.
+
+A material update to the H1 corpus blocker: Hugging Face metadata identifies two licensed, weight-bearing CIFAR-10 model-zoo datasets:
+- `weightspacelabs/eval-zoo-resnet18-cifar10`: 10 ResNet-18 training trajectories (seeds 1–10), epochs 0–50, 510 FP32 checkpoints, 122 tensors/checkpoint, CC BY 4.0.
+- `weightspacelabs/eval-zoo-vit-cifar10`: 10 ViT-Small trajectories, epochs 0–100, 1,010 FP32 checkpoints, 21.3M parameters/checkpoint, approximately 86 GB total, MIT license.
+
+These are concrete candidate sources for a bounded architecture-heterogeneous weight-space pilot. They share CIFAR-10 and task domain; seed runs are not independent research-group/data lineages. This is not cross-modality evidence and does not itself establish H1. The full ViT archive must not be downloaded; consider final-epoch-only files after confirming exact file sizes and hashes.
+
+No checkpoint bytes were downloaded, no weights loaded, and no scoring/training was done. License tags, counts and descriptions were inspected through Hugging Face repository metadata; file-level hashes, upstream dependency licensing, and seed-level provenance remain to verify.
+
+**Next discriminating action:** perform a ResNet-18 repository file-manifest preflight, select one final checkpoint per seed, verify checksums and safe loading into a pinned implementation, and produce a provenance manifest. If that passes, add a small final-checkpoint-only ViT subset. Then freeze a held-out-seed protocol comparing ResNet-only versus ResNet+ViT auxiliary populations with matched exposure/compute and retrieval, weight-matching/interpolation, PCA/statistical and random controls. No target labels, target examples, anchors, target checkpoint, gradient updates or calibration in strict H1 inference. Any distillation or target-data fit is a separately labelled adaptation track.
+
+This narrows (but does not close) the prior corpus blocker. Main remains immutable at `6a5cb7d60c7142c099a1cedc4b66fbe724558ca9`.
