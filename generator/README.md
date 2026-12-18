@@ -24,14 +24,46 @@ python origin.py train --data benchmarks/airfoil_support.csv --target target --t
 python origin.py predict --model runs/digits --data benchmarks/digits_blind.csv --out digits_predictions.csv
 ```
 
-For a small regression example, the input is current through an ideal 12 Ω resistor and the target is voltage.
+## CPU resistor walkthrough
 
-```powershell
-python origin.py train --data examples/resistor_train.csv --target voltage_v --task regression --out models/resistor
-python origin.py predict --model models/resistor --data examples/resistor_input.csv --out resistor_predictions.csv
+This synthetic example fits Ohm's law for an ideal 12 Ω resistor. The feature is current in amps (`current_a`) and the target is voltage in volts (`voltage_v`). It runs on a CPU with Python 3.10 or newer, NumPy and SciPy. It does not need a GPU or an external dataset.
+
+1. From the repository root, enter `generator/` and install its dependencies:
+
+   ```sh
+   cd generator
+   python -m pip install -r requirements.txt
+   ```
+
+2. Train on the ten labeled rows in [resistor_train.csv](examples/resistor_train.csv). Use a new output directory if you repeat the run.
+
+   ```sh
+   python origin.py train --data examples/resistor_train.csv --target voltage_v --task regression --out runs/resistor-demo
+   ```
+
+3. Run the exported standalone script on [resistor_input.csv](examples/resistor_input.csv), which contains only the feature column. The script prints the input and a new `prediction` column:
+
+   ```sh
+   python runs/resistor-demo/model.py --data examples/resistor_input.csv
+   ```
+
+Expected output (rounded):
+
+```csv
+current_a,prediction
+0.25,3
+0.75,9
+1.25,15
 ```
 
-The three resistor inputs should produce approximately 3 V, 9 V, and 15 V. For a regression run on measured data, use `benchmarks/airfoil_support.csv` for training and `benchmarks/airfoil_blind.csv` for prediction, both with the target `target`.
+Add `--out resistor_predictions.csv` to save the predictions to a file instead. The standalone script needs only NumPy after export.
+
+Smoke test: Linux x86_64, Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1. Both
+CLI commands passed using a fresh virtual environment populated with cached
+dependencies. The offline dependency resolver could not install from its
+cache, so the pip setup command was not verified in this run.
+
+For a regression run on measured data, use `benchmarks/airfoil_support.csv` for training and `benchmarks/airfoil_blind.csv` for prediction, both with the target `target`.
 
 ## Use your data
 

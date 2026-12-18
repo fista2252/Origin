@@ -45,7 +45,7 @@ python origin.py train --data examples/resistor_train.csv --target voltage_v --t
 python runs/resistor/model.py --data examples/resistor_input.csv --out resistor_predictions.csv
 ```
 
-Expected predictions: approximately 3, 9 and 15 volts. The exported model runs independently. Windows users can also open [Start_ORIGIN.cmd](generator/Start_ORIGIN.cmd). See the [generator guide](generator/README.md) for supported inputs and the [reproduction guide](docs/REPRODUCE.md) for more examples.
+Expected predictions: approximately 3, 9 and 15 volts. The exported model runs independently. Windows users can also open [Start_ORIGIN.cmd](generator/Start_ORIGIN.cmd). See the [CPU resistor walkthrough](generator/README.md#cpu-resistor-walkthrough), the [generator guide](generator/README.md) for supported inputs and the [reproduction guide](docs/REPRODUCE.md) for more examples.
 
 ## Research evidence
 
