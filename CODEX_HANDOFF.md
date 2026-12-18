@@ -53,3 +53,17 @@ Important statistical correction: `research/pair-audit-median-correction` supers
 Additional observed branches include `research/active-task-specification` (commit 78268f0; 96-trial active task-specification summary), `research/active-spec-repro-audit` (commit 7c19b2c; structural audit/handoff), `research/canonical-pair-audit-protocol` (commit f739265), `research/h1-public-lineage-readiness` (55a218d), `research/strict-h1-corpus-gate-audit` (105a6d9), `research/five-bank-hierarchical-rng-audit` (f42d10a), and `research/covariance-pilot-seed-aggregation-audit` (c8d0257). These are not necessarily descendants of one another; inspect each pinned branch independently.
 
 Strict H1 remains blocked on a provenance- and license-verified, lineage-documented public checkpoint corpus with accessible weight files. Synthetic donor composition, active task specification, pruning, distillation, and few-shot adaptation must not be relabeled as H1. The main V1 checklist still records breadth and lifecycle gates as open. No new training or H1 score was produced in this refresh.
+
+
+## 18 December 2026 — independent paired-median source-CSV reproduction
+
+Branch: `research/pair-median-csv-repro-2026-12-18`.
+
+- Independently fetched and parsed `experiments/09_donor_compiler/results.csv` from main (1,408 rows; 146,544 bytes; Git blob `fe6b45bf3b56f819ba167a3fce6d0dc04f94157d`).
+- Recomputed the 12 paired target-group deltas for support 32 and 64 using seeds 40109 and 40111. All 48 group/method cells had the expected two seeds.
+- Support 32: compiler mean 0.0075123554383543616 vs Opus Bayes 0.007399532286856998; mean delta +0.00011282315149736192; median delta −0.00010363487821026971; compiler lower in 7/12 groups.
+- Support 64: compiler mean 0.005949396267461035 vs Opus Bayes 0.006173708097175114; mean delta −0.00022431182971407838; median delta −0.00024553263340871406; compiler lower in 11/12 groups.
+- Exact values match canonical `research/pair-audit-median-correction/audits/pair_audit_median_correction/results.json`. Added a standard-library Python verifier and report under `audits/pair_median_csv_repro_2026_12_18/`.
+- Limitation: arithmetic was recomputed in the bounded JS environment; the committed Python script was not executed. The 50,000-resample group bootstrap remains unrerun and its intervals remain uncertified. This is a reproducibility check, not new model evidence. The experiment uses target-label support and is not strict H1.
+- Next: execute the committed verifier and bootstrap with a local Python environment against this exact CSV; then prioritize independent donor-bank replication. H1 remains unsupported.
+
