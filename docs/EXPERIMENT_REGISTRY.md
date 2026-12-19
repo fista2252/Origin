@@ -139,3 +139,13 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 | A24 | Bootstrap scripts executed | AUDIT | The two scripts agree with each other, but neither committed results.json matches its script. See `audits/bootstrap_executed_2026-12-18/`. |
 
 **Next (from the critic, `docs/SWARM_CRITIQUE_2026-12-18.md`):** add a ridge/logistic baseline over *all* donor outputs and hidden features. Test targets outside the compiler's grammar. Rerun 49 with a frozen logit gate. For H1, test targets with new semantics, not just recombinations.
+
+
+## Added 19 Dec 2026 — cross-family transfer and runtime check
+
+| ID | Branch | What was tested | Result | Status |
+|---|---|---|---|---|
+| 53 | research/cross-family-transfer-2026-12-19 | Source-selected 16-atom transfer across six synthetic semantic families; 10 variants/family; full dictionary and modest MLP controls | Transfer reached GREEN on 7/60 cases; full hand-designed dictionary 42/60; MLP 0/60. Transfer had 480 source + 192 target observations vs 192 target observations for other methods, yet usually lost. No primitive discovery or weight synthesis. | NEG (transfer robustness) |
+| ENV1 | research/runtime-blocker-ledger-2026-12-19 | Runtime DNS reachability check for the public checkpoint-corpus preflight | Python 3.13.5 CPU runtime available (3 CPUs, ~4.97 GB free RAM), but DNS resolution failed for both github.com and huggingface.co. GitHub connector reads worked; local runtime cannot clone/download the required public corpus. No model experiment executed. | BLOCKED |
+
+**Decision after 53:** Do not repeat the same source-selected transfer. The next discriminating test, once corpus access is restored, is the frozen strict-H1 ResNet-18 CIFAR-10 corpus gate (P4), then the full matched comparison only if the corpus passes. For the separate atom-transfer track, any future run must add a random 16-atom control and equalize total source+target query budgets; it must not be presented as H1.
