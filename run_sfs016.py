@@ -18,7 +18,7 @@ def atom(r,k):
 def mix(r,families):
  A=np.array([atom(r,int(k)) for k in families]); c=r.normal(size=len(A)); return norm(c@A)
 def one(job):
- seed,overlap,nsource=job
+    seed,overlap,nsource=job
  r=np.random.default_rng(seed*100+overlap*7+nsource); source_fams=np.arange(4); target_fams=np.concatenate([np.arange(overlap),np.arange(4,8)[:4-overlap]])
  S=np.array([mix(r,source_fams) for _ in range(nsource)])
  y=mix(r,target_fams); ix=np.sort(r.choice(len(G),28,False)); ys=y[ix]+r.normal(0,.02,len(ix))
