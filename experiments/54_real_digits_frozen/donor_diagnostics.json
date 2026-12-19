@@ -1,0 +1,97 @@
+[
+  {
+    "seed": 10,
+    "bank_fit_s": 32.220776599948294,
+    "trained": {
+      "median_auc_digits": 0.9981775650092481,
+      "nmse_top": 0.0003854936304849352,
+      "nmse_asym": 0.00036551614810364776
+    },
+    "unrelated": {
+      "median_auc_digits": 0.4879297176929589,
+      "nmse_top": 1.9838876642156595,
+      "nmse_asym": 1.4228401597890845
+    },
+    "random": {
+      "median_auc_digits": 0.5797571735097489,
+      "nmse_top": 0.9878295870926321,
+      "nmse_asym": 0.9932869543229776
+    }
+  },
+  {
+    "seed": 11,
+    "bank_fit_s": 24.837603399995714,
+    "trained": {
+      "median_auc_digits": 0.998153945002408,
+      "nmse_top": 0.00038066808625325657,
+      "nmse_asym": 0.00046817062894314383
+    },
+    "unrelated": {
+      "median_auc_digits": 0.49598191748129794,
+      "nmse_top": 4.7106696558616905,
+      "nmse_asym": 1.8645753776673788
+    },
+    "random": {
+      "median_auc_digits": 0.38528605752139766,
+      "nmse_top": 0.9990723459311758,
+      "nmse_asym": 0.9926147145428983
+    }
+  },
+  {
+    "seed": 12,
+    "bank_fit_s": 232.1916611000197,
+    "trained": {
+      "median_auc_digits": 0.9976677266766314,
+      "nmse_top": 0.000411405530956354,
+      "nmse_asym": 0.000348819055848137
+    },
+    "unrelated": {
+      "median_auc_digits": 0.4824222411556792,
+      "nmse_top": 2.6290725539880153,
+      "nmse_asym": 1.9777366649239982
+    },
+    "random": {
+      "median_auc_digits": 0.4919321228606651,
+      "nmse_top": 1.002247284813467,
+      "nmse_asym": 0.9962023959375057
+    }
+  },
+  {
+    "seed": 13,
+    "bank_fit_s": 225.0910837999545,
+    "trained": {
+      "median_auc_digits": 0.9965356636316995,
+      "nmse_top": 0.0004345549426127933,
+      "nmse_asym": 0.0005067861886606038
+    },
+    "unrelated": {
+      "median_auc_digits": 0.4854219897132326,
+      "nmse_top": 2.1266700418218054,
+      "nmse_asym": 1.7255582910629244
+    },
+    "random": {
+      "median_auc_digits": 0.43408686003251645,
+      "nmse_top": 1.0082723331660868,
+      "nmse_asym": 1.0239656574622709
+    }
+  },
+  {
+    "seed": 14,
+    "bank_fit_s": 67.98414150008466,
+    "trained": {
+      "median_auc_digits": 0.9959440146631992,
+      "nmse_top": 0.00040579470229052284,
+      "nmse_asym": 0.0003781005909409075
+    },
+    "unrelated": {
+      "median_auc_digits": 0.4953726453101537,
+      "nmse_top": 1.4745940848176744,
+      "nmse_asym": 1.2595931729979803
+    },
+    "random": {
+      "median_auc_digits": 0.518472820155753,
+      "nmse_top": 0.9990880434046192,
+      "nmse_asym": 0.9811179262657006
+    }
+  }
+]
