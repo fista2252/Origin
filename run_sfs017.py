@@ -19,20 +19,20 @@ def compose(A,ops,depth):
  return norm(z)
 def run(job):
     seed,depth=job
- r=np.random.default_rng(seed*31+depth); A=primitives(r)
- # Source library contains primitive mixtures and shallow compositions, never this held-out operator sequence.
- S=[]
- for _ in range(100):
-  c=r.normal(size=6); S.append(norm(c@np.array(A)))
- for _ in range(40):
-  ids=r.choice(6,3,False); S.append(compose(A,ids,1))
- S=np.array(S); target=compose(A,r.choice(6,4,False),depth)
- ix=np.sort(r.choice(len(G),32,False)); y=target[ix]+r.normal(0,.015,len(ix))
- B=PCA(n_components=12).fit(S).components_; bs=np.array([np.interp(G[ix],G,b) for b in B]).T; be=np.array([np.interp(E,G,b) for b in B]).T
- p=be@np.linalg.lstsq(bs,y,rcond=1e-7)[0]
- kr=KernelRidge(alpha=1e-3,kernel="rbf",gamma=2).fit(G[ix,None],y).predict(E[:,None])
- yy=np.interp(E,G,target); den=np.var(yy)+1e-12
- return [dict(seed=seed,depth=depth,method="pca",nmse=float(np.mean((yy-p)**2)/den)),dict(seed=seed,depth=depth,method="rbf",nmse=float(np.mean((yy-kr)**2)/den))]
+    r=np.random.default_rng(seed*31+depth); A=primitives(r)
+    # Source library contains primitive mixtures and shallow compositions, never this held-out operator sequence.
+    S=[]
+    for _ in range(100):
+        c=r.normal(size=6); S.append(norm(c@np.array(A)))
+    for _ in range(40):
+        ids=r.choice(6,3,False); S.append(compose(A,ids,1))
+    S=np.array(S); target=compose(A,r.choice(6,4,False),depth)
+    ix=np.sort(r.choice(len(G),32,False)); y=target[ix]+r.normal(0,.015,len(ix))
+    B=PCA(n_components=12).fit(S).components_; bs=np.array([np.interp(G[ix],G,b) for b in B]).T; be=np.array([np.interp(E,G,b) for b in B]).T
+    p=be@np.linalg.lstsq(bs,y,rcond=1e-7)[0]
+    kr=KernelRidge(alpha=1e-3,kernel="rbf",gamma=2).fit(G[ix,None],y).predict(E[:,None])
+    yy=np.interp(E,G,target); den=np.var(yy)+1e-12
+    return [dict(seed=seed,depth=depth,method="pca",nmse=float(np.mean((yy-p)**2)/den)),dict(seed=seed,depth=depth,method="rbf",nmse=float(np.mean((yy-kr)**2)/den))]
 if __name__=="__main__":
  t=time.time(); jobs=[(s,d) for s in range(32) for d in (1,2,3,4,5)]
  with concurrent.futures.ProcessPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex: groups=list(ex.map(run,jobs))
