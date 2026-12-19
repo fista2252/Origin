@@ -37,7 +37,7 @@ def run(seed):
   p=PCA(n_components=k).fit(train); recon=p.inverse_transform(p.transform(truth[None,:]))[0]
   model=copy.deepcopy(donors[held]); assign(model,recon)
   pred=model.predict(Xte); truth_y=(yte==held).astype(int)
-  results.append(dict(seed=seed,heldout_digit=held,method="pca",components=k,weight_nmse=float(np.mean((truth-recon)**2)/(np.var(truth)+1e-12)),accuracy=float(accuracy_score(truth_y,pred))))
+  prob=model.predict_proba(Xte)[:,1]\n  results.append(dict(seed=seed,heldout_digit=held,method="pca",components=k,weight_nmse=float(np.mean((truth-recon)**2)/(np.var(truth)+1e-12)),accuracy=float(accuracy_score(truth_y,pred)),balanced_accuracy=float(balanced_accuracy_score(truth_y,pred)),roc_auc=float(roc_auc_score(truth_y,prob))))
  # Mean and random-subspace baselines.
  for name,recon in [("donor_mean",mean)]:
   model=copy.deepcopy(donors[held]); assign(model,recon)
@@ -49,7 +49,7 @@ if __name__=="__main__":
  for s in range(30): rows.extend(run(s))
  os.makedirs("origin_results",exist_ok=True)
  with open("origin_results/sfs018.csv","w",newline="") as f:
-  w=csv.DictWriter(f,fieldnames=rows[0]); w.writeheader(); w.writerows(rows)
+  fields=sorted(set().union(*(row.keys() for row in rows)))\n  w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
  summary={}
  for method in sorted(set(x["method"] for x in rows)):
   vals=[x["accuracy"] for x in rows if x["method"]==method]
