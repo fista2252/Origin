@@ -49,7 +49,12 @@ Expected predictions: approximately 3, 9 and 15 volts. The exported model runs i
 
 ## Research evidence
 
-> **Main finding (19 Dec 2026):** a library of trained models, combined through its outputs, beats training from scratch when labels are scarce. This holds on synthetic functions, handwritten digits and real CIFAR-10 CNNs, including classes no donor saw. All results were pre-registered and checked by an adversarial verifier. Generating weights directly (strict H1) is still not shown: blending weights fails, and zero-shot generation only interpolates what the library already knows.
+> **Status (19 Dec 2026):** ORIGIN's pre-registered, adversarially verified results **confirm published findings**; they are not new discoveries.
+> - A library of trained models, combined through its outputs, beats training from scratch with few labels, including on real CIFAR-10 CNNs and unseen classes. Prior work: [Luo et al., ICML 2023](https://arxiv.org/abs/2301.12246); [SUR, ECCV 2020](https://arxiv.org/abs/2003.09338).
+> - Combining all models beats picking a few. Prior work: [Hub-Pathway](https://arxiv.org/abs/2206.03726); [ZooD](https://arxiv.org/abs/2210.09236).
+> - Zero-shot weight generation only interpolates. Prior work: [Zeng et al., CVPR 2026](https://arxiv.org/abs/2506.07998).
+>
+> Our open research question is whether a **mixed-modality** model library beats adapting one large model on accuracy per unit of total compute. We found no prior work on this in a literature review ([`docs/NOVELTY_REVIEW_2026-12-19.md`](docs/NOVELTY_REVIEW_2026-12-19.md)), but that does not prove it is open.
 
 
 | Study | Result | Limitation |
