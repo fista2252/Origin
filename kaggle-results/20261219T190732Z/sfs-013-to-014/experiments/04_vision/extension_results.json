@@ -1,0 +1,137 @@
+{
+  "seeds": [
+    {
+      "joint_24_epochs": {
+        "class_accuracy": 0.720370352268219,
+        "mean_iou": 0.6790941953659058,
+        "detection_at_50": 0.6703703999519348,
+        "detection_at_75": 0.2240740805864334,
+        "parameters": 14270
+      },
+      "wide_joint_24_epochs": {
+        "class_accuracy": 0.739814817905426,
+        "mean_iou": 0.7043346166610718,
+        "detection_at_50": 0.7092592716217041,
+        "detection_at_75": 0.28333333134651184,
+        "parameters": 27278
+      },
+      "shared_segmentation": {
+        "class_accuracy": 0.1796296238899231,
+        "mean_iou": 0.6802166700363159,
+        "detection_at_50": 0.16851851344108582,
+        "detection_at_75": 0.05277777835726738,
+        "parameters": 14270
+      },
+      "shared_recognition": {
+        "class_accuracy": 0.6907407641410828,
+        "mean_iou": 0.6339335441589355,
+        "detection_at_50": 0.5907407402992249,
+        "detection_at_75": 0.17870371043682098,
+        "parameters": 14270
+      },
+      "shared_localization": {
+        "class_accuracy": 0.1240740716457367,
+        "mean_iou": 0.770404577255249,
+        "detection_at_50": 0.12129629403352737,
+        "detection_at_75": 0.06574074178934097,
+        "parameters": 14270
+      },
+      "shared_random": {
+        "class_accuracy": 0.16203702986240387,
+        "mean_iou": 0.36329954862594604,
+        "detection_at_50": 0.040740739554166794,
+        "detection_at_75": 0.003703703638166189,
+        "parameters": 14270
+      }
+    },
+    {
+      "joint_24_epochs": {
+        "class_accuracy": 0.6462963223457336,
+        "mean_iou": 0.7084865570068359,
+        "detection_at_50": 0.6222222447395325,
+        "detection_at_75": 0.2805555462837219,
+        "parameters": 14270
+      },
+      "wide_joint_24_epochs": {
+        "class_accuracy": 0.7064814567565918,
+        "mean_iou": 0.739520788192749,
+        "detection_at_50": 0.6925926208496094,
+        "detection_at_75": 0.375,
+        "parameters": 27278
+      },
+      "shared_segmentation": {
+        "class_accuracy": 0.1518518477678299,
+        "mean_iou": 0.687873899936676,
+        "detection_at_50": 0.14351852238178253,
+        "detection_at_75": 0.0416666679084301,
+        "parameters": 14270
+      },
+      "shared_recognition": {
+        "class_accuracy": 0.6342592835426331,
+        "mean_iou": 0.5839362144470215,
+        "detection_at_50": 0.5074074268341064,
+        "detection_at_75": 0.10833333432674408,
+        "parameters": 14270
+      },
+      "shared_localization": {
+        "class_accuracy": 0.10925926268100739,
+        "mean_iou": 0.789223849773407,
+        "detection_at_50": 0.10925926268100739,
+        "detection_at_75": 0.07870370149612427,
+        "parameters": 14270
+      },
+      "shared_random": {
+        "class_accuracy": 0.12037037312984467,
+        "mean_iou": 0.30489665269851685,
+        "detection_at_50": 0.02777777798473835,
+        "detection_at_75": 0.004629629664123058,
+        "parameters": 14270
+      }
+    },
+    {
+      "joint_24_epochs": {
+        "class_accuracy": 0.645370364189148,
+        "mean_iou": 0.6996452808380127,
+        "detection_at_50": 0.6175925731658936,
+        "detection_at_75": 0.23888888955116272,
+        "parameters": 14270
+      },
+      "wide_joint_24_epochs": {
+        "class_accuracy": 0.7351852059364319,
+        "mean_iou": 0.7294542193412781,
+        "detection_at_50": 0.7194444537162781,
+        "detection_at_75": 0.3490740656852722,
+        "parameters": 27278
+      },
+      "shared_segmentation": {
+        "class_accuracy": 0.17314815521240234,
+        "mean_iou": 0.698279857635498,
+        "detection_at_50": 0.16018518805503845,
+        "detection_at_75": 0.0694444477558136,
+        "parameters": 14270
+      },
+      "shared_recognition": {
+        "class_accuracy": 0.7074074149131775,
+        "mean_iou": 0.6070855855941772,
+        "detection_at_50": 0.5703703761100769,
+        "detection_at_75": 0.13240741193294525,
+        "parameters": 14270
+      },
+      "shared_localization": {
+        "class_accuracy": 0.13425925374031067,
+        "mean_iou": 0.78109210729599,
+        "detection_at_50": 0.13425925374031067,
+        "detection_at_75": 0.08703703433275223,
+        "parameters": 14270
+      },
+      "shared_random": {
+        "class_accuracy": 0.12962962687015533,
+        "mean_iou": 0.2999891936779022,
+        "detection_at_50": 0.024074073880910873,
+        "detection_at_75": 0.0009259259095415473,
+        "parameters": 14270
+      }
+    }
+  ],
+  "seconds": 33.83566873799998
+}

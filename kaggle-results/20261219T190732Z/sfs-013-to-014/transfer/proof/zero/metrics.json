@@ -1,0 +1,18 @@
+{
+  "task": "zero-shot digit-group membership",
+  "positive_digits": [
+    0,
+    4,
+    6,
+    9
+  ],
+  "target_support_rows": 0,
+  "evaluation_rows": 450,
+  "accuracy": 0.9933333333333333,
+  "balanced_accuracy": 0.9935166670102455,
+  "build_seconds": 0.010836599976755679,
+  "model": "model.npz",
+  "model_sha256": "b3127f94c7f668b711ee17cfc38fa5e1974906a9d82ce1fc3b3a84a7cd535dda",
+  "donor_sha256": "84b1fc87b4bf1d4c57a5cc3af794fd9c8a8c2ab105bb1042a697781b3be2f8c0",
+  "donor_unchanged": true
+}

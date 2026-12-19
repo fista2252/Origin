@@ -1,0 +1,185 @@
+{
+  "seed": 411605,
+  "source_cells": [
+    [
+      "digit2_styleA",
+      "swing"
+    ],
+    [
+      "digit2_styleA",
+      "spiral"
+    ],
+    [
+      "digit8_styleB",
+      "orbit"
+    ],
+    [
+      "digit8_styleB",
+      "spiral"
+    ],
+    [
+      "digit3_styleE",
+      "orbit"
+    ],
+    [
+      "digit3_styleE",
+      "swing"
+    ],
+    [
+      "digit5_styleD",
+      "swing"
+    ],
+    [
+      "digit5_styleD",
+      "spiral"
+    ],
+    [
+      "digit9_styleC",
+      "orbit"
+    ],
+    [
+      "digit9_styleC",
+      "spiral"
+    ],
+    [
+      "digit4_styleA",
+      "orbit"
+    ],
+    [
+      "digit4_styleA",
+      "swing"
+    ]
+  ],
+  "withheld_cells": [
+    [
+      "digit2_styleA",
+      "orbit"
+    ],
+    [
+      "digit8_styleB",
+      "swing"
+    ],
+    [
+      "digit3_styleE",
+      "spiral"
+    ],
+    [
+      "digit5_styleD",
+      "orbit"
+    ],
+    [
+      "digit9_styleC",
+      "swing"
+    ],
+    [
+      "digit4_styleA",
+      "spiral"
+    ]
+  ],
+  "fps": 16,
+  "shape": [
+    48,
+    64,
+    64,
+    3
+  ],
+  "test_clips_per_cell": 24,
+  "trajectories_per_source_cell": 42,
+  "source_motion_fit_ms": 3.7743000430054963,
+  "mean_of_cell_metrics": {
+    "assembled": {
+      "center_rmse_px": 0.29109077403942746,
+      "final_center_rmse_px": 0.2863100233177344,
+      "pixel_rmse": 0.005572413560003042,
+      "foreground_union_pixel_rmse": 0.025526826735585928
+    },
+    "pooled_motion": {
+      "center_rmse_px": 5.048865397771199,
+      "final_center_rmse_px": 7.004571199417114,
+      "pixel_rmse": 0.05128570459783077,
+      "foreground_union_pixel_rmse": 0.2060325692097346
+    },
+    "constant_velocity": {
+      "center_rmse_px": 31.332157770792644,
+      "final_center_rmse_px": 52.86830711364746,
+      "pixel_rmse": 0.06460567874213059,
+      "foreground_union_pixel_rmse": 0.24560941755771637
+    }
+  },
+  "per_model": [
+    {
+      "appearance": "digit2_styleA",
+      "motion": "orbit",
+      "appearance_load_ms": 13.943800004199147,
+      "assembly_ms": 0.4018000327050686,
+      "script_save_ms": 36.95300000254065,
+      "single_clip_cpu_ms": 6.121849990449846,
+      "serialized_bytes": 175691,
+      "donor_sha256": "fa4a7f1fd283420bd5329b3368d01c4d7c47e613ac10355795b4e57374fafe70"
+    },
+    {
+      "appearance": "digit8_styleB",
+      "motion": "swing",
+      "appearance_load_ms": 1.8887000042013824,
+      "assembly_ms": 0.25340000865980983,
+      "script_save_ms": 11.161100002937019,
+      "single_clip_cpu_ms": 7.7256999793462455,
+      "serialized_bytes": 176747,
+      "donor_sha256": "7dc4895c1d89ff8773098e0bc0ade9a1a51b5d416495f71fb11a0f5e7e3afbc6"
+    },
+    {
+      "appearance": "digit3_styleE",
+      "motion": "spiral",
+      "appearance_load_ms": 1.747500034980476,
+      "assembly_ms": 0.20369997946545482,
+      "script_save_ms": 8.923399960622191,
+      "single_clip_cpu_ms": 6.516449997434393,
+      "serialized_bytes": 176771,
+      "donor_sha256": "76e82d4faa55812cfd882141079687bf6ba5b0ffd89e488f55afa346946d6bb1"
+    },
+    {
+      "appearance": "digit5_styleD",
+      "motion": "orbit",
+      "appearance_load_ms": 1.7657999997027218,
+      "assembly_ms": 0.20270003005862236,
+      "script_save_ms": 12.267999991308898,
+      "single_clip_cpu_ms": 6.056199985323474,
+      "serialized_bytes": 176747,
+      "donor_sha256": "7ef6e511331eae72caa63abcdc077734b88a79320ea960e0e2494ea3a0c4bbaa"
+    },
+    {
+      "appearance": "digit9_styleC",
+      "motion": "swing",
+      "appearance_load_ms": 1.7338000470772386,
+      "assembly_ms": 0.2003999543376267,
+      "script_save_ms": 8.768800005782396,
+      "single_clip_cpu_ms": 5.826100008562207,
+      "serialized_bytes": 176747,
+      "donor_sha256": "f0560959e9d615663980632d4bc39d176eda5f646d889565dfd74b504c503cd0"
+    },
+    {
+      "appearance": "digit4_styleA",
+      "motion": "spiral",
+      "appearance_load_ms": 1.8339999951422215,
+      "assembly_ms": 0.19660004181787372,
+      "script_save_ms": 9.38740000128746,
+      "single_clip_cpu_ms": 7.282750011654571,
+      "serialized_bytes": 176771,
+      "donor_sha256": "9d89ef8fcd1d663da7642d875fe63b4f446497fc37c3b0ec7e7063b719dc57ef"
+    }
+  ],
+  "timing_medians": {
+    "appearance_load_ms": 1.7998999974224716,
+    "assembly_ms": 0.2032000047620386,
+    "script_save_ms": 10.27425000211224,
+    "single_clip_cpu_ms": 6.319149993942119,
+    "serialized_bytes": 176747.0
+  },
+  "exact_reload_match_for_every_test_clip": true,
+  "device": "cpu",
+  "threads": 2,
+  "torch_version": "2.14.1+cu126",
+  "numpy_version": "2.5.5",
+  "motion_coefficients_per_family": 14,
+  "preview_selection": "First independent draw per cell, none rejected or replaced"
+}

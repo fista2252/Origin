@@ -1,0 +1,89 @@
+{
+  "experiment": "SFS-001",
+  "status": "POS (expressivity only; not H2 proof)",
+  "dataset": "scikit-learn load_digits, 1797 labeled 8x8 images",
+  "dataset_hashes": {
+    "images_sha256": "20def7f70a702f0af9732fbba4375e147a7d54fe70d8c45569b8e7c1c7010c10",
+    "labels_sha256": "a3c91c262eddcf7ba8f0e37507c30284493c9b20412ffe4af30d536401f7ba21"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0"
+  },
+  "seed": 20261218,
+  "primitive_vocabulary": [
+    "ADD",
+    "SUB",
+    "MUL",
+    "SIN",
+    "COS",
+    "AFFINE2D",
+    "BILINEAR_SAMPLE"
+  ],
+  "addition": {
+    "cases": 100,
+    "exact": 100,
+    "accuracy": 1,
+    "graph": [
+      "ADD"
+    ],
+    "operation_nodes": 1,
+    "gate_pass": true
+  },
+  "rotation": {
+    "images": 1797,
+    "angles_degrees": [
+      15,
+      30,
+      45
+    ],
+    "image_angle_cases": 5391,
+    "graph": [
+      "COS",
+      "SIN",
+      "AFFINE2D",
+      "BILINEAR_SAMPLE"
+    ],
+    "operation_nodes": 4,
+    "per_angle": {
+      "15": {
+        "rmse": 1.343269228022405e-16,
+        "max_abs_error": 9.43689570931383e-16,
+        "images": 1797
+      },
+      "30": {
+        "rmse": 1.7641264942785389e-16,
+        "max_abs_error": 1.7763568394002505e-15,
+        "images": 1797
+      },
+      "45": {
+        "rmse": 1.831858206009679e-16,
+        "max_abs_error": 1.1657341758564144e-15,
+        "images": 1797
+      }
+    },
+    "rmse": 1.6605439865389892e-16,
+    "normalized_rmse": 1.6605439865389892e-16,
+    "max_abs_error": 1.7763568394002505e-15,
+    "gate_rmse_le_1e_6": true
+  },
+  "controls": {
+    "addition_ablation_rejected": true,
+    "rotation_bilinear_ablation_rejected": true,
+    "same_primitive_vocabulary": true,
+    "both_graphs_at_most_10_nodes": true
+  },
+  "cpu_checks": {
+    "passed": 3,
+    "failed": 0,
+    "details": [
+      "all 100 addition pairs exact",
+      "three-angle rotation matched SciPy on a held-out sample to RMSE < 1e-12",
+      "required-primitive ablations fail closed"
+    ]
+  },
+  "wall_seconds": 0.6098804809999763,
+  "interpretation": "Hand-authored shared-operation expressivity only; no learned atom discovery, no neural-network reconstruction, no weight-only synthesis, and no strict H1 evidence."
+}

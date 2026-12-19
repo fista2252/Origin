@@ -1,0 +1,148 @@
+{
+  "source_model": {
+    "seconds": 7.992830300005153,
+    "steps": 2000,
+    "sampled_targets": 512000,
+    "books": {
+      "98": {
+        "url": "https://www.gutenberg.org/cache/epub/98/pg98.txt",
+        "sha256": "d54c2b80d40a40b982cd88852c6180bb944d95acdb028af3d0e01a1750681784",
+        "characters": 753543
+      },
+      "2852": {
+        "url": "https://www.gutenberg.org/cache/epub/2852/pg2852.txt",
+        "sha256": "aea75dfb3977a0a0222f838593c45dfbcb1af9fbb7bf5b60b1f13d5e452cbcf7",
+        "characters": 317064
+      },
+      "120": {
+        "url": "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+        "sha256": "5bc08275eacea8640b1aa185c645283bb8c564d7b23df6b03437d229b4fc6ebd",
+        "characters": 361506
+      }
+    },
+    "device": "cuda"
+  },
+  "source_parameters": 105255,
+  "source_artifact_bytes": 423946,
+  "source_ngram_setup_seconds": 0.3167734000016935,
+  "device": "cuda",
+  "tasks": {
+    "austen": {
+      "support_book": {
+        "id": 158,
+        "offset": 110097,
+        "url": "https://www.gutenberg.org/cache/epub/158/pg158.txt",
+        "sha256": "532b122b4e6a76cc556d6fdcd729b5892f5c4ce4a1b7060b9f832adfad8680dc",
+        "characters": 880776
+      },
+      "query_book": {
+        "id": 161,
+        "offset": 301843,
+        "url": "https://www.gutenberg.org/cache/epub/161/pg161.txt",
+        "sha256": "7bcd77c45cb32fb8d9f89402561270cc6a911c0a4e20667176d5be779fc3974a",
+        "characters": 669223
+      },
+      "support_characters": 4096,
+      "query_characters": 65536,
+      "source_bpc": 2.5057595690876724,
+      "source_ngram_bpc": 2.225211766614865,
+      "adapted_ngram_bpc": 2.16865154564998,
+      "generated_bpc": 2.499461799311738,
+      "untouched_hybrid_bpc": 2.1446835302647065,
+      "generated_hybrid_bpc": 2.143952002197163,
+      "damping": 3.0,
+      "ngram_source_scale": 0.1,
+      "untouched_neural_fraction": 0.1,
+      "generated_neural_fraction": 0.1,
+      "ngram_selection_seconds": 0.2912743999622762,
+      "ngram_refit_seconds": 0.046943900000769645,
+      "generated_selection_seconds": 0.11565300001529977,
+      "generated_refit_seconds": 0.023419399978592992,
+      "hybrid_selection_seconds": 0.031901000009384006,
+      "hybrid_artifact_write_seconds": 0.17640370002482086,
+      "ngram_query_seconds": 0.025619700027164072,
+      "neural_query_seconds": 0.046452099981252104,
+      "ngram_array_bytes": 3717504,
+      "hybrid_artifact_bytes": 1120404,
+      "verified_exact_roundtrip": true
+    },
+    "carroll": {
+      "support_book": {
+        "id": 11,
+        "offset": 17923,
+        "url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+        "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+        "characters": 143390
+      },
+      "query_book": {
+        "id": 620,
+        "offset": 147850,
+        "url": "https://www.gutenberg.org/cache/epub/620/pg620.txt",
+        "sha256": "d12fac177e54fb291073f24efa762478dfc0d4bc8de677e625eaf3f1d379bc5f",
+        "characters": 361236
+      },
+      "support_characters": 4096,
+      "query_characters": 65536,
+      "source_bpc": 2.663389010149345,
+      "source_ngram_bpc": 2.49037777591247,
+      "adapted_ngram_bpc": 2.373018596244595,
+      "generated_bpc": 2.6596492681217905,
+      "untouched_hybrid_bpc": 2.319402680654948,
+      "generated_hybrid_bpc": 2.3179102720540175,
+      "damping": 1.0,
+      "ngram_source_scale": 0.1,
+      "untouched_neural_fraction": 0.1,
+      "generated_neural_fraction": 0.1,
+      "ngram_selection_seconds": 0.3012002999894321,
+      "ngram_refit_seconds": 0.07374290004372597,
+      "generated_selection_seconds": 0.03317040001275018,
+      "generated_refit_seconds": 0.018882800010032952,
+      "hybrid_selection_seconds": 0.01490629999898374,
+      "hybrid_artifact_write_seconds": 0.18786700000055134,
+      "ngram_query_seconds": 0.022095999971497804,
+      "neural_query_seconds": 0.14601079997373745,
+      "ngram_array_bytes": 3721104,
+      "hybrid_artifact_bytes": 1121503,
+      "verified_exact_roundtrip": true
+    },
+    "shelley": {
+      "support_book": {
+        "id": 84,
+        "offset": 52298,
+        "url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+        "sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+        "characters": 418388
+      },
+      "query_book": {
+        "id": 64555,
+        "offset": 107599,
+        "url": "https://www.gutenberg.org/cache/epub/64555/pg64555.txt",
+        "sha256": "c733b24fad88b522828b717768b815708eb25173a568a3900d99d24cb51c746f",
+        "characters": 280734
+      },
+      "support_characters": 4096,
+      "query_characters": 65536,
+      "source_bpc": 2.5739385380242323,
+      "source_ngram_bpc": 2.2619309594908614,
+      "adapted_ngram_bpc": 2.2121208477999197,
+      "generated_bpc": 2.574745068683188,
+      "untouched_hybrid_bpc": 2.1721953658291335,
+      "generated_hybrid_bpc": 2.1718434353662253,
+      "damping": 1.0,
+      "ngram_source_scale": 0.3,
+      "untouched_neural_fraction": 0.1,
+      "generated_neural_fraction": 0.1,
+      "ngram_selection_seconds": 0.5345453000045381,
+      "ngram_refit_seconds": 0.08265140000730753,
+      "generated_selection_seconds": 0.04032879997976124,
+      "generated_refit_seconds": 0.021731899993028492,
+      "hybrid_selection_seconds": 0.020930200000293553,
+      "hybrid_artifact_write_seconds": 0.19785970001248643,
+      "ngram_query_seconds": 0.012230499996803701,
+      "neural_query_seconds": 0.21992630005115643,
+      "ngram_array_bytes": 3718160,
+      "hybrid_artifact_bytes": 1137105,
+      "verified_exact_roundtrip": true
+    }
+  }
+}

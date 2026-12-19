@@ -1,0 +1,27 @@
+{
+  "source_csv_blob_sha": "fe6b45bf3b56f819ba167a3fce6d0dc04f94157d",
+  "source_csv_rows": 1408,
+  "python": "3.13.5",
+  "bootstrap_seed": 20261216,
+  "bootstrap_replicates": 50000,
+  "32": {
+    "groups": 12,
+    "task_seeds_per_group": 2,
+    "compiler_mean_nmse": 0.0075123554,
+    "opus_bayes_mean_nmse": 0.0073995323,
+    "mean_group_delta_compiler_minus_bayes": 0.00011282315149736192,
+    "median_group_delta": -0.00010363487821026971,
+    "compiler_lower_groups": 7,
+    "percentile_95_ci": [-0.000709508168889895, 0.0012771494721614024]
+  },
+  "64": {
+    "groups": 12,
+    "task_seeds_per_group": 2,
+    "compiler_mean_nmse": 0.0059493963,
+    "opus_bayes_mean_nmse": 0.0061737081,
+    "mean_group_delta_compiler_minus_bayes": -0.00022431182971407838,
+    "median_group_delta": -0.00024553263340871406,
+    "compiler_lower_groups": 11,
+    "percentile_95_ci": [-0.0003470143012193044, -0.00009705739814633886]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": {
+    "repository": "fista2252/Origin",
+    "ref": "main",
+    "path": "experiments/09_donor_compiler/results.csv",
+    "git_blob_sha": "fe6b45bf3b56f819ba167a3fce6d0dc04f94157d",
+    "rows_in_source_file": 1408
+  },
+  "method": {
+    "unit": "12 pair task groups",
+    "pairing": "within group and support, seeds 40109 and 40111; average two seed NMSEs per method then trained_compiler minus opus_bayes",
+    "primary": "exhaustive two-sided group-level sign-flip test over all 4096 assignments",
+    "secondary": "exact two-sided sign test; leave-one-group-out mean range",
+    "correction": "Holm separately across the two support-specific primary p-values and separately across secondary p-values"
+  },
+  "conditions": {
+    "32": {
+      "group_deltas": [
+        -0.0001711546016985861,
+        -0.0019297230495464875,
+        -0.001004664666507834,
+        0.0007041808226607082,
+        -0.00045961195607096585,
+        -0.001383113960778279,
+        0.00019708381684041673,
+        0.005644184821713694,
+        -0.00039484315193355273,
+        0.000030201942610632443,
+        -0.000036115154721953324,
+        0.0001574529554005475
+      ],
+      "mean_group_delta": 0.00011282315149736164,
+      "median_group_delta": -0.00010363487821026971,
+      "trained_compiler_group_wins": 7,
+      "exact_sign_flip": {
+        "extreme": 3826,
+        "total": 4096,
+        "p_two_sided": 0.93408203125
+      },
+      "holm_sign_flip_p": 0.93408203125,
+      "exact_sign_test": {
+        "negative_deltas": 7,
+        "positive_deltas": 5,
+        "n_nonzero": 12,
+        "p_two_sided": 0.7744140625
+      },
+      "holm_sign_test_p": 0.7744140625,
+      "leave_one_group_out_mean_range": [
+        -0.0003900279094313959,
+        0.00029850916977407525
+      ]
+    },
+    "64": {
+      "group_deltas": [
+        -0.0003916182095889944,
+        -0.00048765577277188905,
+        -0.000337810189476631,
+        0.000222116536981599,
+        -0.0006024532864310535,
+        -0.00020962935930284032,
+        -0.000015778643199486006,
+        -0.00036282323835528426,
+        -0.00001900620059480532,
+        -0.00007343067380790116,
+        -0.0002814359075145878,
+        -0.00013221701250706657
+      ],
+      "mean_group_delta": -0.00022431182971407838,
+      "median_group_delta": -0.00024553263340871406,
+      "trained_compiler_group_wins": 11,
+      "exact_sign_flip": {
+        "extreme": 32,
+        "total": 4096,
+        "p_two_sided": 0.0078125
+      },
+      "holm_sign_flip_p": 0.015625,
+      "exact_sign_test": {
+        "negative_deltas": 11,
+        "positive_deltas": 1,
+        "n_nonzero": 12,
+        "p_two_sided": 0.00634765625
+      },
+      "holm_sign_test_p": 0.0126953125,
+      "leave_one_group_out_mean_range": [
+        -0.0002648962266864127,
+        -0.0001899353336488988
+      ]
+    }
+  },
+  "execution_note": "Group contrasts were independently reconstructed from the full retrieved CSV and enumerated in the analysis runtime. The committed standard-library Python script and unit tests were not run from a local checkout in this session. This is a computed audit result with an outstanding clean-checkout script-execution check.",
+  "interpretation": "At support 64, the group-level mean advantage is directionally consistent across all leave-one-group-out analyses and both exact tests survive Holm correction across support sizes. At support 32, there is no evidence of a directional advantage. This qualifies the earlier broad summary: the effect is support-specific and based on only 12 task groups.",
+  "scope": "Experiment 09 is support-labelled donor composition with fitted interaction heads; not strict zero-target-information H1 weight synthesis. No target weights were generated from source weights alone."
+}

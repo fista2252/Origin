@@ -1,0 +1,183 @@
+{
+  "donor_nmse": [
+    0.0031429268419742584,
+    0.005284043028950691,
+    0.009033577516674995,
+    0.0032726905774325132,
+    0.005126893986016512,
+    0.007083915174007416,
+    0.0034909865353256464,
+    0.0068399328738451
+  ],
+  "donor_fit_seconds": 6.558505599969067,
+  "gate_fit_seconds": 16.925118300016038,
+  "donor_training_inputs": 16000,
+  "donor_training_labels": 128000,
+  "gate_training_episodes": 1152,
+  "gate_labels_per_episode": 80,
+  "optimization_trace": [
+    [
+      0,
+      0.014535068534314632
+    ],
+    [
+      50,
+      0.011580758728086948
+    ],
+    [
+      100,
+      0.013260548003017902
+    ],
+    [
+      150,
+      0.009551513940095901
+    ],
+    [
+      200,
+      0.009672369807958603
+    ],
+    [
+      250,
+      0.008600745350122452
+    ],
+    [
+      300,
+      0.009404974058270454
+    ],
+    [
+      350,
+      0.007998276501893997
+    ],
+    [
+      400,
+      0.012163544073700905
+    ],
+    [
+      450,
+      0.010183213278651237
+    ],
+    [
+      500,
+      0.012273043394088745
+    ]
+  ],
+  "donor_parameters": 5000,
+  "gate_parameters": 385,
+  "head_parameters": 45,
+  "reload_max_abs_error": 1.4007091522216797e-06,
+  "config": {
+    "device": "cuda",
+    "donor_steps": 1400,
+    "gate_steps": 550,
+    "seeds": [
+      404
+    ],
+    "name": "validation",
+    "split": "validation",
+    "load": null
+  },
+  "aggregate": {
+    "ridge": {
+      "all": {
+        "nepisodes": 24,
+        "mean_nmse": 0.27297168825317814,
+        "median_nmse": 0.21345271117680853,
+        "within_001": 0.0,
+        "within_01": 0.041666666666666664,
+        "median_ms": 1.88945
+      },
+      "sum": {
+        "nepisodes": 8,
+        "mean_nmse": 0.25541530311043026,
+        "median_nmse": 0.20169682737273842,
+        "within_001": 0.0,
+        "within_01": 0.0,
+        "median_ms": 2.20005
+      },
+      "product": {
+        "nepisodes": 8,
+        "mean_nmse": 0.20982752642262686,
+        "median_nmse": 0.20415376058095364,
+        "within_001": 0.0,
+        "within_01": 0.0,
+        "median_ms": 2.10405
+      },
+      "tanh": {
+        "nepisodes": 8,
+        "mean_nmse": 0.3536722352264774,
+        "median_nmse": 0.33263190035809376,
+        "within_001": 0.0,
+        "within_01": 0.125,
+        "median_ms": 1.88945
+      }
+    },
+    "fixed": {
+      "all": {
+        "nepisodes": 24,
+        "mean_nmse": 0.01175447557950321,
+        "median_nmse": 0.009415811334158513,
+        "within_001": 0.625,
+        "within_01": 1.0,
+        "median_ms": 3.64395
+      },
+      "sum": {
+        "nepisodes": 8,
+        "mean_nmse": 0.007582748040818711,
+        "median_nmse": 0.007918028376889237,
+        "within_001": 0.875,
+        "within_01": 1.0,
+        "median_ms": 3.5774
+      },
+      "product": {
+        "nepisodes": 8,
+        "mean_nmse": 0.016900647940173603,
+        "median_nmse": 0.010523807268348987,
+        "within_001": 0.5,
+        "within_01": 1.0,
+        "median_ms": 4.0337
+      },
+      "tanh": {
+        "nepisodes": 8,
+        "mean_nmse": 0.01078003075751731,
+        "median_nmse": 0.009832549884521419,
+        "within_001": 0.5,
+        "within_01": 1.0,
+        "median_ms": 3.45715
+      }
+    },
+    "learned": {
+      "all": {
+        "nepisodes": 24,
+        "mean_nmse": 0.0085351819938787,
+        "median_nmse": 0.008166043058708496,
+        "within_001": 0.8333333333333334,
+        "within_01": 1.0,
+        "median_ms": 4.8712
+      },
+      "sum": {
+        "nepisodes": 8,
+        "mean_nmse": 0.0064524676008676125,
+        "median_nmse": 0.0064598995694155215,
+        "within_001": 1.0,
+        "within_01": 1.0,
+        "median_ms": 4.618399999999999
+      },
+      "product": {
+        "nepisodes": 8,
+        "mean_nmse": 0.011386777408099413,
+        "median_nmse": 0.008707132795967971,
+        "within_001": 0.625,
+        "within_01": 1.0,
+        "median_ms": 4.924300000000001
+      },
+      "tanh": {
+        "nepisodes": 8,
+        "mean_nmse": 0.007766300972669072,
+        "median_nmse": 0.008563350503632751,
+        "within_001": 0.875,
+        "within_01": 1.0,
+        "median_ms": 5.0442
+      }
+    }
+  }
+}

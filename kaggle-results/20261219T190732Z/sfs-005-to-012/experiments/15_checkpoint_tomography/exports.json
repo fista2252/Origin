@@ -1,0 +1,20 @@
+[
+  {
+    "dataset": "digits",
+    "sha256": "b3039bb6c48f619c0a3a57e25b476c8a410876c607b93f6d9482160b88d4af5f",
+    "rank": 33,
+    "relative_prediction_mse": 1.709727247628189e-30
+  },
+  {
+    "dataset": "cancer",
+    "sha256": "c5a46bda564f633f90db8726a14de6ed46cfa3c20e66a7e4303548f98400410d",
+    "rank": 33,
+    "relative_prediction_mse": 1.0919447987617135e-28
+  },
+  {
+    "dataset": "diabetes",
+    "sha256": "d63e19b86d686f2130f0ee1b921fea433a7fac6edac47d20c9d350e90498cef4",
+    "rank": 32,
+    "relative_prediction_mse": 9.137756792593736e-29
+  }
+]

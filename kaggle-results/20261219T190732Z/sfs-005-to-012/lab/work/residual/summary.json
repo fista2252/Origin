@@ -1,0 +1,181 @@
+{
+  "seeds": [
+    49009,
+    49019,
+    49031
+  ],
+  "threshold": 0.01,
+  "cases": 72,
+  "threads": 2,
+  "numpy": "2.5.5",
+  "source_hashes": {
+    "transfer/evaluate.py": "6cc1c2b515e57b7fcd253d2ece794cb5f2df44ce8597ba0b3897b771dafeacb0",
+    "transfer/transfer_solver.py": "c278d7d592b02c53fd9e143a575b5d1ae7fac19a4170549b6eafa456be1bf958",
+    "transfer/transfer_model.py": "49894d13beee4953f47a676cfcd3a8766894bf5fb375773fe7000da0cb9ee6cf",
+    "adaptive/adaptive_compiler.py": "efcfa4b2ae52cd137738d5bf0c6775d96b51d2916b94c1fe17eb2483c0bd4f1a",
+    "adaptive/adaptive_model.py": "97b6a179ba51810725ba3547bf9d14bef9073422f7c1056371e08c4e4e9c69f5",
+    "compiler/compiler.py": "19273bad274ef9c15ac44010ed36e543e8f7ebbc8c8dc44e1d5fb292e2e3858e",
+    "compiler/model.py": "a9f7c19418b5078f2c2cddc012e61d75633c50dc4d6df08989e4f1fdee2dcb68",
+    "residual/evaluate.py": "05e1589671d135c3697b37713970a03a8c67e08bb794235737dddb244ce3ad45",
+    "residual/residual_solver.py": "646df2da7cd2fea44fcdd3d24147c6130256162a8d0f1fcaace3843b8e3541e8"
+  },
+  "prediction_sha256": "2197d423c78c9fdf54a9c50fd9521244c789f68f7fe6153d0d8ebae58954197c",
+  "results": {
+    "pair_asymmetric": {
+      "original": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 1,
+        "exact_groups": 12,
+        "mean_nmse": 0.01947708738798574,
+        "median_nmse": 0.017047597637019254,
+        "max_nmse": 0.04027665218187986,
+        "median_support_nmse": 0.0092423010062729,
+        "median_fit_ms": 183.3994,
+        "median_infer_ms": 0.9259
+      },
+      "residual": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 8,
+        "mean_nmse": 0.00011695033875546178,
+        "median_nmse": 6.654969816296217e-06,
+        "max_nmse": 0.0012802930733083616,
+        "median_support_nmse": 6.066726392759853e-07,
+        "median_fit_ms": 254.41305,
+        "median_infer_ms": 0.98045
+      }
+    },
+    "pair_linear_plus_tanh": {
+      "original": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 7,
+        "mean_nmse": 0.0035906213254017372,
+        "median_nmse": 0.004298682664976601,
+        "max_nmse": 0.005500479092865314,
+        "median_support_nmse": 0.0005526380756951881,
+        "median_fit_ms": 162.52589999999998,
+        "median_infer_ms": 1.0309
+      },
+      "residual": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 12,
+        "mean_nmse": 1.7750310783856732e-07,
+        "median_nmse": 1.7727042931711245e-07,
+        "max_nmse": 3.8291326080573003e-07,
+        "median_support_nmse": 9.043500880603547e-08,
+        "median_fit_ms": 210.5731,
+        "median_infer_ms": 0.9210499999999999
+      }
+    },
+    "pair_arctan": {
+      "original": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 8,
+        "mean_nmse": 6.704291522334916e-05,
+        "median_nmse": 3.8809742993286064e-05,
+        "max_nmse": 0.00019513677175036275,
+        "median_support_nmse": 1.0842461717615274e-05,
+        "median_fit_ms": 182.40890000000002,
+        "median_infer_ms": 0.8997999999999999
+      },
+      "residual": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 8,
+        "mean_nmse": 6.704291522334916e-05,
+        "median_nmse": 3.8809742993286064e-05,
+        "max_nmse": 0.00019513677175036275,
+        "median_support_nmse": 1.0842461717615274e-05,
+        "median_fit_ms": 241.4295,
+        "median_infer_ms": 0.92015
+      }
+    },
+    "triple_asymmetric": {
+      "original": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 1,
+        "exact_groups": 12,
+        "mean_nmse": 0.039561964642694826,
+        "median_nmse": 0.04287940654115602,
+        "max_nmse": 0.06165247796821749,
+        "median_support_nmse": 0.03209780556480845,
+        "median_fit_ms": 184.3135,
+        "median_infer_ms": 1.07715
+      },
+      "residual": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 12,
+        "mean_nmse": 1.4305972286563536e-05,
+        "median_nmse": 1.350035501818302e-05,
+        "max_nmse": 5.39355301548514e-05,
+        "median_support_nmse": 1.801775405150853e-06,
+        "median_fit_ms": 242.11145,
+        "median_infer_ms": 0.96035
+      }
+    },
+    "triple_linear_plus_tanh": {
+      "original": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 12,
+        "mean_nmse": 0.004124532160572529,
+        "median_nmse": 0.004566011895186682,
+        "max_nmse": 0.009154397806850454,
+        "median_support_nmse": 0.0004595950770901328,
+        "median_fit_ms": 176.4842,
+        "median_infer_ms": 1.0731000000000002
+      },
+      "residual": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 12,
+        "mean_nmse": 2.658374809413341e-07,
+        "median_nmse": 2.3698854350490624e-07,
+        "max_nmse": 5.533338650562503e-07,
+        "median_support_nmse": 1.1910045071715244e-07,
+        "median_fit_ms": 236.21615,
+        "median_infer_ms": 0.93875
+      }
+    },
+    "triple_arctan": {
+      "original": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 12,
+        "mean_nmse": 6.720362050882451e-05,
+        "median_nmse": 6.108478787756979e-05,
+        "max_nmse": 0.00013678067171176464,
+        "median_support_nmse": 2.1756941271708722e-05,
+        "median_fit_ms": 189.02195,
+        "median_infer_ms": 1.0459999999999998
+      },
+      "residual": {
+        "n": 12,
+        "n_distinct_groups": 4,
+        "passed": 12,
+        "exact_groups": 12,
+        "mean_nmse": 6.720362050882451e-05,
+        "median_nmse": 6.108478787756979e-05,
+        "max_nmse": 0.00013678067171176464,
+        "median_support_nmse": 2.1756941271708722e-05,
+        "median_fit_ms": 247.2592,
+        "median_infer_ms": 0.8495
+      }
+    }
+  }
+}

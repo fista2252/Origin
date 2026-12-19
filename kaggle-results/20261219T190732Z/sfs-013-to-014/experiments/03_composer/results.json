@@ -1,0 +1,1538 @@
+{
+  "protocol": "exploratory; fixed before first run; 5 seeds x 5 held-out combinations",
+  "tasks": [
+    "sin + .7 square - .5 cos",
+    ".8 sin + cos - .7 cube",
+    "-.6 square + .5 cos + cube",
+    "-.5 sin + square + .8 cube",
+    ".5 sin - .7 square + .8 cos + cube"
+  ],
+  "descriptors": [
+    [
+      1.0,
+      0.7,
+      -0.5,
+      0.0
+    ],
+    [
+      0.8,
+      0.0,
+      1.0,
+      -0.7
+    ],
+    [
+      0.0,
+      -0.6,
+      0.5,
+      1.0
+    ],
+    [
+      -0.5,
+      1.0,
+      0.0,
+      0.8
+    ],
+    [
+      0.5,
+      -0.7,
+      0.8,
+      1.0
+    ]
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "learned_primitive",
+      "nmse": 0.0005025337602401843,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "learned_shuffled",
+      "nmse": 0.2601428778402125,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "learned_random",
+      "nmse": 0.2790031970164678,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "learned_pair_basis",
+      "nmse": 0.0005023456628661496,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "all_pair_linear",
+      "nmse": 0.00037910503381995267,
+      "width": 384
+    },
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "manual_primitive",
+      "nmse": 0.0005169230769160305,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "nearest_pair",
+      "nmse": 0.1538232994785054,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 0,
+      "method": "conventional",
+      "nmse": 0.00042384954769362256,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "learned_primitive",
+      "nmse": 0.0018375888832449382,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "learned_shuffled",
+      "nmse": 0.1069883445044083,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "learned_random",
+      "nmse": 0.20434576662887136,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "learned_pair_basis",
+      "nmse": 0.0021977736191752346,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "all_pair_linear",
+      "nmse": 0.0003763385426570344,
+      "width": 384
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "manual_primitive",
+      "nmse": 0.0019662106459301656,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "nearest_pair",
+      "nmse": 0.22669707055460236,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 1,
+      "method": "conventional",
+      "nmse": 0.00021656613747738667,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "learned_primitive",
+      "nmse": 0.0008794078069608868,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "learned_shuffled",
+      "nmse": 0.07670545339967305,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "learned_random",
+      "nmse": 0.10452159221752828,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "learned_pair_basis",
+      "nmse": 0.00555807753618436,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "all_pair_linear",
+      "nmse": 0.0004679495343410904,
+      "width": 384
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "manual_primitive",
+      "nmse": 0.0009241312705586933,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "nearest_pair",
+      "nmse": 0.2979167334233172,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 2,
+      "method": "conventional",
+      "nmse": 0.009926346387505287,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "learned_primitive",
+      "nmse": 0.0002391576740967117,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "learned_shuffled",
+      "nmse": 0.23371858054106778,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "learned_random",
+      "nmse": 0.40727458468187533,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "learned_pair_basis",
+      "nmse": 0.0019613210410090267,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "all_pair_linear",
+      "nmse": 0.0009716197559627637,
+      "width": 384
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "manual_primitive",
+      "nmse": 0.000238321348378253,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "nearest_pair",
+      "nmse": 0.5583603220642742,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 3,
+      "method": "conventional",
+      "nmse": 0.0003767488571860913,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "learned_primitive",
+      "nmse": 0.0009006235933295493,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "learned_shuffled",
+      "nmse": 0.0042490789026411345,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "learned_random",
+      "nmse": 0.005556623992439713,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "learned_pair_basis",
+      "nmse": 0.005281255361388074,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "all_pair_linear",
+      "nmse": 0.0002504893415723935,
+      "width": 384
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "manual_primitive",
+      "nmse": 0.0009604057371285017,
+      "width": 128
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "nearest_pair",
+      "nmse": 0.2409588224921965,
+      "width": 32
+    },
+    {
+      "seed": 0,
+      "task": 4,
+      "method": "conventional",
+      "nmse": 0.0009697725168672435,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "learned_primitive",
+      "nmse": 0.0009419753379752748,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "learned_shuffled",
+      "nmse": 0.24315537767819748,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "learned_random",
+      "nmse": 0.03141778351258481,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "learned_pair_basis",
+      "nmse": 0.00046490640719458763,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "all_pair_linear",
+      "nmse": 0.0003899560465646801,
+      "width": 384
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "manual_primitive",
+      "nmse": 0.0009990393534503954,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "nearest_pair",
+      "nmse": 0.15485412353834377,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 0,
+      "method": "conventional",
+      "nmse": 0.0002068216258964786,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "learned_primitive",
+      "nmse": 0.003885803188449358,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "learned_shuffled",
+      "nmse": 0.14057628095250618,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "learned_random",
+      "nmse": 0.43937872751977214,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "learned_pair_basis",
+      "nmse": 0.0006859218733567783,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "all_pair_linear",
+      "nmse": 0.0002489608480280551,
+      "width": 384
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "manual_primitive",
+      "nmse": 0.004111461480412372,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "nearest_pair",
+      "nmse": 0.22697061841993219,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 1,
+      "method": "conventional",
+      "nmse": 0.0001557106965384089,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "learned_primitive",
+      "nmse": 0.0016853149266891046,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "learned_shuffled",
+      "nmse": 0.17459722551283963,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "learned_random",
+      "nmse": 0.0114505259871834,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "learned_pair_basis",
+      "nmse": 0.0026143885993175644,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "all_pair_linear",
+      "nmse": 0.0005412125222930166,
+      "width": 384
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "manual_primitive",
+      "nmse": 0.0018850159486375753,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "nearest_pair",
+      "nmse": 0.295101446755997,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 2,
+      "method": "conventional",
+      "nmse": 0.0002662954870997556,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "learned_primitive",
+      "nmse": 0.0008913259064356531,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "learned_shuffled",
+      "nmse": 0.3827949779511111,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "learned_random",
+      "nmse": 0.6508428017236587,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "learned_pair_basis",
+      "nmse": 0.0005008620818895258,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "all_pair_linear",
+      "nmse": 0.00022748506336454165,
+      "width": 384
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "manual_primitive",
+      "nmse": 0.0009016969408018369,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "nearest_pair",
+      "nmse": 0.5545491508353402,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 3,
+      "method": "conventional",
+      "nmse": 0.0003974425926993521,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "learned_primitive",
+      "nmse": 0.001705844268030802,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "learned_shuffled",
+      "nmse": 0.035515215909124355,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "learned_random",
+      "nmse": 0.0337082905036955,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "learned_pair_basis",
+      "nmse": 0.0019921506443839436,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "all_pair_linear",
+      "nmse": 0.0003569069498622917,
+      "width": 384
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "manual_primitive",
+      "nmse": 0.0018927998848043363,
+      "width": 128
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "nearest_pair",
+      "nmse": 0.23812277017521644,
+      "width": 32
+    },
+    {
+      "seed": 1,
+      "task": 4,
+      "method": "conventional",
+      "nmse": 0.000990823680605004,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "learned_primitive",
+      "nmse": 0.0006386679881134075,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "learned_shuffled",
+      "nmse": 0.09764686886554694,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "learned_random",
+      "nmse": 0.09221223662407879,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "learned_pair_basis",
+      "nmse": 0.000254448446975378,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "all_pair_linear",
+      "nmse": 0.0002855642050674097,
+      "width": 384
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "manual_primitive",
+      "nmse": 0.0006454232240229539,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "nearest_pair",
+      "nmse": 0.15400181963160572,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 0,
+      "method": "conventional",
+      "nmse": 0.000572041431643232,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "learned_primitive",
+      "nmse": 0.00209538838348715,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "learned_shuffled",
+      "nmse": 0.41722742571428073,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "learned_random",
+      "nmse": 0.055243298722600795,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "learned_pair_basis",
+      "nmse": 0.0005756553429967464,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "all_pair_linear",
+      "nmse": 0.000294445732906327,
+      "width": 384
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "manual_primitive",
+      "nmse": 0.002176667194430004,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "nearest_pair",
+      "nmse": 0.22550436168915636,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 1,
+      "method": "conventional",
+      "nmse": 0.00010924627774379131,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "learned_primitive",
+      "nmse": 0.000981704795696916,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "learned_shuffled",
+      "nmse": 0.022653503774798453,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "learned_random",
+      "nmse": 0.07461442244297438,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "learned_pair_basis",
+      "nmse": 0.001774487956867238,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "all_pair_linear",
+      "nmse": 0.0012077050145640443,
+      "width": 384
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "manual_primitive",
+      "nmse": 0.0009068219779425281,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "nearest_pair",
+      "nmse": 0.2954658956030944,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 2,
+      "method": "conventional",
+      "nmse": 0.00028626355980627656,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "learned_primitive",
+      "nmse": 0.0008467370658386381,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "learned_shuffled",
+      "nmse": 0.6766263449819077,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "learned_random",
+      "nmse": 0.05393741437628321,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "learned_pair_basis",
+      "nmse": 0.0007646962417334927,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "all_pair_linear",
+      "nmse": 0.0003631092671268191,
+      "width": 384
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "manual_primitive",
+      "nmse": 0.0008053896425080086,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "nearest_pair",
+      "nmse": 0.5530452706983344,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 3,
+      "method": "conventional",
+      "nmse": 0.0003062745986955149,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "learned_primitive",
+      "nmse": 0.0009162837089860039,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "learned_shuffled",
+      "nmse": 0.0562194844757296,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "learned_random",
+      "nmse": 0.04065034543751827,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "learned_pair_basis",
+      "nmse": 0.0013798938139231787,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "all_pair_linear",
+      "nmse": 0.0007936317306131123,
+      "width": 384
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "manual_primitive",
+      "nmse": 0.0008910112112736778,
+      "width": 128
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "nearest_pair",
+      "nmse": 0.23577542194692916,
+      "width": 32
+    },
+    {
+      "seed": 2,
+      "task": 4,
+      "method": "conventional",
+      "nmse": 0.0006787045747756778,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "learned_primitive",
+      "nmse": 0.00018718409615432416,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "learned_shuffled",
+      "nmse": 0.11302730442767231,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "learned_random",
+      "nmse": 0.13033044530854312,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "learned_pair_basis",
+      "nmse": 0.00043672900932499294,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "all_pair_linear",
+      "nmse": 0.0004963561915035676,
+      "width": 384
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "manual_primitive",
+      "nmse": 0.00018717638997895662,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "nearest_pair",
+      "nmse": 0.15399786718152092,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 0,
+      "method": "conventional",
+      "nmse": 0.00015668518554536848,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "learned_primitive",
+      "nmse": 0.0006186227078637458,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "learned_shuffled",
+      "nmse": 0.08644814072794144,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "learned_random",
+      "nmse": 0.8769933070191392,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "learned_pair_basis",
+      "nmse": 0.0012508671711153113,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "all_pair_linear",
+      "nmse": 0.0005253983258389443,
+      "width": 384
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "manual_primitive",
+      "nmse": 0.0006125114071831604,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "nearest_pair",
+      "nmse": 0.22827163303123932,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 1,
+      "method": "conventional",
+      "nmse": 0.00021770237968123,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "learned_primitive",
+      "nmse": 0.00040712160619063543,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "learned_shuffled",
+      "nmse": 0.06169202182178575,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "learned_random",
+      "nmse": 0.2769826424258926,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "learned_pair_basis",
+      "nmse": 0.005041204971984057,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "all_pair_linear",
+      "nmse": 0.0006788337425254196,
+      "width": 384
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "manual_primitive",
+      "nmse": 0.0004080385057254781,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "nearest_pair",
+      "nmse": 0.2966733102032826,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 2,
+      "method": "conventional",
+      "nmse": 0.00021065931725074922,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "learned_primitive",
+      "nmse": 0.0009898670453085449,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "learned_shuffled",
+      "nmse": 0.13613587506529945,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "learned_random",
+      "nmse": 0.8717159156109707,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "learned_pair_basis",
+      "nmse": 0.0006436504547633865,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "all_pair_linear",
+      "nmse": 0.0003498206326917293,
+      "width": 384
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "manual_primitive",
+      "nmse": 0.000984080040671368,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "nearest_pair",
+      "nmse": 0.5547083869887263,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 3,
+      "method": "conventional",
+      "nmse": 0.0011039755678045847,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "learned_primitive",
+      "nmse": 0.00021750451291803228,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "learned_shuffled",
+      "nmse": 0.008894730924661658,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "learned_random",
+      "nmse": 0.401854206508017,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "learned_pair_basis",
+      "nmse": 0.0038684763930376645,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "all_pair_linear",
+      "nmse": 0.0004503450566861896,
+      "width": 384
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "manual_primitive",
+      "nmse": 0.00021694615762062625,
+      "width": 128
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "nearest_pair",
+      "nmse": 0.23964411105991096,
+      "width": 32
+    },
+    {
+      "seed": 3,
+      "task": 4,
+      "method": "conventional",
+      "nmse": 0.0009489748091811212,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "learned_primitive",
+      "nmse": 0.0005691711947051044,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "learned_shuffled",
+      "nmse": 0.06995898958619655,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "learned_random",
+      "nmse": 0.37275739060948987,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "learned_pair_basis",
+      "nmse": 0.0002057455175627483,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "all_pair_linear",
+      "nmse": 0.00022029199663218068,
+      "width": 384
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "manual_primitive",
+      "nmse": 0.0005769156658057676,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "nearest_pair",
+      "nmse": 0.15432208126115815,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 0,
+      "method": "conventional",
+      "nmse": 0.0010495246628532964,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "learned_primitive",
+      "nmse": 0.0021326885206892614,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "learned_shuffled",
+      "nmse": 0.4135839861591818,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "learned_random",
+      "nmse": 0.09182542201551781,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "learned_pair_basis",
+      "nmse": 0.0006791698378034738,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "all_pair_linear",
+      "nmse": 0.0005985796972634665,
+      "width": 384
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "manual_primitive",
+      "nmse": 0.0021676812581760867,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "nearest_pair",
+      "nmse": 0.2263917533405991,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 1,
+      "method": "conventional",
+      "nmse": 0.00014316061002951906,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "learned_primitive",
+      "nmse": 0.0009632414733437949,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "learned_shuffled",
+      "nmse": 0.06450669190966606,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "learned_random",
+      "nmse": 0.15656183313961364,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "learned_pair_basis",
+      "nmse": 0.002011313892979509,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "all_pair_linear",
+      "nmse": 0.0005852628866937318,
+      "width": 384
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "manual_primitive",
+      "nmse": 0.0009728126822854988,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "nearest_pair",
+      "nmse": 0.29668838546567705,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 2,
+      "method": "conventional",
+      "nmse": 0.000366743117202876,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "learned_primitive",
+      "nmse": 0.0007229509893988958,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "learned_shuffled",
+      "nmse": 0.6554092309032801,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "learned_random",
+      "nmse": 0.34531382590349263,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "learned_pair_basis",
+      "nmse": 0.000537658772677415,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "all_pair_linear",
+      "nmse": 0.00028610668135689305,
+      "width": 384
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "manual_primitive",
+      "nmse": 0.0007269497314111158,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "nearest_pair",
+      "nmse": 0.5553598652025147,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 3,
+      "method": "conventional",
+      "nmse": 0.0006207412829723458,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "learned_primitive",
+      "nmse": 0.0010001144086797032,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "learned_shuffled",
+      "nmse": 0.09257118556128394,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "learned_random",
+      "nmse": 0.014120752557242286,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "learned_pair_basis",
+      "nmse": 0.001591791191434977,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "all_pair_linear",
+      "nmse": 0.0004441528783706285,
+      "width": 384
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "manual_primitive",
+      "nmse": 0.001014262603649487,
+      "width": 128
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "nearest_pair",
+      "nmse": 0.23924381964973004,
+      "width": 32
+    },
+    {
+      "seed": 4,
+      "task": 4,
+      "method": "conventional",
+      "nmse": 0.0013375561583992754,
+      "width": 32
+    }
+  ],
+  "summary": {
+    "all_pair_linear": {
+      "mean": 0.00047158510713225137,
+      "seed_sd": 8.798762832260312e-05,
+      "seed_means": [
+        0.000489100441670647,
+        0.000352904286022517,
+        0.0005888911900555425,
+        0.0005001507898491701,
+        0.0004268788280633802
+      ]
+    },
+    "conventional": {
+      "mean": 0.0008815452425261395,
+      "seed_sd": 0.000848531312853897,
+      "seed_means": [
+        0.002382656689345926,
+        0.0004034188165677998,
+        0.0003905060885328985,
+        0.0005275994518926108,
+        0.0007035451662914626
+      ]
+    },
+    "learned_pair_basis": {
+      "mean": 0.0017109916736777922,
+      "seed_sd": 0.000936341211642309,
+      "seed_means": [
+        0.0031001546441245687,
+        0.00125164592122848,
+        0.0009498363604992068,
+        0.0022481856000450824,
+        0.0010051358424916245
+      ]
+    },
+    "learned_primitive": {
+      "mean": 0.0010702729537130646,
+      "seed_sd": 0.0004870546197316872,
+      "seed_means": [
+        0.0008718623435744541,
+        0.0018220527255160383,
+        0.001095756388424423,
+        0.0004840599936870565,
+        0.001077633317363352
+      ]
+    },
+    "learned_random": {
+      "mean": 0.2409045340994181,
+      "seed_sd": 0.1647114925535865,
+      "seed_means": [
+        0.2001403529074365,
+        0.23335962584937892,
+        0.06333154352069109,
+        0.5115753033745125,
+        0.19611584484507125
+      ]
+    },
+    "learned_shuffled": {
+      "mean": 0.18524180792364056,
+      "seed_sd": 0.0766749713061065,
+      "seed_means": [
+        0.13636086703760056,
+        0.19532781560075577,
+        0.2540747255624527,
+        0.08123961459347212,
+        0.2592060168239217
+      ]
+    },
+    "manual_primitive": {
+      "mean": 0.0011075477351881152,
+      "seed_sd": 0.0005362783534294581,
+      "seed_means": [
+        0.0009211984157823288,
+        0.001958002721621303,
+        0.0010850626500354345,
+        0.0004817505002359179,
+        0.0010917243882655912
+      ]
+    },
+    "nearest_pair": {
+      "mean": 0.2942579336276482,
+      "seed_sd": 0.0010267283065304173,
+      "seed_means": [
+        0.29555124960257917,
+        0.2939196219449659,
+        0.29275855391382405,
+        0.294659061692936,
+        0.2944011809839358
+      ]
+    }
+  },
+  "seconds": 5.7328417909999985,
+  "torch": "2.10.0+cpu",
+  "device": "cpu",
+  "python": "3.13.5"
+}

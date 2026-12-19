@@ -1,0 +1,21 @@
+{
+  "focused_tests": 5,
+  "passed": 5,
+  "local_freeze_verified": true,
+  "replays": [
+    {
+      "experiment": 43,
+      "max_abs": 2.548671383106882e-7
+    },
+    {
+      "experiment": 44,
+      "max_abs": 2.2796570342542566e-7
+    }
+  ],
+  "raw_rows": {
+    "experiment43": 528,
+    "experiment44": 64
+  },
+  "full_parent_suite_run": false,
+  "external_pretrained_weights_used": false
+}

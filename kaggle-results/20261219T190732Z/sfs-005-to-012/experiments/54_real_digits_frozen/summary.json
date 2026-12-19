@@ -1,0 +1,1051 @@
+{
+  "gate_medians": {
+    "seed10_n32_random_compiler": {
+      "median_delta": 0.6668066696872221,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed10_n32_unrelated_compiler": {
+      "median_delta": 0.7505325428344248,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed10_n32_pixel_ridge": {
+      "median_delta": 0.3403812909282782,
+      "wins": 43,
+      "episodes": 48
+    },
+    "seed10_n32_pixel_logistic": {
+      "median_delta": 0.27951162204841423,
+      "wins": 19,
+      "episodes": 24
+    },
+    "seed10_n32_pixel_rbf": {
+      "median_delta": 0.32201998063201703,
+      "wins": 41,
+      "episodes": 48
+    },
+    "seed10_n32_support_mlp": {
+      "median_delta": 0.3051109223866706,
+      "wins": 40,
+      "episodes": 48
+    },
+    "seed10_n32_donor_ridge": {
+      "median_delta": -0.022188505624863387,
+      "wins": 20,
+      "episodes": 48
+    },
+    "seed10_n32_pixel_donor_ridge": {
+      "median_delta": -0.014128776303105356,
+      "wins": 21,
+      "episodes": 48
+    },
+    "seed10_n64_random_compiler": {
+      "median_delta": 0.742670223871343,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed10_n64_unrelated_compiler": {
+      "median_delta": 0.7388507380472787,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed10_n64_pixel_ridge": {
+      "median_delta": 0.3255410026725034,
+      "wins": 46,
+      "episodes": 48
+    },
+    "seed10_n64_pixel_logistic": {
+      "median_delta": 0.31456578715181815,
+      "wins": 23,
+      "episodes": 24
+    },
+    "seed10_n64_pixel_rbf": {
+      "median_delta": 0.22689497737997327,
+      "wins": 46,
+      "episodes": 48
+    },
+    "seed10_n64_support_mlp": {
+      "median_delta": 0.32260900709904844,
+      "wins": 45,
+      "episodes": 48
+    },
+    "seed10_n64_donor_ridge": {
+      "median_delta": -0.002208718569690085,
+      "wins": 22,
+      "episodes": 48
+    },
+    "seed10_n64_pixel_donor_ridge": {
+      "median_delta": -0.0005506940976999636,
+      "wins": 24,
+      "episodes": 48
+    },
+    "seed11_n32_random_compiler": {
+      "median_delta": 0.8054996603020662,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed11_n32_unrelated_compiler": {
+      "median_delta": 0.8399113384429225,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed11_n32_pixel_ridge": {
+      "median_delta": 0.44081427645034316,
+      "wins": 44,
+      "episodes": 48
+    },
+    "seed11_n32_pixel_logistic": {
+      "median_delta": 0.3827852639035526,
+      "wins": 21,
+      "episodes": 24
+    },
+    "seed11_n32_pixel_rbf": {
+      "median_delta": 0.3765896675603333,
+      "wins": 44,
+      "episodes": 48
+    },
+    "seed11_n32_support_mlp": {
+      "median_delta": 0.3632288788419914,
+      "wins": 44,
+      "episodes": 48
+    },
+    "seed11_n32_donor_ridge": {
+      "median_delta": 0.003243628693305793,
+      "wins": 27,
+      "episodes": 48
+    },
+    "seed11_n32_pixel_donor_ridge": {
+      "median_delta": 0.003778201422509904,
+      "wins": 25,
+      "episodes": 48
+    },
+    "seed11_n64_random_compiler": {
+      "median_delta": 0.7606265310821314,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed11_n64_unrelated_compiler": {
+      "median_delta": 0.843909028139401,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed11_n64_pixel_ridge": {
+      "median_delta": 0.3568835609361401,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed11_n64_pixel_logistic": {
+      "median_delta": 0.30227609641752234,
+      "wins": 24,
+      "episodes": 24
+    },
+    "seed11_n64_pixel_rbf": {
+      "median_delta": 0.24413342036268257,
+      "wins": 47,
+      "episodes": 48
+    },
+    "seed11_n64_support_mlp": {
+      "median_delta": 0.3037350273168343,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed11_n64_donor_ridge": {
+      "median_delta": 0.004374911778080283,
+      "wins": 27,
+      "episodes": 48
+    },
+    "seed11_n64_pixel_donor_ridge": {
+      "median_delta": 0.003747496739884129,
+      "wins": 26,
+      "episodes": 48
+    },
+    "seed12_n32_random_compiler": {
+      "median_delta": 0.6686546486710487,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed12_n32_unrelated_compiler": {
+      "median_delta": 0.7776817482558764,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed12_n32_pixel_ridge": {
+      "median_delta": 0.37195588705788973,
+      "wins": 47,
+      "episodes": 48
+    },
+    "seed12_n32_pixel_logistic": {
+      "median_delta": 0.33016054959278246,
+      "wins": 22,
+      "episodes": 24
+    },
+    "seed12_n32_pixel_rbf": {
+      "median_delta": 0.3177753633711715,
+      "wins": 45,
+      "episodes": 48
+    },
+    "seed12_n32_support_mlp": {
+      "median_delta": 0.3038782671184359,
+      "wins": 41,
+      "episodes": 48
+    },
+    "seed12_n32_donor_ridge": {
+      "median_delta": -0.00583738009389919,
+      "wins": 21,
+      "episodes": 48
+    },
+    "seed12_n32_pixel_donor_ridge": {
+      "median_delta": -0.0007802393783415199,
+      "wins": 23,
+      "episodes": 48
+    },
+    "seed12_n64_random_compiler": {
+      "median_delta": 0.7095953734701492,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed12_n64_unrelated_compiler": {
+      "median_delta": 0.8486172286609259,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed12_n64_pixel_ridge": {
+      "median_delta": 0.3527447380183656,
+      "wins": 47,
+      "episodes": 48
+    },
+    "seed12_n64_pixel_logistic": {
+      "median_delta": 0.27188306720872313,
+      "wins": 23,
+      "episodes": 24
+    },
+    "seed12_n64_pixel_rbf": {
+      "median_delta": 0.23381764599750499,
+      "wins": 47,
+      "episodes": 48
+    },
+    "seed12_n64_support_mlp": {
+      "median_delta": 0.25202186197674414,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed12_n64_donor_ridge": {
+      "median_delta": -0.0024483075122288395,
+      "wins": 22,
+      "episodes": 48
+    },
+    "seed12_n64_pixel_donor_ridge": {
+      "median_delta": 0.0029047051219373843,
+      "wins": 25,
+      "episodes": 48
+    },
+    "seed13_n32_random_compiler": {
+      "median_delta": 0.7457455269920972,
+      "wins": 47,
+      "episodes": 48
+    },
+    "seed13_n32_unrelated_compiler": {
+      "median_delta": 0.7578028248170529,
+      "wins": 47,
+      "episodes": 48
+    },
+    "seed13_n32_pixel_ridge": {
+      "median_delta": 0.4360930606570992,
+      "wins": 45,
+      "episodes": 48
+    },
+    "seed13_n32_pixel_logistic": {
+      "median_delta": 0.4591586440143974,
+      "wins": 22,
+      "episodes": 24
+    },
+    "seed13_n32_pixel_rbf": {
+      "median_delta": 0.3486332745982945,
+      "wins": 45,
+      "episodes": 48
+    },
+    "seed13_n32_support_mlp": {
+      "median_delta": 0.4324528793452702,
+      "wins": 44,
+      "episodes": 48
+    },
+    "seed13_n32_donor_ridge": {
+      "median_delta": 0.004932183865225669,
+      "wins": 25,
+      "episodes": 48
+    },
+    "seed13_n32_pixel_donor_ridge": {
+      "median_delta": -0.0006741676860366683,
+      "wins": 24,
+      "episodes": 48
+    },
+    "seed13_n64_random_compiler": {
+      "median_delta": 0.7493178883635547,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed13_n64_unrelated_compiler": {
+      "median_delta": 0.8010990358319464,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed13_n64_pixel_ridge": {
+      "median_delta": 0.3670427419066181,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed13_n64_pixel_logistic": {
+      "median_delta": 0.3205485183130229,
+      "wins": 23,
+      "episodes": 24
+    },
+    "seed13_n64_pixel_rbf": {
+      "median_delta": 0.24216574113149927,
+      "wins": 47,
+      "episodes": 48
+    },
+    "seed13_n64_support_mlp": {
+      "median_delta": 0.2934278322181741,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed13_n64_donor_ridge": {
+      "median_delta": -0.00824314997951238,
+      "wins": 20,
+      "episodes": 48
+    },
+    "seed13_n64_pixel_donor_ridge": {
+      "median_delta": -0.005102821733637138,
+      "wins": 22,
+      "episodes": 48
+    },
+    "seed14_n32_random_compiler": {
+      "median_delta": 0.7489702387273333,
+      "wins": 46,
+      "episodes": 48
+    },
+    "seed14_n32_unrelated_compiler": {
+      "median_delta": 0.7753844618509435,
+      "wins": 46,
+      "episodes": 48
+    },
+    "seed14_n32_pixel_ridge": {
+      "median_delta": 0.34884453394455517,
+      "wins": 43,
+      "episodes": 48
+    },
+    "seed14_n32_pixel_logistic": {
+      "median_delta": 0.2978909934187385,
+      "wins": 21,
+      "episodes": 24
+    },
+    "seed14_n32_pixel_rbf": {
+      "median_delta": 0.29440223210896044,
+      "wins": 42,
+      "episodes": 48
+    },
+    "seed14_n32_support_mlp": {
+      "median_delta": 0.2658881269848341,
+      "wins": 39,
+      "episodes": 48
+    },
+    "seed14_n32_donor_ridge": {
+      "median_delta": -0.012473547526997836,
+      "wins": 18,
+      "episodes": 48
+    },
+    "seed14_n32_pixel_donor_ridge": {
+      "median_delta": -0.012754949901238044,
+      "wins": 17,
+      "episodes": 48
+    },
+    "seed14_n64_random_compiler": {
+      "median_delta": 0.735344350987867,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed14_n64_unrelated_compiler": {
+      "median_delta": 0.8167464613650495,
+      "wins": 48,
+      "episodes": 48
+    },
+    "seed14_n64_pixel_ridge": {
+      "median_delta": 0.30217633179971615,
+      "wins": 45,
+      "episodes": 48
+    },
+    "seed14_n64_pixel_logistic": {
+      "median_delta": 0.259008729141718,
+      "wins": 23,
+      "episodes": 24
+    },
+    "seed14_n64_pixel_rbf": {
+      "median_delta": 0.2107108533139082,
+      "wins": 46,
+      "episodes": 48
+    },
+    "seed14_n64_support_mlp": {
+      "median_delta": 0.2556630190071763,
+      "wins": 44,
+      "episodes": 48
+    },
+    "seed14_n64_donor_ridge": {
+      "median_delta": -0.012318527565601894,
+      "wins": 15,
+      "episodes": 48
+    },
+    "seed14_n64_pixel_donor_ridge": {
+      "median_delta": -0.011617297776758836,
+      "wins": 17,
+      "episodes": 48
+    }
+  },
+  "per_family": {
+    "set2_n32": {
+      "trained_compiler": 0.14263334459734806,
+      "exact_compiler": 1.3603291288451645e-06,
+      "random_compiler": 0.9939949075728438,
+      "unrelated_compiler": 1.0042470030728425,
+      "pixel_ridge": 0.6997494967604088,
+      "pixel_logistic": 0.6071569595760506,
+      "pixel_rbf": 0.5437344629686081,
+      "support_mlp": 0.5710668637546998,
+      "donor_ridge": 0.14190304221854066,
+      "pixel_donor_ridge": 0.1389345080690407,
+      "exact_group_rate": 0.55
+    },
+    "set2_n64": {
+      "trained_compiler": 0.11351878305396104,
+      "exact_compiler": 1.2970799135039678e-06,
+      "random_compiler": 0.8861245417661046,
+      "unrelated_compiler": 0.9654464775531197,
+      "pixel_ridge": 0.5299852958497442,
+      "pixel_logistic": 0.4609439853213695,
+      "pixel_rbf": 0.36776953374203036,
+      "support_mlp": 0.4815486479442116,
+      "donor_ridge": 0.10591108965254847,
+      "pixel_donor_ridge": 0.10908017264832556,
+      "exact_group_rate": 0.8
+    },
+    "set3_n32": {
+      "trained_compiler": 0.4162605212365266,
+      "exact_compiler": 2.0009507613563726e-06,
+      "random_compiler": 0.9757529134638143,
+      "unrelated_compiler": 1.044937381527573,
+      "pixel_ridge": 0.6496447164363577,
+      "pixel_logistic": 0.6006273725099949,
+      "pixel_rbf": 0.5559736185894257,
+      "support_mlp": 0.653870738246543,
+      "donor_ridge": 0.1504188250200878,
+      "pixel_donor_ridge": 0.1569302593008649,
+      "exact_group_rate": 0.5333333333333333
+    },
+    "set3_n64": {
+      "trained_compiler": 0.15366986612670155,
+      "exact_compiler": 1.6311791841916376e-06,
+      "random_compiler": 0.9260209377150802,
+      "unrelated_compiler": 0.991969569529827,
+      "pixel_ridge": 0.5204163496618903,
+      "pixel_logistic": 0.48852258057984665,
+      "pixel_rbf": 0.4000820084044222,
+      "support_mlp": 0.540749001531756,
+      "donor_ridge": 0.12383772501606313,
+      "pixel_donor_ridge": 0.12425403694290224,
+      "exact_group_rate": 0.8666666666666667
+    },
+    "weighted3_n32": {
+      "trained_compiler": 0.19942759076933458,
+      "exact_compiler": 1.0502430917855026e-06,
+      "random_compiler": 0.9665046952438707,
+      "unrelated_compiler": 1.0035969807093137,
+      "pixel_ridge": 0.7308350703249901,
+      "pixel_rbf": 0.5816349090470705,
+      "support_mlp": 0.6044473065460594,
+      "donor_ridge": 0.15065875976626136,
+      "pixel_donor_ridge": 0.15148963349607664,
+      "exact_group_rate": 0.5166666666666667
+    },
+    "weighted3_n64": {
+      "trained_compiler": 0.13868931102593252,
+      "exact_compiler": 9.04212471339736e-07,
+      "random_compiler": 0.9056476813931286,
+      "unrelated_compiler": 0.9709254263124759,
+      "pixel_ridge": 0.522216745923209,
+      "pixel_rbf": 0.3878180674461007,
+      "support_mlp": 0.43154444610153586,
+      "donor_ridge": 0.1079214717744999,
+      "pixel_donor_ridge": 0.10839933253853953,
+      "exact_group_rate": 0.75
+    },
+    "gated_n32": {
+      "trained_compiler": 0.16770224581907167,
+      "exact_compiler": 0.004384191848340824,
+      "random_compiler": 0.9337274717046543,
+      "unrelated_compiler": 0.9808189475501621,
+      "pixel_ridge": 0.4103188174193515,
+      "pixel_rbf": 0.4728564027751777,
+      "support_mlp": 0.35346578744955315,
+      "donor_ridge": 0.320143866366163,
+      "pixel_donor_ridge": 0.35678608823586466,
+      "exact_group_rate": 0.4166666666666667
+    },
+    "gated_n64": {
+      "trained_compiler": 0.08592407485712292,
+      "exact_compiler": 2.8418434406933563e-06,
+      "random_compiler": 0.8511489377894115,
+      "unrelated_compiler": 0.9440268982501165,
+      "pixel_ridge": 0.3133624394420119,
+      "pixel_rbf": 0.34943663686576,
+      "support_mlp": 0.25808212657043605,
+      "donor_ridge": 0.20414941149794474,
+      "pixel_donor_ridge": 0.2064782343724094,
+      "exact_group_rate": 0.6166666666666667
+    }
+  },
+  "method_medians": {
+    "seed10_n32": {
+      "trained_compiler": 0.21846403494090186,
+      "exact_compiler": 1.6478730929569822e-06,
+      "random_compiler": 0.9549455108422726,
+      "unrelated_compiler": 0.9747053573142868,
+      "pixel_ridge": 0.6997494967604088,
+      "pixel_logistic": 0.593095720775219,
+      "pixel_rbf": 0.5437344629686081,
+      "support_mlp": 0.555075603398433,
+      "donor_ridge": 0.17386811470718672,
+      "pixel_donor_ridge": 0.19596640488991418,
+      "compiler_exact_group_rate": 0.5,
+      "compiler_frac_below_0.05": 0.041666666666666664
+    },
+    "seed10_n64": {
+      "trained_compiler": 0.13273738249385827,
+      "exact_compiler": 1.3812536714038473e-06,
+      "random_compiler": 0.904686617075726,
+      "unrelated_compiler": 0.9035844001841442,
+      "pixel_ridge": 0.5004177492414014,
+      "pixel_logistic": 0.49120288930749934,
+      "pixel_rbf": 0.3781575493896853,
+      "support_mlp": 0.4805668939404504,
+      "donor_ridge": 0.12913485645367886,
+      "pixel_donor_ridge": 0.13215206363381288,
+      "compiler_exact_group_rate": 0.7916666666666666,
+      "compiler_frac_below_0.05": 0.08333333333333333
+    },
+    "seed11_n32": {
+      "trained_compiler": 0.14714195579971254,
+      "exact_compiler": 2.1120082435877644e-06,
+      "random_compiler": 1.0170033895627335,
+      "unrelated_compiler": 1.031938215327275,
+      "pixel_ridge": 0.641832450746732,
+      "pixel_logistic": 0.5928340047942602,
+      "pixel_rbf": 0.5820532397806432,
+      "support_mlp": 0.5875679366233554,
+      "donor_ridge": 0.17137398545984,
+      "pixel_donor_ridge": 0.1572971356714175,
+      "compiler_exact_group_rate": 0.5208333333333334,
+      "compiler_frac_below_0.05": 0.0625
+    },
+    "seed11_n64": {
+      "trained_compiler": 0.09450857408176827,
+      "exact_compiler": 1.4772737947327613e-06,
+      "random_compiler": 0.896481962785251,
+      "unrelated_compiler": 0.9688673677945603,
+      "pixel_ridge": 0.4719391904752883,
+      "pixel_logistic": 0.4240105131828358,
+      "pixel_rbf": 0.3733853236783016,
+      "support_mlp": 0.42756917831322194,
+      "donor_ridge": 0.10258182695782063,
+      "pixel_donor_ridge": 0.1054838566221576,
+      "compiler_exact_group_rate": 0.7916666666666666,
+      "compiler_frac_below_0.05": 0.08333333333333333
+    },
+    "seed12_n32": {
+      "trained_compiler": 0.17217804932825811,
+      "exact_compiler": 6.1414127414577516e-06,
+      "random_compiler": 0.9285323491321054,
+      "unrelated_compiler": 1.0055218169297586,
+      "pixel_ridge": 0.6053186996284934,
+      "pixel_logistic": 0.5866542462834133,
+      "pixel_rbf": 0.5178912591561788,
+      "support_mlp": 0.521806361236478,
+      "donor_ridge": 0.16771756569487328,
+      "pixel_donor_ridge": 0.18666722055726903,
+      "compiler_exact_group_rate": 0.4375,
+      "compiler_frac_below_0.05": 0.020833333333333332
+    },
+    "seed12_n64": {
+      "trained_compiler": 0.12347971670249087,
+      "exact_compiler": 1.3377599364725305e-06,
+      "random_compiler": 0.8544617102360914,
+      "unrelated_compiler": 0.974194395414887,
+      "pixel_ridge": 0.5024842457529339,
+      "pixel_logistic": 0.4927253329231557,
+      "pixel_rbf": 0.3740704756126766,
+      "support_mlp": 0.4102090388117933,
+      "donor_ridge": 0.12128953555895966,
+      "pixel_donor_ridge": 0.12350741827419714,
+      "compiler_exact_group_rate": 0.7291666666666666,
+      "compiler_frac_below_0.05": 0.08333333333333333
+    },
+    "seed13_n32": {
+      "trained_compiler": 0.17483175515242294,
+      "exact_compiler": 1.8081801404960181e-06,
+      "random_compiler": 0.9600344527083072,
+      "unrelated_compiler": 1.00633109296708,
+      "pixel_ridge": 0.6437221264220114,
+      "pixel_logistic": 0.6602284137699878,
+      "pixel_rbf": 0.5765805990442219,
+      "support_mlp": 0.657441014282637,
+      "donor_ridge": 0.17976942762548287,
+      "pixel_donor_ridge": 0.18297279296347632,
+      "compiler_exact_group_rate": 0.5416666666666666,
+      "compiler_frac_below_0.05": 0.020833333333333332
+    },
+    "seed13_n64": {
+      "trained_compiler": 0.15902538175207392,
+      "exact_compiler": 1.5127453265750695e-06,
+      "random_compiler": 0.8972575834755042,
+      "unrelated_compiler": 0.97382244175623,
+      "pixel_ridge": 0.5439077846373824,
+      "pixel_logistic": 0.5122008144462631,
+      "pixel_rbf": 0.39921909763600755,
+      "support_mlp": 0.4680235850468979,
+      "donor_ridge": 0.14765822970229456,
+      "pixel_donor_ridge": 0.14592675634359215,
+      "compiler_exact_group_rate": 0.8333333333333334,
+      "compiler_frac_below_0.05": 0.0
+    },
+    "seed14_n32": {
+      "trained_compiler": 0.16055208841943158,
+      "exact_compiler": 2.0780443858901103e-06,
+      "random_compiler": 0.9937857076842208,
+      "unrelated_compiler": 1.0158678910538745,
+      "pixel_ridge": 0.5671141668908581,
+      "pixel_logistic": 0.55285088762538,
+      "pixel_rbf": 0.4883630164113134,
+      "support_mlp": 0.5145817599801505,
+      "donor_ridge": 0.1402276007585257,
+      "pixel_donor_ridge": 0.15968761021935465,
+      "compiler_exact_group_rate": 0.5208333333333334,
+      "compiler_frac_below_0.05": 0.041666666666666664
+    },
+    "seed14_n64": {
+      "trained_compiler": 0.12915999203434544,
+      "exact_compiler": 1.3826929421872052e-06,
+      "random_compiler": 0.8980557418923614,
+      "unrelated_compiler": 1.0012378267007467,
+      "pixel_ridge": 0.4523864928357235,
+      "pixel_logistic": 0.4200614547701571,
+      "pixel_rbf": 0.35168754937962254,
+      "support_mlp": 0.4518588875501728,
+      "donor_ridge": 0.11872983463268594,
+      "pixel_donor_ridge": 0.11708616035823022,
+      "compiler_exact_group_rate": 0.6458333333333334,
+      "compiler_frac_below_0.05": 0.10416666666666667
+    }
+  },
+  "per_family_dense": {
+    "set2_n32_seed10_donor_ridge": {
+      "median_delta": -0.007892798111527134,
+      "wins": 5,
+      "episodes": 12
+    },
+    "set2_n32_seed11_donor_ridge": {
+      "median_delta": 0.0030309618224160437,
+      "wins": 7,
+      "episodes": 12
+    },
+    "set2_n32_seed12_donor_ridge": {
+      "median_delta": 0.00135755209081459,
+      "wins": 7,
+      "episodes": 12
+    },
+    "set2_n32_seed13_donor_ridge": {
+      "median_delta": 0.004932183865225669,
+      "wins": 7,
+      "episodes": 12
+    },
+    "set2_n32_seed14_donor_ridge": {
+      "median_delta": -0.01212142785727277,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set2_n32_seed10_pixel_donor_ridge": {
+      "median_delta": 0.0008799547648476805,
+      "wins": 6,
+      "episodes": 12
+    },
+    "set2_n32_seed11_pixel_donor_ridge": {
+      "median_delta": 0.0001491874660560985,
+      "wins": 6,
+      "episodes": 12
+    },
+    "set2_n32_seed12_pixel_donor_ridge": {
+      "median_delta": 0.0005263232354694447,
+      "wins": 6,
+      "episodes": 12
+    },
+    "set2_n32_seed13_pixel_donor_ridge": {
+      "median_delta": 0.001454471549509194,
+      "wins": 6,
+      "episodes": 12
+    },
+    "set2_n32_seed14_pixel_donor_ridge": {
+      "median_delta": -0.012754949901238044,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set2_n64_seed10_donor_ridge": {
+      "median_delta": -0.00840973859848649,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set2_n64_seed11_donor_ridge": {
+      "median_delta": 0.005771001189282428,
+      "wins": 9,
+      "episodes": 12
+    },
+    "set2_n64_seed12_donor_ridge": {
+      "median_delta": 0.002423214819436005,
+      "wins": 6,
+      "episodes": 12
+    },
+    "set2_n64_seed13_donor_ridge": {
+      "median_delta": -0.009115056943710377,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set2_n64_seed14_donor_ridge": {
+      "median_delta": -0.01132626828450094,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set2_n64_seed10_pixel_donor_ridge": {
+      "median_delta": -0.005310069334517595,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set2_n64_seed11_pixel_donor_ridge": {
+      "median_delta": 0.005101945521467838,
+      "wins": 8,
+      "episodes": 12
+    },
+    "set2_n64_seed12_pixel_donor_ridge": {
+      "median_delta": 0.005407592695160085,
+      "wins": 8,
+      "episodes": 12
+    },
+    "set2_n64_seed13_pixel_donor_ridge": {
+      "median_delta": -0.009415570922880888,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set2_n64_seed14_pixel_donor_ridge": {
+      "median_delta": -0.011580541920904353,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n32_seed10_donor_ridge": {
+      "median_delta": -0.1534945548602409,
+      "wins": 2,
+      "episodes": 12
+    },
+    "set3_n32_seed11_donor_ridge": {
+      "median_delta": 0.003243628693305793,
+      "wins": 7,
+      "episodes": 12
+    },
+    "set3_n32_seed12_donor_ridge": {
+      "median_delta": -0.19441292197579385,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set3_n32_seed13_donor_ridge": {
+      "median_delta": -0.02011237364084973,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set3_n32_seed14_donor_ridge": {
+      "median_delta": -0.12269161033584067,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n32_seed10_pixel_donor_ridge": {
+      "median_delta": -0.16717309159634908,
+      "wins": 2,
+      "episodes": 12
+    },
+    "set3_n32_seed11_pixel_donor_ridge": {
+      "median_delta": 0.000996286654703582,
+      "wins": 6,
+      "episodes": 12
+    },
+    "set3_n32_seed12_pixel_donor_ridge": {
+      "median_delta": -0.18416162680788134,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set3_n32_seed13_pixel_donor_ridge": {
+      "median_delta": -0.03114685064658128,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n32_seed14_pixel_donor_ridge": {
+      "median_delta": -0.13434078487241335,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n64_seed10_donor_ridge": {
+      "median_delta": -0.01395023791557233,
+      "wins": 2,
+      "episodes": 12
+    },
+    "set3_n64_seed11_donor_ridge": {
+      "median_delta": -0.022223217441173143,
+      "wins": 5,
+      "episodes": 12
+    },
+    "set3_n64_seed12_donor_ridge": {
+      "median_delta": -0.022445624418199202,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n64_seed13_donor_ridge": {
+      "median_delta": -0.03455826992378211,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n64_seed14_donor_ridge": {
+      "median_delta": -0.02343102528823627,
+      "wins": 2,
+      "episodes": 12
+    },
+    "set3_n64_seed10_pixel_donor_ridge": {
+      "median_delta": -0.011613397913014106,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n64_seed11_pixel_donor_ridge": {
+      "median_delta": -0.021663370364212106,
+      "wins": 5,
+      "episodes": 12
+    },
+    "set3_n64_seed12_pixel_donor_ridge": {
+      "median_delta": -0.023341241193084575,
+      "wins": 4,
+      "episodes": 12
+    },
+    "set3_n64_seed13_pixel_donor_ridge": {
+      "median_delta": -0.03507560239838389,
+      "wins": 3,
+      "episodes": 12
+    },
+    "set3_n64_seed14_pixel_donor_ridge": {
+      "median_delta": -0.027065778850284397,
+      "wins": 2,
+      "episodes": 12
+    },
+    "weighted3_n32_seed10_donor_ridge": {
+      "median_delta": -0.0064910920540008216,
+      "wins": 6,
+      "episodes": 12
+    },
+    "weighted3_n32_seed11_donor_ridge": {
+      "median_delta": -0.08227311533454804,
+      "wins": 3,
+      "episodes": 12
+    },
+    "weighted3_n32_seed12_donor_ridge": {
+      "median_delta": -0.1665480402014614,
+      "wins": 1,
+      "episodes": 12
+    },
+    "weighted3_n32_seed13_donor_ridge": {
+      "median_delta": -0.03173609302367024,
+      "wins": 4,
+      "episodes": 12
+    },
+    "weighted3_n32_seed14_donor_ridge": {
+      "median_delta": -0.0028376124540587314,
+      "wins": 4,
+      "episodes": 12
+    },
+    "weighted3_n32_seed10_pixel_donor_ridge": {
+      "median_delta": -0.05971478584983578,
+      "wins": 5,
+      "episodes": 12
+    },
+    "weighted3_n32_seed11_pixel_donor_ridge": {
+      "median_delta": -0.08949300547491276,
+      "wins": 3,
+      "episodes": 12
+    },
+    "weighted3_n32_seed12_pixel_donor_ridge": {
+      "median_delta": -0.10235571773271254,
+      "wins": 2,
+      "episodes": 12
+    },
+    "weighted3_n32_seed13_pixel_donor_ridge": {
+      "median_delta": -0.04539648711643601,
+      "wins": 3,
+      "episodes": 12
+    },
+    "weighted3_n32_seed14_pixel_donor_ridge": {
+      "median_delta": -0.0037627059083386732,
+      "wins": 4,
+      "episodes": 12
+    },
+    "weighted3_n64_seed10_donor_ridge": {
+      "median_delta": -0.0004889092997357389,
+      "wins": 6,
+      "episodes": 12
+    },
+    "weighted3_n64_seed11_donor_ridge": {
+      "median_delta": -0.026029662082650423,
+      "wins": 2,
+      "episodes": 12
+    },
+    "weighted3_n64_seed12_donor_ridge": {
+      "median_delta": -0.030785194196184175,
+      "wins": 3,
+      "episodes": 12
+    },
+    "weighted3_n64_seed13_donor_ridge": {
+      "median_delta": -0.023603020724939174,
+      "wins": 2,
+      "episodes": 12
+    },
+    "weighted3_n64_seed14_donor_ridge": {
+      "median_delta": -0.016688628211838065,
+      "wins": 2,
+      "episodes": 12
+    },
+    "weighted3_n64_seed10_pixel_donor_ridge": {
+      "median_delta": -0.0002035790548601188,
+      "wins": 6,
+      "episodes": 12
+    },
+    "weighted3_n64_seed11_pixel_donor_ridge": {
+      "median_delta": -0.021646729669431805,
+      "wins": 2,
+      "episodes": 12
+    },
+    "weighted3_n64_seed12_pixel_donor_ridge": {
+      "median_delta": -0.03029567327872696,
+      "wins": 3,
+      "episodes": 12
+    },
+    "weighted3_n64_seed13_pixel_donor_ridge": {
+      "median_delta": -0.015910376325389705,
+      "wins": 4,
+      "episodes": 12
+    },
+    "weighted3_n64_seed14_pixel_donor_ridge": {
+      "median_delta": -0.01460828000190522,
+      "wins": 2,
+      "episodes": 12
+    },
+    "gated_n32_seed10_donor_ridge": {
+      "median_delta": 0.0310844845013599,
+      "wins": 7,
+      "episodes": 12
+    },
+    "gated_n32_seed11_donor_ridge": {
+      "median_delta": 0.16276643694210147,
+      "wins": 10,
+      "episodes": 12
+    },
+    "gated_n32_seed12_donor_ridge": {
+      "median_delta": 0.14361231054227905,
+      "wins": 9,
+      "episodes": 12
+    },
+    "gated_n32_seed13_donor_ridge": {
+      "median_delta": 0.21389315860971367,
+      "wins": 10,
+      "episodes": 12
+    },
+    "gated_n32_seed14_donor_ridge": {
+      "median_delta": 0.052341899328852096,
+      "wins": 7,
+      "episodes": 12
+    },
+    "gated_n32_seed10_pixel_donor_ridge": {
+      "median_delta": 0.08217312374788861,
+      "wins": 8,
+      "episodes": 12
+    },
+    "gated_n32_seed11_pixel_donor_ridge": {
+      "median_delta": 0.2790386515342943,
+      "wins": 10,
+      "episodes": 12
+    },
+    "gated_n32_seed12_pixel_donor_ridge": {
+      "median_delta": 0.13560603860192655,
+      "wins": 11,
+      "episodes": 12
+    },
+    "gated_n32_seed13_pixel_donor_ridge": {
+      "median_delta": 0.19636449741115497,
+      "wins": 12,
+      "episodes": 12
+    },
+    "gated_n32_seed14_pixel_donor_ridge": {
+      "median_delta": 0.07341256947384282,
+      "wins": 7,
+      "episodes": 12
+    },
+    "gated_n64_seed10_donor_ridge": {
+      "median_delta": 0.07134723817993319,
+      "wins": 10,
+      "episodes": 12
+    },
+    "gated_n64_seed11_donor_ridge": {
+      "median_delta": 0.14655230210507747,
+      "wins": 11,
+      "episodes": 12
+    },
+    "gated_n64_seed12_donor_ridge": {
+      "median_delta": 0.05845559993377002,
+      "wins": 10,
+      "episodes": 12
+    },
+    "gated_n64_seed13_donor_ridge": {
+      "median_delta": 0.18666874188002117,
+      "wins": 11,
+      "episodes": 12
+    },
+    "gated_n64_seed14_donor_ridge": {
+      "median_delta": 0.04559533217602678,
+      "wins": 8,
+      "episodes": 12
+    },
+    "gated_n64_seed10_pixel_donor_ridge": {
+      "median_delta": 0.08491912836926258,
+      "wins": 11,
+      "episodes": 12
+    },
+    "gated_n64_seed11_pixel_donor_ridge": {
+      "median_delta": 0.15116924836894216,
+      "wins": 11,
+      "episodes": 12
+    },
+    "gated_n64_seed12_pixel_donor_ridge": {
+      "median_delta": 0.09087250840743646,
+      "wins": 10,
+      "episodes": 12
+    },
+    "gated_n64_seed13_pixel_donor_ridge": {
+      "median_delta": 0.20440212523206996,
+      "wins": 11,
+      "episodes": 12
+    },
+    "gated_n64_seed14_pixel_donor_ridge": {
+      "median_delta": 0.05143750961131867,
+      "wins": 10,
+      "episodes": 12
+    }
+  },
+  "gate": "PARTIAL"
+}

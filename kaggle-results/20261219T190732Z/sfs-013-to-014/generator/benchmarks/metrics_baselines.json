@@ -1,0 +1,461 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "host": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.5.5",
+    "blas_threads": 1,
+    "torch": "2.14.1+cu126"
+  },
+  "rows": [
+    {
+      "method": "Ridge",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 1931,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.9347553324968633,
+      "brier": 0.3397313175199971,
+      "fit_ms": 0.923599989619106,
+      "selection_ms": 6.223600008524954,
+      "total_build_ms": 7.14719999814406,
+      "inference_1_rows_ms": 0.0041,
+      "inference_128_rows_ms": 0.0151,
+      "parameters_or_stored_scalars": 650,
+      "tensor_bytes": 5200,
+      "compressed_npz_bytes": 5109,
+      "fit_detail": [
+        0.01
+      ]
+    },
+    {
+      "method": "RBF kernel ridge",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 1931,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.9912170639899623,
+      "brier": 0.05622798831317714,
+      "fit_ms": 79.71920003183186,
+      "selection_ms": 2342.9255000082776,
+      "total_build_ms": 2422.6447000401095,
+      "inference_1_rows_ms": 0.0505,
+      "inference_128_rows_ms": 4.9,
+      "parameters_or_stored_scalars": 74139,
+      "tensor_bytes": 593112,
+      "compressed_npz_bytes": 162099,
+      "fit_detail": [
+        0.0001,
+        2,
+        true
+      ]
+    },
+    {
+      "method": "PyTorch MLP",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 1931,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.9761606022584692,
+      "brier": 563.153237630452,
+      "fit_ms": 866.3106999592856,
+      "selection_ms": 8065.226300037466,
+      "total_build_ms": 8931.536999996752,
+      "inference_1_rows_ms": 0.0184,
+      "inference_128_rows_ms": 0.0738,
+      "parameters_or_stored_scalars": 8970,
+      "tensor_bytes": 35880,
+      "compressed_npz_bytes": 34656,
+      "fit_detail": [
+        64,
+        0.01,
+        [
+          40
+        ]
+      ]
+    },
+    {
+      "method": "Ridge",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 1931,
+      "n_support": 1133,
+      "n_blind": 370,
+      "n_train": 914,
+      "n_validation": 219,
+      "r2": 0.2502016365221681,
+      "rmse": 5.6713073056315855,
+      "fit_ms": 0.43000001460313797,
+      "selection_ms": 3.025099984370172,
+      "total_build_ms": 3.45509999897331,
+      "inference_1_rows_ms": 0.0078,
+      "inference_128_rows_ms": 0.0092,
+      "parameters_or_stored_scalars": 6,
+      "tensor_bytes": 48,
+      "compressed_npz_bytes": 428,
+      "fit_detail": [
+        1e-05
+      ]
+    },
+    {
+      "method": "RBF kernel ridge",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 1931,
+      "n_support": 1133,
+      "n_blind": 370,
+      "n_train": 914,
+      "n_validation": 219,
+      "r2": 0.7635893105913862,
+      "rmse": 3.184523743225527,
+      "fit_ms": 94.26199999870732,
+      "selection_ms": 1854.2025000206195,
+      "total_build_ms": 1948.4645000193268,
+      "inference_1_rows_ms": 0.025,
+      "inference_128_rows_ms": 2.5182,
+      "parameters_or_stored_scalars": 6810,
+      "tensor_bytes": 54480,
+      "compressed_npz_bytes": 14855,
+      "fit_detail": [
+        0.1,
+        2,
+        false
+      ]
+    },
+    {
+      "method": "PyTorch MLP",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 1931,
+      "n_support": 1133,
+      "n_blind": 370,
+      "n_train": 914,
+      "n_validation": 219,
+      "r2": 0.7009211111749986,
+      "rmse": 3.5818204834541,
+      "fit_ms": 2095.481899974402,
+      "selection_ms": 18565.576300024986,
+      "total_build_ms": 20661.05819999939,
+      "inference_1_rows_ms": 0.0164,
+      "inference_128_rows_ms": 0.0964,
+      "parameters_or_stored_scalars": 17409,
+      "tensor_bytes": 69636,
+      "compressed_npz_bytes": 65958,
+      "fit_detail": [
+        128,
+        0.0001,
+        [
+          90
+        ]
+      ]
+    },
+    {
+      "method": "Ridge",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 8101,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.93099121706399,
+      "brier": 0.34263565638092497,
+      "fit_ms": 0.8826000266708434,
+      "selection_ms": 13.243799970950931,
+      "total_build_ms": 14.126399997621775,
+      "inference_1_rows_ms": 0.0041,
+      "inference_128_rows_ms": 0.015,
+      "parameters_or_stored_scalars": 650,
+      "tensor_bytes": 5200,
+      "compressed_npz_bytes": 5115,
+      "fit_detail": [
+        0.01
+      ]
+    },
+    {
+      "method": "RBF kernel ridge",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 8101,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.9799247176913425,
+      "brier": 0.062851984456794,
+      "fit_ms": 90.24320001481101,
+      "selection_ms": 1922.8309000027366,
+      "total_build_ms": 2013.0741000175476,
+      "inference_1_rows_ms": 0.0501,
+      "inference_128_rows_ms": 4.2712,
+      "parameters_or_stored_scalars": 74139,
+      "tensor_bytes": 593112,
+      "compressed_npz_bytes": 163131,
+      "fit_detail": [
+        0.01,
+        2,
+        true
+      ]
+    },
+    {
+      "method": "PyTorch MLP",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 8101,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.9648682559598495,
+      "brier": 608.1065435263488,
+      "fit_ms": 1459.3464999925345,
+      "selection_ms": 7259.546099987347,
+      "total_build_ms": 8718.892599979881,
+      "inference_1_rows_ms": 0.0204,
+      "inference_128_rows_ms": 0.1949,
+      "parameters_or_stored_scalars": 26122,
+      "tensor_bytes": 104488,
+      "compressed_npz_bytes": 98435,
+      "fit_detail": [
+        128,
+        0.01,
+        [
+          40
+        ]
+      ]
+    },
+    {
+      "method": "Ridge",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 8101,
+      "n_support": 1137,
+      "n_blind": 366,
+      "n_train": 906,
+      "n_validation": 231,
+      "r2": 0.46180323493171815,
+      "rmse": 5.220965008789025,
+      "fit_ms": 0.45519997365772724,
+      "selection_ms": 4.26560000050813,
+      "total_build_ms": 4.720799974165857,
+      "inference_1_rows_ms": 0.0076,
+      "inference_128_rows_ms": 0.0092,
+      "parameters_or_stored_scalars": 6,
+      "tensor_bytes": 48,
+      "compressed_npz_bytes": 427,
+      "fit_detail": [
+        0.3
+      ]
+    },
+    {
+      "method": "RBF kernel ridge",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 8101,
+      "n_support": 1137,
+      "n_blind": 366,
+      "n_train": 906,
+      "n_validation": 231,
+      "r2": 0.8462498091906521,
+      "rmse": 2.790538847365196,
+      "fit_ms": 102.48309996677563,
+      "selection_ms": 2532.0721000316553,
+      "total_build_ms": 2634.555199998431,
+      "inference_1_rows_ms": 0.0475,
+      "inference_128_rows_ms": 3.7398,
+      "parameters_or_stored_scalars": 6834,
+      "tensor_bytes": 54672,
+      "compressed_npz_bytes": 14824,
+      "fit_detail": [
+        0.1,
+        2,
+        false
+      ]
+    },
+    {
+      "method": "PyTorch MLP",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 8101,
+      "n_support": 1137,
+      "n_blind": 366,
+      "n_train": 906,
+      "n_validation": 231,
+      "r2": 0.8782317098319067,
+      "rmse": 2.4834038208285496,
+      "fit_ms": 2181.7354999948293,
+      "selection_ms": 18634.505499969237,
+      "total_build_ms": 20816.240999964066,
+      "inference_1_rows_ms": 0.0162,
+      "inference_128_rows_ms": 0.0957,
+      "parameters_or_stored_scalars": 17409,
+      "tensor_bytes": 69636,
+      "compressed_npz_bytes": 65976,
+      "fit_detail": [
+        128,
+        0.0001,
+        [
+          90
+        ]
+      ]
+    },
+    {
+      "method": "Ridge",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 12907,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.93099121706399,
+      "brier": 0.33668544503490705,
+      "fit_ms": 0.7856999873183668,
+      "selection_ms": 5.829899979289621,
+      "total_build_ms": 6.615599966607988,
+      "inference_1_rows_ms": 0.0041,
+      "inference_128_rows_ms": 0.0149,
+      "parameters_or_stored_scalars": 650,
+      "tensor_bytes": 5200,
+      "compressed_npz_bytes": 5118,
+      "fit_detail": [
+        0.01
+      ]
+    },
+    {
+      "method": "RBF kernel ridge",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 12907,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.9887076537013801,
+      "brier": 0.051716336052854535,
+      "fit_ms": 62.20649997703731,
+      "selection_ms": 1623.3333999989554,
+      "total_build_ms": 1685.5398999759927,
+      "inference_1_rows_ms": 0.0494,
+      "inference_128_rows_ms": 4.6792,
+      "parameters_or_stored_scalars": 74139,
+      "tensor_bytes": 593112,
+      "compressed_npz_bytes": 161155,
+      "fit_detail": [
+        0.0001,
+        2,
+        true
+      ]
+    },
+    {
+      "method": "PyTorch MLP",
+      "task": "digits",
+      "kind": "classification",
+      "seed": 12907,
+      "n_support": 1000,
+      "n_blind": 797,
+      "n_train": 800,
+      "n_validation": 200,
+      "accuracy": 0.9774153074027604,
+      "brier": 588.3392780360058,
+      "fit_ms": 1167.8018000093289,
+      "selection_ms": 6927.92859999463,
+      "total_build_ms": 8095.7304000039585,
+      "inference_1_rows_ms": 0.0322,
+      "inference_128_rows_ms": 0.1356,
+      "parameters_or_stored_scalars": 26122,
+      "tensor_bytes": 104488,
+      "compressed_npz_bytes": 98422,
+      "fit_detail": [
+        128,
+        0.01,
+        [
+          40
+        ]
+      ]
+    },
+    {
+      "method": "Ridge",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 12907,
+      "n_support": 1151,
+      "n_blind": 352,
+      "n_train": 923,
+      "n_validation": 228,
+      "r2": 0.34948740342133355,
+      "rmse": 5.486638764947163,
+      "fit_ms": 0.4354999982751906,
+      "selection_ms": 3.070900042075664,
+      "total_build_ms": 3.5064000403508544,
+      "inference_1_rows_ms": 0.0073,
+      "inference_128_rows_ms": 0.0088,
+      "parameters_or_stored_scalars": 6,
+      "tensor_bytes": 48,
+      "compressed_npz_bytes": 427,
+      "fit_detail": [
+        0.01
+      ]
+    },
+    {
+      "method": "RBF kernel ridge",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 12907,
+      "n_support": 1151,
+      "n_blind": 352,
+      "n_train": 923,
+      "n_validation": 228,
+      "r2": 0.8540256128430225,
+      "rmse": 2.599063214617148,
+      "fit_ms": 69.91690001450479,
+      "selection_ms": 1813.123399973847,
+      "total_build_ms": 1883.0402999883518,
+      "inference_1_rows_ms": 0.0252,
+      "inference_128_rows_ms": 2.076,
+      "parameters_or_stored_scalars": 6918,
+      "tensor_bytes": 55344,
+      "compressed_npz_bytes": 14993,
+      "fit_detail": [
+        0.1,
+        2,
+        false
+      ]
+    },
+    {
+      "method": "PyTorch MLP",
+      "task": "airfoil",
+      "kind": "regression",
+      "seed": 12907,
+      "n_support": 1151,
+      "n_blind": 352,
+      "n_train": 923,
+      "n_validation": 228,
+      "r2": 0.8962958418756982,
+      "rmse": 2.1906681664270864,
+      "fit_ms": 2288.761300034821,
+      "selection_ms": 19097.401599981822,
+      "total_build_ms": 21386.162900016643,
+      "inference_1_rows_ms": 0.0164,
+      "inference_128_rows_ms": 0.0956,
+      "parameters_or_stored_scalars": 17409,
+      "tensor_bytes": 69636,
+      "compressed_npz_bytes": 66002,
+      "fit_detail": [
+        128,
+        0.01,
+        [
+          90
+        ]
+      ]
+    }
+  ]
+}

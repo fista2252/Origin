@@ -1,0 +1,433 @@
+{
+  "cost": {
+    "train_rows": 1347,
+    "test_rows": 450,
+    "binary_label_assignments": 9429,
+    "cpu_threads": 1,
+    "epochs": 120,
+    "source_train_seconds": 4.4128079999936745,
+    "source_parameters": 11239,
+    "source_bytes": 43479,
+    "direct_train_seconds": 3.115348700026516,
+    "direct_parameters_including_auxiliary": 11729,
+    "retrieval_batch_seconds": 0.14936179999494925,
+    "retrieval_reference_bytes_float32_and_int64": 355608
+  },
+  "source_positive_partitions": [
+    [
+      0,
+      4,
+      5,
+      7,
+      9
+    ],
+    [
+      0,
+      2,
+      4,
+      7,
+      9
+    ],
+    [
+      1,
+      4,
+      5,
+      6,
+      9
+    ],
+    [
+      2,
+      3,
+      6,
+      7,
+      9
+    ],
+    [
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      9
+    ],
+    [
+      0,
+      1,
+      3,
+      5,
+      9
+    ]
+  ],
+  "minimum_code_distance": 3,
+  "auxiliary_bit_accuracy": [
+    0.9955555555555555,
+    0.9977777777777778,
+    0.9866666666666667,
+    0.9844444444444445,
+    0.9844444444444445,
+    0.9911111111111112,
+    0.9844444444444445
+  ],
+  "top1": {
+    "code": 0.98,
+    "direct": 0.9844444444444445,
+    "pixel_1nn": 0.9911111111111112
+  },
+  "groups": {
+    "primes": {
+      "positive": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "test_positive": 181,
+      "compiled": {
+        "accuracy": 0.9911111111111112,
+        "balanced_accuracy": 0.9898539711228409
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9888888888888889,
+        "balanced_accuracy": 0.9861878453038674
+      },
+      "pixel_1nn": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.4390277777777778,
+        "balanced_accuracy": 0.416467913697139
+      },
+      "margin_max_error": 3.0517578125e-05,
+      "compile_ms": 13.142500014510006,
+      "parameters": 11810,
+      "bytes": 45184
+    },
+    "low_0_to_4": {
+      "positive": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "test_positive": 225,
+      "compiled": {
+        "accuracy": 0.9844444444444445,
+        "balanced_accuracy": 0.9844444444444445
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9911111111111112,
+        "balanced_accuracy": 0.991111111111111
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9933333333333334
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.43972222222222224,
+        "balanced_accuracy": 0.43972222222222224
+      },
+      "margin_max_error": 3.814697265625e-05,
+      "compile_ms": 4.841500020120293,
+      "parameters": 11923,
+      "bytes": 45034
+    },
+    "arbitrary": {
+      "positive": [
+        0,
+        2,
+        3,
+        6,
+        8
+      ],
+      "test_positive": 223,
+      "compiled": {
+        "accuracy": 0.9911111111111112,
+        "balanced_accuracy": 0.9910708994290907
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9911111111111112,
+        "balanced_accuracy": 0.9910708994290907
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9932735426008968
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.47,
+        "balanced_accuracy": 0.47001121076233177
+      },
+      "margin_max_error": 3.0517578125e-05,
+      "compile_ms": 5.6090999860316515,
+      "parameters": 11923,
+      "bytes": 45264
+    },
+    "digit_0": {
+      "positive": [
+        0
+      ],
+      "test_positive": 44,
+      "compiled": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9987684729064039
+      },
+      "pixel_1nn": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.8015277777777778,
+        "balanced_accuracy": 0.4441964285714285
+      },
+      "margin_max_error": 4.57763671875e-05,
+      "compile_ms": 4.766899975948036,
+      "parameters": 11973,
+      "bytes": 45514
+    },
+    "digit_1": {
+      "positive": [
+        1
+      ],
+      "test_positive": 46,
+      "compiled": {
+        "accuracy": 0.9955555555555555,
+        "balanced_accuracy": 0.9878928110202325
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9962871287128713
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9987623762376238
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.7981944444444444,
+        "balanced_accuracy": 0.4463449741713302
+      },
+      "margin_max_error": 3.814697265625e-05,
+      "compile_ms": 4.656000004615635,
+      "parameters": 11973,
+      "bytes": 45496
+    },
+    "digit_2": {
+      "positive": [
+        2
+      ],
+      "test_positive": 44,
+      "compiled": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9987684729064039
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9955555555555555,
+        "balanced_accuracy": 0.9772727272727273
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9886363636363636
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.801875,
+        "balanced_accuracy": 0.444388854679803
+      },
+      "margin_max_error": 3.814697265625e-05,
+      "compile_ms": 5.1719999755732715,
+      "parameters": 11973,
+      "bytes": 45620
+    },
+    "digit_3": {
+      "positive": [
+        3
+      ],
+      "test_positive": 46,
+      "compiled": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9673913043478262
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9891304347826086
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9770232458028412
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.7994444444444444,
+        "balanced_accuracy": 0.4488471265604821
+      },
+      "margin_max_error": 4.57763671875e-05,
+      "compile_ms": 5.452800018247217,
+      "parameters": 11973,
+      "bytes": 45519
+    },
+    "digit_4": {
+      "positive": [
+        4
+      ],
+      "test_positive": 45,
+      "compiled": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9962962962962962
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9864197530864197
+      },
+      "pixel_1nn": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.8010416666666667,
+        "balanced_accuracy": 0.44502314814814814
+      },
+      "margin_max_error": 4.57763671875e-05,
+      "compile_ms": 6.8657000083476305,
+      "parameters": 11973,
+      "bytes": 45516
+    },
+    "digit_5": {
+      "positive": [
+        5
+      ],
+      "test_positive": 46,
+      "compiled": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9987623762376238
+      },
+      "direct_digit_head": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9987623762376238
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.7970833333333334,
+        "balanced_accuracy": 0.44392017326732675
+      },
+      "margin_max_error": 3.814697265625e-05,
+      "compile_ms": 4.887300019618124,
+      "parameters": 11973,
+      "bytes": 45621
+    },
+    "digit_6": {
+      "positive": [
+        6
+      ],
+      "test_positive": 45,
+      "compiled": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9888888888888889
+      },
+      "direct_digit_head": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "pixel_1nn": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.8002777777777779,
+        "balanced_accuracy": 0.44583333333333336
+      },
+      "margin_max_error": 4.57763671875e-05,
+      "compile_ms": 7.348399958573282,
+      "parameters": 11973,
+      "bytes": 45492
+    },
+    "digit_7": {
+      "positive": [
+        7
+      ],
+      "test_positive": 45,
+      "compiled": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9765432098765432
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9955555555555555,
+        "balanced_accuracy": 0.9777777777777779
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9987654320987654
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.8011805555555556,
+        "balanced_accuracy": 0.44756944444444446
+      },
+      "margin_max_error": 4.57763671875e-05,
+      "compile_ms": 5.877099989447743,
+      "parameters": 11973,
+      "bytes": 45362
+    },
+    "digit_8": {
+      "positive": [
+        8
+      ],
+      "test_positive": 44,
+      "compiled": {
+        "accuracy": 0.9933333333333333,
+        "balanced_accuracy": 0.9861733094491716
+      },
+      "direct_digit_head": {
+        "accuracy": 0.9955555555555555,
+        "balanced_accuracy": 0.9874048365427676
+      },
+      "pixel_1nn": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9886363636363636
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.8029861111111112,
+        "balanced_accuracy": 0.4472210171294223
+      },
+      "margin_max_error": 4.57763671875e-05,
+      "compile_ms": 5.960000038612634,
+      "parameters": 11973,
+      "bytes": 45340
+    },
+    "digit_9": {
+      "positive": [
+        9
+      ],
+      "test_positive": 45,
+      "compiled": {
+        "accuracy": 0.9977777777777778,
+        "balanced_accuracy": 0.9888888888888889
+      },
+      "direct_digit_head": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "pixel_1nn": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "shuffled_code_mean": {
+        "accuracy": 0.8022222222222223,
+        "balanced_accuracy": 0.4472222222222222
+      },
+      "margin_max_error": 3.814697265625e-05,
+      "compile_ms": 5.995599960442632,
+      "parameters": 11973,
+      "bytes": 45334
+    }
+  }
+}

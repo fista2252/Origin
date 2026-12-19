@@ -1,0 +1,97 @@
+[
+  {
+    "seed": 0,
+    "bank_fit_s": 132.5763296999503,
+    "trained": {
+      "median_auc_digits": 0.9983339680121859,
+      "nmse_top": 0.000405986661702269,
+      "nmse_asym": 0.0004052977006022176
+    },
+    "unrelated": {
+      "median_auc_digits": 0.46227465762645487,
+      "nmse_top": 2.558786712989103,
+      "nmse_asym": 2.7952164023240584
+    },
+    "random": {
+      "median_auc_digits": 0.5935901969317811,
+      "nmse_top": 0.9984351384126354,
+      "nmse_asym": 1.0142030492441807
+    }
+  },
+  {
+    "seed": 1,
+    "bank_fit_s": 126.3784628000576,
+    "trained": {
+      "median_auc_digits": 0.9984203568913684,
+      "nmse_top": 0.00040809091426281113,
+      "nmse_asym": 0.0002705743933396007
+    },
+    "unrelated": {
+      "median_auc_digits": 0.49876199283497125,
+      "nmse_top": 1.8427486151374137,
+      "nmse_asym": 1.7841932130273697
+    },
+    "random": {
+      "median_auc_digits": 0.5303149670266245,
+      "nmse_top": 1.011514677778293,
+      "nmse_asym": 0.9990285954312969
+    }
+  },
+  {
+    "seed": 2,
+    "bank_fit_s": 119.58491889992729,
+    "trained": {
+      "median_auc_digits": 0.9965289317715236,
+      "nmse_top": 0.0003782894025501974,
+      "nmse_asym": 0.00031534505761932335
+    },
+    "unrelated": {
+      "median_auc_digits": 0.49969059405940597,
+      "nmse_top": 2.192712843375904,
+      "nmse_asym": 1.066328721568582
+    },
+    "random": {
+      "median_auc_digits": 0.3292147209226417,
+      "nmse_top": 1.0047625783207161,
+      "nmse_asym": 0.9962887770743483
+    }
+  },
+  {
+    "seed": 3,
+    "bank_fit_s": 118.998475600034,
+    "trained": {
+      "median_auc_digits": 0.9959406957830959,
+      "nmse_top": 0.00043459290076435777,
+      "nmse_asym": 0.0003263278308510536
+    },
+    "unrelated": {
+      "median_auc_digits": 0.5,
+      "nmse_top": 4.422014219147647,
+      "nmse_asym": 1.0443376953975418
+    },
+    "random": {
+      "median_auc_digits": 0.6218665506439803,
+      "nmse_top": 1.0077956866287254,
+      "nmse_asym": 0.9898158624670906
+    }
+  },
+  {
+    "seed": 4,
+    "bank_fit_s": 125.8728042000439,
+    "trained": {
+      "median_auc_digits": 0.9981911652703732,
+      "nmse_top": 0.0004347333254446115,
+      "nmse_asym": 0.0005228678068499808
+    },
+    "unrelated": {
+      "median_auc_digits": 0.49814356435643564,
+      "nmse_top": 2.650785961564263,
+      "nmse_asym": 1.5574642707357516
+    },
+    "random": {
+      "median_auc_digits": 0.5164491626087044,
+      "nmse_top": 1.0021041514609783,
+      "nmse_asym": 1.0114288246798777
+    }
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "source": {
+    "path": "experiments/09_donor_compiler/results.csv",
+    "git_blob_sha": "fe6b45bf3b56f819ba167a3fce6d0dc04f94157d",
+    "retrieval": "full public main-branch CSV; parsed into sorted group deltas"
+  },
+  "execution": {
+    "bootstrap_replicates": 50000,
+    "python_random_seed": 20261216,
+    "rng_reset_per_support": true,
+    "local_script_invoked_against_csv": false,
+    "reason": "No checked-out repository/runtime filesystem was available; bootstrap was independently executed on the complete ordered group-delta vectors extracted from the retrieved CSV."
+  },
+  "pair_32": {
+    "groups": 12,
+    "mean_group_delta": 0.00011282315149736192,
+    "median_group_delta": -0.00010363487821026971,
+    "compiler_lower_groups": 7,
+    "bootstrap_95_percentile": [-0.000709508168889895, 0.0010690172083799626],
+    "published_interval": [-0.000714080757631864, 0.0012848750576209009],
+    "interval_reproduced": false
+  },
+  "pair_64": {
+    "groups": 12,
+    "mean_group_delta": -0.00022431182971407838,
+    "median_group_delta": -0.00024553263340871406,
+    "compiler_lower_groups": 11,
+    "bootstrap_95_percentile": [-0.0003470143012193044, -0.00011786766220643503],
+    "published_interval": [-0.0003474359404694235, -0.000096303119806919],
+    "interval_reproduced": false
+  },
+  "decision": "FAIL reproduction gate for both published bootstrap intervals. Corrected medians reproduce exactly. Mean deltas and win counts reproduce. Do not cite either published or rerun interval as canonical until the RNG/order discrepancy is resolved by running the frozen reference script from a checked-out copy and capturing stdout.",
+  "scientific_scope": "One reused donor bank; few-shot support labels, donor composition, and fitted head. Not strict H1."
+}

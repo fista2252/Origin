@@ -1,0 +1,9 @@
+{
+  "transfer/evaluate.py": "6cc1c2b515e57b7fcd253d2ece794cb5f2df44ce8597ba0b3897b771dafeacb0",
+  "transfer/transfer_solver.py": "c278d7d592b02c53fd9e143a575b5d1ae7fac19a4170549b6eafa456be1bf958",
+  "transfer/transfer_model.py": "49894d13beee4953f47a676cfcd3a8766894bf5fb375773fe7000da0cb9ee6cf",
+  "adaptive/adaptive_compiler.py": "efcfa4b2ae52cd137738d5bf0c6775d96b51d2916b94c1fe17eb2483c0bd4f1a",
+  "adaptive/adaptive_model.py": "97b6a179ba51810725ba3547bf9d14bef9073422f7c1056371e08c4e4e9c69f5",
+  "compiler/compiler.py": "19273bad274ef9c15ac44010ed36e543e8f7ebbc8c8dc44e1d5fb292e2e3858e",
+  "compiler/model.py": "a9f7c19418b5078f2c2cddc012e61d75633c50dc4d6df08989e4f1fdee2dcb68"
+}

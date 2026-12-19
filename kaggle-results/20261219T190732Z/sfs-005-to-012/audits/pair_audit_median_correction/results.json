@@ -1,0 +1,23 @@
+{
+  "source_csv_blob_sha": "fe6b45bf3b56f819ba167a3fce6d0dc04f94157d",
+  "audit_method": "12 paired target-group deltas; each group averages task seeds 40109 and 40111",
+  "pair_32": {
+    "groups": 12,
+    "trained_compiler_mean_nmse": 0.0075123554383543616,
+    "opus_bayes_mean_nmse": 0.007399532286856998,
+    "mean_group_delta_compiler_minus_bayes": 0.00011282315149736192,
+    "median_group_delta": -0.00010363487821026971,
+    "groups_compiler_lower_nmse": 7,
+    "group_deltas": [-0.00017115460169858567, -0.0019297230495464862, -0.001004664666507834, 0.0007041808226607073, -0.00045961195607096585, -0.0013831139607782782, 0.00019708381684041716, 0.0056441848217136945, -0.0003948431519335523, 0.000030201942610632443, -0.00003611515472195376, 0.0001574529554005475]
+  },
+  "pair_64": {
+    "groups": 12,
+    "trained_compiler_mean_nmse": 0.005949396267461035,
+    "opus_bayes_mean_nmse": 0.006173708097175114,
+    "mean_group_delta_compiler_minus_bayes": -0.00022431182971407838,
+    "median_group_delta": -0.00024553263340871406,
+    "groups_compiler_lower_nmse": 11,
+    "group_deltas": [-0.0003916182095889944, -0.00048765577277188905, -0.00033781018947663145, 0.00022211653698159944, -0.0006024532864310535, -0.00020962935930284032, -0.000015778643199486006, -0.00036282323835528426, -0.000019006200594805754, -0.00007343067380790116, -0.0002814359075145878, -0.00013221701250706614]
+  },
+  "note": "Corrected medians are recomputed as the median of 12 group-level paired deltas. Bootstrap intervals from the prior audit are not re-certified by this correction."
+}

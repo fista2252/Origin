@@ -1,0 +1,18 @@
+{
+ "indep": {
+  "n_seeds": 5,
+  "syn_gt_ret": 5,
+  "syn_gt_interp": 5,
+  "het_gt_hom_SYN": 4,
+  "het_gt_hom_RET": 5,
+  "het_gt_hom_INTERP": 5
+ },
+ "shared": {
+  "n_seeds": 5,
+  "syn_gt_ret": 5,
+  "syn_gt_interp": 4,
+  "het_gt_hom_SYN": 5,
+  "het_gt_hom_RET": 5,
+  "het_gt_hom_INTERP": 5
+ }
+}
