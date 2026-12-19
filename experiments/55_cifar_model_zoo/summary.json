@@ -1,0 +1,260 @@
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "complete": true,
+ "n_rows": 1320,
+ "primary_A": [
+  6,
+  6
+ ],
+ "secondary_B": [
+  6,
+  6
+ ],
+ "strict_dense_logit_A": [
+  6,
+  6
+ ],
+ "strict_dense_logit_B": [
+  6,
+  6
+ ],
+ "strict_feat_probe_A": [
+  6,
+  6
+ ],
+ "strict_feat_probe_B": [
+  6,
+  6
+ ],
+ "control_dense_vs_rand_unrel": [
+  12,
+  12
+ ],
+ "control_probe_vs_rand_unrel": [
+  12,
+  12
+ ],
+ "best_method_counts": {
+  "compiler": 1,
+  "dense_logit": 8,
+  "feat_probe": 3,
+  "finetune": 0
+ },
+ "compiler_minus_dense_logit": {
+  "(0, 'A', 32)": -0.0088,
+  "(0, 'A', 128)": -0.0029,
+  "(0, 'B', 32)": -0.0629,
+  "(0, 'B', 128)": -0.033,
+  "(1, 'A', 32)": -0.0232,
+  "(1, 'A', 128)": -0.005,
+  "(1, 'B', 32)": -0.037,
+  "(1, 'B', 128)": -0.0114,
+  "(2, 'A', 32)": 0.0003,
+  "(2, 'A', 128)": -0.0028,
+  "(2, 'B', 32)": -0.0103,
+  "(2, 'B', 128)": -0.0047
+ },
+ "feat_probe_minus_dense_logit": {
+  "(0, 'A', 32)": -0.0036,
+  "(0, 'A', 128)": -0.002,
+  "(0, 'B', 32)": -0.0084,
+  "(0, 'B', 128)": 0.0153,
+  "(1, 'A', 32)": -0.0023,
+  "(1, 'A', 128)": -0.0022,
+  "(1, 'B', 32)": 0.0017,
+  "(1, 'B', 128)": 0.0071,
+  "(2, 'A', 32)": 0.0005,
+  "(2, 'A', 128)": -0.0027,
+  "(2, 'B', 32)": -0.0015,
+  "(2, 'B', 128)": -0.0009
+ },
+ "best_reuse_minus_scratch_paired_dense": {
+  "(0, 'A', 32)": 0.1021,
+  "(0, 'A', 128)": 0.0479,
+  "(0, 'B', 32)": 0.0651,
+  "(0, 'B', 128)": 0.0166,
+  "(1, 'A', 32)": 0.0683,
+  "(1, 'A', 128)": 0.0371,
+  "(1, 'B', 32)": 0.0575,
+  "(1, 'B', 128)": 0.0327,
+  "(2, 'A', 32)": 0.0866,
+  "(2, 'A', 128)": 0.0408,
+  "(2, 'B', 32)": 0.0923,
+  "(2, 'B', 128)": 0.0351
+ },
+ "medians": {
+  "(0, 'A', 32)": {
+   "compiler": 0.9685,
+   "dense_logit": 0.981,
+   "feat_probe": 0.9811,
+   "finetune": 0.9507,
+   "scratch": 0.8876,
+   "pixel": 0.7441,
+   "rand_dense": 0.7636,
+   "rand_probe": 0.8656,
+   "unrel_dense": 0.8593,
+   "unrel_probe": 0.876,
+   "best_method": "feat_probe",
+   "BEST": 0.9811
+  },
+  "(0, 'A', 128)": {
+   "compiler": 0.979,
+   "dense_logit": 0.9855,
+   "feat_probe": 0.9852,
+   "finetune": 0.9765,
+   "scratch": 0.9393,
+   "pixel": 0.8186,
+   "rand_dense": 0.8225,
+   "rand_probe": 0.9332,
+   "unrel_dense": 0.8981,
+   "unrel_probe": 0.9262,
+   "best_method": "dense_logit",
+   "BEST": 0.9855
+  },
+  "(0, 'B', 32)": {
+   "compiler": 0.7813,
+   "dense_logit": 0.8635,
+   "feat_probe": 0.8523,
+   "finetune": 0.8181,
+   "scratch": 0.8076,
+   "pixel": 0.6242,
+   "rand_dense": 0.6835,
+   "rand_probe": 0.7555,
+   "unrel_dense": 0.6707,
+   "unrel_probe": 0.7383,
+   "best_method": "dense_logit",
+   "BEST": 0.8635
+  },
+  "(0, 'B', 128)": {
+   "compiler": 0.8727,
+   "dense_logit": 0.9115,
+   "feat_probe": 0.9242,
+   "finetune": 0.906,
+   "scratch": 0.8689,
+   "pixel": 0.7174,
+   "rand_dense": 0.7343,
+   "rand_probe": 0.8531,
+   "unrel_dense": 0.7734,
+   "unrel_probe": 0.8295,
+   "best_method": "feat_probe",
+   "BEST": 0.9242
+  },
+  "(1, 'A', 32)": {
+   "compiler": 0.963,
+   "dense_logit": 0.9808,
+   "feat_probe": 0.9762,
+   "finetune": 0.9369,
+   "scratch": 0.9098,
+   "pixel": 0.7531,
+   "rand_dense": 0.806,
+   "rand_probe": 0.8563,
+   "unrel_dense": 0.8539,
+   "unrel_probe": 0.8896,
+   "best_method": "dense_logit",
+   "BEST": 0.9808
+  },
+  "(1, 'A', 128)": {
+   "compiler": 0.9844,
+   "dense_logit": 0.9841,
+   "feat_probe": 0.9835,
+   "finetune": 0.9725,
+   "scratch": 0.9519,
+   "pixel": 0.8341,
+   "rand_dense": 0.8782,
+   "rand_probe": 0.9296,
+   "unrel_dense": 0.9088,
+   "unrel_probe": 0.9427,
+   "best_method": "compiler",
+   "BEST": 0.9844
+  },
+  "(1, 'B', 32)": {
+   "compiler": 0.8351,
+   "dense_logit": 0.851,
+   "feat_probe": 0.8461,
+   "finetune": 0.8232,
+   "scratch": 0.771,
+   "pixel": 0.6624,
+   "rand_dense": 0.7501,
+   "rand_probe": 0.7614,
+   "unrel_dense": 0.7124,
+   "unrel_probe": 0.7634,
+   "best_method": "dense_logit",
+   "BEST": 0.851
+  },
+  "(1, 'B', 128)": {
+   "compiler": 0.8603,
+   "dense_logit": 0.9119,
+   "feat_probe": 0.9201,
+   "finetune": 0.8923,
+   "scratch": 0.8664,
+   "pixel": 0.7236,
+   "rand_dense": 0.7784,
+   "rand_probe": 0.8459,
+   "unrel_dense": 0.7799,
+   "unrel_probe": 0.8263,
+   "best_method": "feat_probe",
+   "BEST": 0.9201
+  },
+  "(2, 'A', 32)": {
+   "compiler": 0.9706,
+   "dense_logit": 0.9752,
+   "feat_probe": 0.9708,
+   "finetune": 0.9343,
+   "scratch": 0.8886,
+   "pixel": 0.7822,
+   "rand_dense": 0.7656,
+   "rand_probe": 0.845,
+   "unrel_dense": 0.8407,
+   "unrel_probe": 0.8672,
+   "best_method": "dense_logit",
+   "BEST": 0.9752
+  },
+  "(2, 'A', 128)": {
+   "compiler": 0.9795,
+   "dense_logit": 0.9871,
+   "feat_probe": 0.9826,
+   "finetune": 0.9699,
+   "scratch": 0.9407,
+   "pixel": 0.836,
+   "rand_dense": 0.8815,
+   "rand_probe": 0.9152,
+   "unrel_dense": 0.8733,
+   "unrel_probe": 0.9228,
+   "best_method": "dense_logit",
+   "BEST": 0.9871
+  },
+  "(2, 'B', 32)": {
+   "compiler": 0.9667,
+   "dense_logit": 0.9824,
+   "feat_probe": 0.9808,
+   "finetune": 0.9312,
+   "scratch": 0.8673,
+   "pixel": 0.6955,
+   "rand_dense": 0.7633,
+   "rand_probe": 0.8097,
+   "unrel_dense": 0.7466,
+   "unrel_probe": 0.8334,
+   "best_method": "dense_logit",
+   "BEST": 0.9824
+  },
+  "(2, 'B', 128)": {
+   "compiler": 0.9863,
+   "dense_logit": 0.988,
+   "feat_probe": 0.9864,
+   "finetune": 0.9778,
+   "scratch": 0.9508,
+   "pixel": 0.8185,
+   "rand_dense": 0.8498,
+   "rand_probe": 0.9246,
+   "unrel_dense": 0.8093,
+   "unrel_probe": 0.9321,
+   "best_method": "dense_logit",
+   "BEST": 0.988
+  }
+ },
+ "verdict": "PASS"
+}
