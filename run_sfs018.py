@@ -8,7 +8,7 @@ from sklearn.datasets import load_digits
 from sklearn.neural_network import MLPClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.decomposition import PCA
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.linear_model import LogisticRegression
@@ -41,7 +41,8 @@ def run(seed):
  # Mean and random-subspace baselines.
  for name,recon in [("donor_mean",mean)]:
   model=copy.deepcopy(donors[held]); assign(model,recon)
-  results.append(dict(seed=seed,heldout_digit=held,method=name,components=0,weight_nmse=float(np.mean((truth-recon)**2)/(np.var(truth)+1e-12)),accuracy=float(accuracy_score((yte==held).astype(int),model.predict(Xte)))))
+  truth_y=(yte==held).astype(int); pred=model.predict(Xte); prob=model.predict_proba(Xte)[:,1]
+  results.append(dict(seed=seed,heldout_digit=held,method=name,components=0,weight_nmse=float(np.mean((truth-recon)**2)/(np.var(truth)+1e-12)),accuracy=float(accuracy_score(truth_y,pred)),balanced_accuracy=float(balanced_accuracy_score(truth_y,pred)),roc_auc=float(roc_auc_score(truth_y,prob))))
  return results
 if __name__=="__main__":
  t=time.time(); rows=[]
@@ -52,6 +53,6 @@ if __name__=="__main__":
  summary={}
  for method in sorted(set(x["method"] for x in rows)):
   vals=[x["accuracy"] for x in rows if x["method"]==method]
-  summary[method]={"median_accuracy":float(np.median(vals)),"n":len(vals)}
+  summary[method]={"median_accuracy":float(np.median(vals)),"median_balanced_accuracy":float(np.median([x["balanced_accuracy"] for x in rows if x["method"]==method])),"median_roc_auc":float(np.median([x["roc_auc"] for x in rows if x["method"]==method])),"n":len(vals)}
  open("origin_results/sfs018_summary.json","w").write(json.dumps({"experiment":"SFS-018","seeds":30,"donor_tasks":10,"architecture":[64,48,24,1],"summary":summary,"seconds":time.time()-t},indent=2))
  print(json.dumps(summary,indent=2))
