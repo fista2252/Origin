@@ -18,7 +18,7 @@ def compose(A,ops,depth):
   z=[np.tanh(1.3*z+.25*q),z*q,np.maximum(z,q),np.abs(z-q)][i%4]
  return norm(z)
 def run(job):
- seed,depth=job
+    seed,depth=job
  r=np.random.default_rng(seed*31+depth); A=primitives(r)
  # Source library contains primitive mixtures and shallow compositions, never this held-out operator sequence.
  S=[]
