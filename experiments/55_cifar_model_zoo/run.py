@@ -1,0 +1,219 @@
+"""Exp 55: CIFAR-10 model zoo reuse vs scratch. See PROTOCOL.md."""
+import copy, csv, json, sys, time, warnings
+from pathlib import Path
+import numpy as np, torch
+from torch import nn
+from torch.nn import functional as F
+from sklearn.linear_model import LogisticRegressionCV
+from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import roc_auc_score
+
+warnings.filterwarnings("ignore")
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(next(HERE.parent.glob("09*"))))
+from compiler import candidates, solve, predict  # noqa: E402
+
+DATA = Path("C:/Users/PC/AppData/Local/Temp/origin_survey/data/cifar10")
+DEV = "cuda"
+SEEDS = [int(a) for a in sys.argv[1:]] or [0, 1, 2]
+ANIMAL, MAMMAL4 = {2, 3, 4, 5, 6, 7}, {3, 4, 5, 7}
+SUPER = [ANIMAL, MAMMAL4, {0, 8}, {2, 6}]
+torch.backends.cudnn.benchmark = True
+
+
+def load(split):
+    d = np.load(DATA / f"{split}.npz")
+    return d["x"], d["y"]
+
+
+xtr, ytr = load("train"); xte, yte = load("test")
+mean = xtr.reshape(-1, 3).mean(0) / 255; std = xtr.reshape(-1, 3).std(0) / 255
+
+
+def to_gpu(x):
+    t = torch.tensor(x, device=DEV).permute(0, 3, 1, 2).float() / 255
+    return (t - torch.tensor(mean, device=DEV).view(1, 3, 1, 1).float()) / torch.tensor(std, device=DEV).view(1, 3, 1, 1).float()
+
+
+XTR, XTE = to_gpu(xtr), to_gpu(xte)
+
+
+class BN(nn.BatchNorm2d):
+    """Same BatchNorm math; cuDNN BN kernels are ~10x slower than native ones on this GPU/driver."""
+    def forward(self, x):
+        with torch.backends.cudnn.flags(enabled=False):
+            return super().forward(x)
+
+
+class Net(nn.Module):
+    def __init__(self, out):
+        super().__init__()
+        layers, c = [], 3
+        for o in (32, 64, 128):
+            layers += [nn.Conv2d(c, o, 3, padding=1), BN(o), nn.ReLU(), nn.MaxPool2d(2)]; c = o
+        self.body = nn.Sequential(*layers, nn.AdaptiveAvgPool2d(1), nn.Flatten())
+        self.head = nn.Linear(128, out)
+
+    def forward(self, x):
+        return self.head(self.body(x))
+
+
+def flip(x):
+    m = torch.rand(len(x), device=DEV) < 0.5
+    return torch.where(m.view(-1, 1, 1, 1), x.flip(3), x)
+
+
+def train_donor(x, y, out, seed, epochs=6):
+    torch.manual_seed(seed)
+    net = Net(out).to(DEV); opt = torch.optim.Adam(net.parameters(), 2e-3)
+    yt = torch.tensor(y, device=DEV)
+    for _ in range(epochs):
+        for b in torch.randperm(len(x), device=DEV).split(256):
+            lo = net(flip(x[b]))
+            loss = F.cross_entropy(lo, yt[b]) if out > 1 else F.binary_cross_entropy_with_logits(lo[:, 0], yt[b].float())
+            opt.zero_grad(); loss.backward(); opt.step()
+    return net.eval()
+
+
+@torch.no_grad()
+def respond(bank, x):
+    logits, feats = [], []
+    for net in bank:
+        outs_l, outs_f = [], []
+        for b in x.split(2048):
+            f = net.body(b); outs_f.append(f); outs_l.append(net.head(f))
+        logits.append(torch.cat(outs_l).clamp(-12, 12)); feats.append(torch.cat(outs_f))
+    return torch.cat(logits, 1).cpu().numpy(), torch.cat(feats, 1).cpu().numpy()
+
+
+def donor_tasks(seen, rng):
+    tasks = [("ovr", {c}) for c in seen]
+    for k, s in enumerate(SUPER):
+        s2 = s & set(seen)
+        tasks.append(("super", s2) if 0 < len(s2) < len(seen) else ("ovr", {seen[k % 8]}))
+    tasks += [("multi", list(rng.choice(seen, 4, replace=False))) for _ in range(4)]
+    return tasks
+
+
+def build_bank(tasks, x, y, seed, kind):
+    bank, meta = [], []
+    for i, (t, cls) in enumerate(tasks):
+        if t == "multi":
+            m = np.isin(y, cls); xs = x[torch.tensor(np.where(m)[0], device=DEV)]
+            lab = np.searchsorted(np.sort(cls), y[m]); out = 4
+        else:
+            xs, lab, out = x, np.isin(y, list(cls)).astype(np.int64), 1
+        if kind == "random":
+            torch.manual_seed(seed * 100 + i); net = Net(out).to(DEV).eval()
+        else:
+            net = train_donor(xs, lab, out, seed * 100 + i)
+        bank.append(net); meta.append((t, sorted(int(c) for c in cls)))
+    return bank, meta
+
+
+def logcv(x, y, seed):
+    m = make_pipeline(StandardScaler(), LogisticRegressionCV(alphas=np.logspace(-3, 3, 7), cv=StratifiedKFold(4, shuffle=True, random_state=seed),
+                                                            scoring="roc_auc", max_iter=300))
+    return m.fit(x, y)
+
+
+def train_support(net, xs, ys, steps, lr, head_lr=None, wd=0.0, seed=0):
+    torch.manual_seed(seed)
+    groups = [{"params": net.body.parameters(), "lr": lr}, {"params": net.head.parameters(), "lr": head_lr or lr}]
+    opt = torch.optim.Adam(groups, weight_decay=wd); yt = torch.tensor(ys, device=DEV).float()
+    net.train()
+    for _ in range(steps):
+        loss = F.binary_cross_entropy_with_logits(net(flip(xs))[:, 0], yt)
+        opt.zero_grad(); loss.backward(); opt.step()
+    net.eval()
+    with torch.no_grad():
+        return net
+
+
+@torch.no_grad()
+def score(net, x):
+    return torch.cat([net(b)[:, 0] for b in x.split(4096)]).cpu().numpy()
+
+
+def target_tasks(seen, held, rng):
+    A = []
+    while len(A) < 6:
+        k1, k2 = rng.integers(1, 3, 2); c = rng.choice(seen, k1 + k2, replace=False)
+        t = (sorted(c[:k1].tolist()), sorted(c[k1:].tolist()))
+        if t not in A and t[::-1] not in A: A.append(t)
+    B = [([int(h)], [int(c)]) for h in held for c in rng.choice(seen, 2, replace=False)] + [([int(held[0])], [int(held[1])])]
+    return [("A", t) for t in A] + [("B", t) for t in B]
+
+
+def main():
+    rows, diag = [], {}
+    out = HERE / "results.csv"
+    for seed in SEEDS:
+        t0 = time.time(); rng = np.random.default_rng(seed)
+        held = sorted(rng.choice(10, 2, replace=False).tolist()); seen = [c for c in range(10) if c not in held]
+        order = rng.permutation(50000); dpool, tpool = order[:30000], order[30000:]
+        dpool = dpool[np.isin(ytr[dpool], seen)]
+        xd, yd = XTR[torch.tensor(dpool, device=DEV)], ytr[dpool]
+        perm = torch.tensor(rng.permutation(1024), device=DEV)
+        xd_perm = xd.flatten(2)[:, :, perm].view_as(xd)
+        tasks = donor_tasks(seen, rng)
+        banks = {"trained": build_bank(tasks, xd, yd, seed, "trained"),
+                 "random": build_bank(tasks, xd, yd, seed, "random"),
+                 "unrel": build_bank(tasks, xd_perm, yd, seed, "trained")}
+        print(f"seed {seed} held {held} banks {time.time()-t0:.0f}s", flush=True)
+        # donor diagnostics: own-task AUC on test split (seen classes)
+        mte = np.isin(yte, seen); xs_te = XTE[torch.tensor(np.where(mte)[0], device=DEV)]
+        dg = {}
+        for name, (bank, meta) in banks.items():
+            aucs = []
+            for net, (t, cls) in zip(bank, meta):
+                if t == "multi": continue
+                aucs.append(roc_auc_score(np.isin(yte[mte], cls), score(net, xs_te if name != "unrel" else xs_te.flatten(2)[:, :, perm].view_as(xs_te))))
+            dg[name] = float(np.median(aucs))
+        diag[seed] = {"held": held, "donors": banks["trained"][1], "own_task_test_auc_median": dg, "bank_time_s": time.time() - t0}
+        print(seed, dg, flush=True)
+        resp = {k: (respond(b[0], XTR), respond(b[0], XTE)) for k, b in banks.items()}
+        specs = candidates(resp["trained"][0][0].shape[1])
+        trng = np.random.default_rng(1000 + seed)
+        for fam, (pos, neg) in target_tasks(seen, held, trng):
+            q = np.where(np.isin(yte, pos + neg))[0]; yq = np.isin(yte[q], pos).astype(int)
+            for n in (32, 128):
+                for draw in range(2):
+                    ep_seed = seed * 10000 + len(rows)
+                    srng = np.random.default_rng(ep_seed)
+                    s = np.concatenate([srng.choice(tpool[np.isin(ytr[tpool], side)], n // 2, replace=False) for side in (pos, neg)])
+                    ys = np.isin(ytr[s], pos).astype(int)
+                    res = {}
+                    Ltr, Ftr = resp["trained"][0]; Lte, Fte = resp["trained"][1]
+                    sol = solve(Ltr[s], ys.astype(float), specs); res["compiler"] = predict(Lte[q], sol)
+                    res["dense_logit"] = logcv(Ltr[s], ys, ep_seed).decision_function(Lte[q])
+                    res["feat_probe"] = logcv(Ftr[s], ys, ep_seed).decision_function(Fte[q])
+                    for k, lab in (("random", "rand"), ("unrel", "unrel")):
+                        (L1, F1), (L2, F2) = resp[k]
+                        res[f"{lab}_dense"] = logcv(L1[s], ys, ep_seed).decision_function(L2[q])
+                        res[f"{lab}_probe"] = logcv(F1[s], ys, ep_seed).decision_function(F2[q])
+                    sup_auc = np.abs(np.array([roc_auc_score(ys, Ltr[s][:, j]) if Ltr[s][:, j].std() > 0 else 0.5 for j in range(Ltr.shape[1])]) - 0.5)
+                    col = int(sup_auc.argmax()); widths = [1 if t != "multi" else 4 for t, _ in banks["trained"][1]]
+                    donor = int(np.searchsorted(np.cumsum(widths), col, side="right"))
+                    xs_t, xq_t = XTR[torch.tensor(s, device=DEV)], XTE[torch.tensor(q, device=DEV)]
+                    net = copy.deepcopy(banks["trained"][0][donor]); net.head = nn.Linear(128, 1).to(DEV)
+                    res["finetune"] = score(train_support(net, xs_t, ys, 60, 5e-4, 5e-3, seed=ep_seed), xq_t)
+                    torch.manual_seed(ep_seed)
+                    res["scratch"] = score(train_support(Net(1).to(DEV), xs_t, ys, 150, 2e-3, wd=5e-4, seed=ep_seed), xq_t)
+                    px = xtr[s].reshape(n, -1).astype(np.float32) / 255; pq = xte[q].reshape(len(q), -1).astype(np.float32) / 255
+                    res["pixel"] = logcv(px, ys, ep_seed).decision_function(pq)
+                    for m, p in res.items():
+                        rows.append(dict(seed=seed, family=fam, pos="+".join(map(str, pos)), neg="+".join(map(str, neg)), n=n, draw=draw,
+                                         method=m, auc=float(roc_auc_score(yq, p)),
+                                         extra=(str(list(sol[0])) if m == "compiler" else str(donor) if m == "finetune" else "")))
+            print(f"  seed {seed} {fam} {pos} vs {neg} done {time.time()-t0:.0f}s", flush=True)
+        with open(out, "w", newline="") as fh:
+            w = csv.DictWriter(fh, rows[0].keys()); w.writeheader(); w.writerows(rows)
+        (HERE / "donor_diagnostics.json").write_text(json.dumps(diag, indent=1))
+        print(f"seed {seed} total {time.time()-t0:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
