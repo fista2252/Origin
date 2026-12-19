@@ -1,27 +1,34 @@
 {
   "schema_version": 1,
-  "description": "SFS-019 blind independent-primitive transfer, SFS-020 held-out operator composition, and SFS-021 neural weight functional transfer. Each experiment is isolated on its own research branch; results are published together.",
+  "description": "Corrected SFS-021 donor-only meta-prediction rerun plus SFS-022 disjoint-family transfer, SFS-023 broad random held-out compositions, and SFS-025 source-basis ablation.",
   "batches": [
     {
-      "id": "sfs-019",
-      "branch": "research/sfs-019-blind-primitive-transfer",
-      "script": "run_sfs019.py",
+      "id": "sfs-021-corrected",
+      "branch": "research/sfs-021-corrected-meta-prediction",
+      "script": "run_sfs021_corrected.py",
       "output_dir": "origin_results",
-      "notes": "32 seeds x 3 target frequency-shift levels; 180 independently sampled source functions per seed; 36 target observations."
+      "notes": "24 seeds; 7 donor MLPs; predict held-out task weights from 24 support labels using donor-only meta-regression; held-out weights excluded from prediction."
     },
     {
-      "id": "sfs-020",
-      "branch": "research/sfs-020-heldout-operator-composition",
-      "script": "run_sfs020.py",
+      "id": "sfs-022",
+      "branch": "research/sfs-022-independent-function-families",
+      "script": "run_sfs022.py",
       "output_dir": "origin_results",
-      "notes": "32 seeds x depths 2-5; source contains only primitives, mixtures, and single-step operators; target sequences held out."
+      "notes": "32 seeds; source sine/tanh/Gaussian/absolute families; target cubic/rational/sawtooth/chirp families; 36 target observations."
     },
     {
-      "id": "sfs-021",
-      "branch": "research/sfs-021-neural-weight-functional-transfer",
-      "script": "run_sfs021.py",
+      "id": "sfs-023",
+      "branch": "research/sfs-023-random-heldout-compositions",
+      "script": "run_sfs023.py",
       "output_dir": "origin_results",
-      "notes": "24 seeds x 8 same-architecture MLP donors; held-out weight reconstruction evaluated by function error."
+      "notes": "32 seeds x 8 random sequences x depths 2-5; compare source-derived PCA basis with RBF; shared primitives, varied held-out sequences."
+    },
+    {
+      "id": "sfs-025",
+      "branch": "research/sfs-025-source-basis-ablation",
+      "script": "run_sfs025.py",
+      "output_dir": "origin_results",
+      "notes": "48 seeds; compare learned PCA basis, random orthogonal basis, coordinate-shuffled PCA, and RBF baseline."
     }
   ],
   "execution_policy": {
