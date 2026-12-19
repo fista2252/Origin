@@ -54,5 +54,5 @@ if __name__=="__main__":
  for method in sorted(set(x["method"] for x in rows)):
   vals=[x["accuracy"] for x in rows if x["method"]==method]
   summary[method]={"median_accuracy":float(np.median(vals)),"median_balanced_accuracy":float(np.median([x["balanced_accuracy"] for x in rows if x["method"]==method])),"median_roc_auc":float(np.median([x["roc_auc"] for x in rows if x["method"]==method])),"n":len(vals)}
- open("origin_results/sfs018_summary.json","w").write(json.dumps({"experiment":"SFS-018","seeds":30,"donor_tasks":10,"architecture":[64,48,24,1],"summary":summary,"seconds":time.time()-t},indent=2))
+ open("origin_results/sfs018_summary.json","w").write(json.dumps({"experiment":"SFS-018","seeds":30,"donor_tasks":10,"architecture":[64,48,24,2],"summary":summary,"seconds":time.time()-t},indent=2))
  print(json.dumps(summary,indent=2))
