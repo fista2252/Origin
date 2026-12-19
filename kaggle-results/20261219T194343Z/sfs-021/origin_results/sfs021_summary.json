@@ -1,0 +1,30 @@
+{
+  "experiment": "SFS-021",
+  "seeds": 24,
+  "donor_tasks_per_seed": 8,
+  "architecture": [
+    1,
+    32,
+    16,
+    1
+  ],
+  "shared_initialization_seed": 777,
+  "summary": {
+    "donor_mean_weights": {
+      "median_function_nmse": 2.5018478375328823,
+      "n": 24,
+      "median_weight_nmse": 0.7893332293615523
+    },
+    "donor_output_ensemble": {
+      "median_function_nmse": 1.069365966465982,
+      "n": 24
+    },
+    "pca_weight_reconstruction": {
+      "median_function_nmse": 2.04570345554885,
+      "n": 96,
+      "median_weight_nmse": 0.3895158720355313
+    }
+  },
+  "seconds": 50.71,
+  "claim_limit": "same-architecture synthetic MLP pilot only; no arbitrary cross-architecture weight synthesis claim"
+}

@@ -1,0 +1,40 @@
+{
+  "experiment": "SFS-020",
+  "seeds": 32,
+  "depths": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "source_operator_sequences": "single-step only",
+  "target_operator_sequences": "ordered multi-step sequences excluded from source",
+  "median_nmse_by_depth": {
+    "2": {
+      "pca_source_basis": 0.0157715086256896,
+      "rbf_kernel_ridge": 0.23948947835633777,
+      "polynomial_ridge_deg5": 0.3331343134444389,
+      "pca_seed_wins_vs_rbf": 31
+    },
+    "3": {
+      "pca_source_basis": 0.020497629957106182,
+      "rbf_kernel_ridge": 0.28090199779856095,
+      "polynomial_ridge_deg5": 0.3834186175260892,
+      "pca_seed_wins_vs_rbf": 30
+    },
+    "4": {
+      "pca_source_basis": 0.07920437420946236,
+      "rbf_kernel_ridge": 0.4232508915179692,
+      "polynomial_ridge_deg5": 0.543627562770341,
+      "pca_seed_wins_vs_rbf": 32
+    },
+    "5": {
+      "pca_source_basis": 0.06628193328303988,
+      "rbf_kernel_ridge": 0.24984570163565273,
+      "polynomial_ridge_deg5": 0.3754475444499885,
+      "pca_seed_wins_vs_rbf": 31
+    }
+  },
+  "seconds": 3.92,
+  "claim_limit": "synthetic compositional generalisation only; not primitive discovery or neural weight generation"
+}
