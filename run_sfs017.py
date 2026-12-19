@@ -9,14 +9,14 @@ from sklearn.kernel_ridge import KernelRidge
 G=np.linspace(-1,1,201); E=np.linspace(-1,1,501)
 def norm(y): return (y-y.mean())/(y.std()+1e-9)
 def primitives(r):
- a=r.uniform(1,5); b=r.uniform(-.8,.8); p=r.uniform(-3,3)
- return [norm(np.sin(a*np.pi*G+p)),norm(np.cos(a*np.pi*G+p)),norm(np.tanh(a*(G-b))),norm(np.maximum(0,G-b)),norm(np.exp(-a*(G-b)**2)),norm(np.abs(G-b))]
+    a=r.uniform(1,5); b=r.uniform(-.8,.8); p=r.uniform(-3,3)
+    return [norm(np.sin(a*np.pi*G+p)),norm(np.cos(a*np.pi*G+p)),norm(np.tanh(a*(G-b))),norm(np.maximum(0,G-b)),norm(np.exp(-a*(G-b)**2)),norm(np.abs(G-b))]
 def compose(A,ops,depth):
- z=A[ops[0]].copy()
- for i in range(depth):
-  q=A[ops[(i+1)%len(ops)]]
-  z=[np.tanh(1.3*z+.25*q),z*q,np.maximum(z,q),np.abs(z-q)][i%4]
- return norm(z)
+    z=A[ops[0]].copy()
+    for i in range(depth):
+        q=A[ops[(i+1)%len(ops)]]
+        z=[np.tanh(1.3*z+.25*q),z*q,np.maximum(z,q),np.abs(z-q)][i%4]
+    return norm(z)
 def run(job):
     seed,depth=job
     r=np.random.default_rng(seed*31+depth); A=primitives(r)
@@ -34,11 +34,11 @@ def run(job):
     yy=np.interp(E,G,target); den=np.var(yy)+1e-12
     return [dict(seed=seed,depth=depth,method="pca",nmse=float(np.mean((yy-p)**2)/den)),dict(seed=seed,depth=depth,method="rbf",nmse=float(np.mean((yy-kr)**2)/den))]
 if __name__=="__main__":
- t=time.time(); jobs=[(s,d) for s in range(32) for d in (1,2,3,4,5)]
- with concurrent.futures.ProcessPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex: groups=list(ex.map(run,jobs))
- rows=[x for g in groups for x in g]; os.makedirs("origin_results",exist_ok=True)
- with open("origin_results/sfs017.csv","w",newline="") as f:
-  w=csv.DictWriter(f,fieldnames=rows[0]); w.writeheader(); w.writerows(rows)
- summary={str(d):{m:float(np.median([x["nmse"] for x in rows if x["depth"]==d and x["method"]==m])) for m in ("pca","rbf")} for d in (1,2,3,4,5)}
- open("origin_results/sfs017_summary.json","w").write(json.dumps({"experiment":"SFS-017","seeds":32,"depths":[1,2,3,4,5],"median_nmse_by_depth":summary,"seconds":time.time()-t},indent=2))
- print(json.dumps(summary,indent=2))
+    t=time.time(); jobs=[(s,d) for s in range(32) for d in (1,2,3,4,5)]
+    with concurrent.futures.ProcessPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex: groups=list(ex.map(run,jobs))
+    rows=[x for g in groups for x in g]; os.makedirs("origin_results",exist_ok=True)
+    with open("origin_results/sfs017.csv","w",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=rows[0]); w.writeheader(); w.writerows(rows)
+    summary={str(d):{m:float(np.median([x["nmse"] for x in rows if x["depth"]==d and x["method"]==m])) for m in ("pca","rbf")} for d in (1,2,3,4,5)}
+    open("origin_results/sfs017_summary.json","w").write(json.dumps({"experiment":"SFS-017","seeds":32,"depths":[1,2,3,4,5],"median_nmse_by_depth":summary,"seconds":time.time()-t},indent=2))
+    print(json.dumps(summary,indent=2))
