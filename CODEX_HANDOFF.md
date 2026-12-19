@@ -36,3 +36,8 @@ A fresh runtime check on 19 Dec used Python 3.13.5 on a CPU container with 3 CPU
 - Distinguish weight-only synthesis, adaptation, pruning, distillation and support-labelled composition in every report.
 - Use public data only; no paid compute, external spending, secrets, private samples or unsafe checkpoint deserialization. Keep memory headroom and avoid oversubscription.
 - The repository owner decides merges. Never auto-approve or merge a PR.
+
+
+## Atom/H2 cross-family controls (19 Dec 2026)
+
+New branch-local result: `research/sfs-014-source-relevance-control`. This is a 16-seed source/target-family transfer test. See `REPORT.md`, `results.csv` and `run_crossfamily.py`. The results are synthetic function-space transfer only, not blind atom discovery or neural-network weight construction. Do not merge or promote without independent review.
