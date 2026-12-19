@@ -69,6 +69,7 @@ def main():
         if not script.is_file():
             record.update(status="script_missing", log="Missing entrypoint: "+str(script))
             meta["batches"].append(record); continue
+        source_commit = run(["git","rev-parse","HEAD"],cwd=workdir).stdout.strip()
         env = os.environ.copy()
         env.update({"OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1",
                     "TOKENIZERS_PARALLELISM":"false"})
@@ -76,15 +77,18 @@ def main():
         result = run([sys.executable,script],cwd=workdir,env=env,check=False)
         (run_dir/(item["id"]+".log")).write_text(result.stdout,encoding="utf-8")
         produced=[]
-        for path in workdir.rglob("*"):
-            if path.is_file() and path.suffix.lower() in {".csv",".json",".txt"}:
-                if ".git" in path.parts: continue
-                rel=path.relative_to(workdir); dest=run_dir/item["id"]/rel
-                dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(path,dest)
-                produced.append(str(rel))
-        record.update(status="completed" if result.returncode==0 else "failed",
-            return_code=result.returncode,seconds=round(time.time()-t0,2),
-            produced_files=produced,log_file=item["id"]+".log",log_tail=result.stdout[-5000:])
+        # Only collect files explicitly placed in the experiment output directory.
+        output_root = workdir / item.get("output_dir", "origin_results")
+        if output_root.is_dir():
+            for path in output_root.rglob("*"):
+                if path.is_file() and path.suffix.lower() in {".csv",".json",".txt",".md",".yaml",".yml"}:
+                    rel=path.relative_to(workdir); dest=run_dir/item["id"]/rel
+                    dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(path,dest)
+                    produced.append(str(rel))
+        record.update(status="completed" if result.returncode==0 and produced else "failed_or_no_outputs",
+            return_code=result.returncode,source_commit=source_commit,
+            seconds=round(time.time()-t0,2),produced_files=produced,
+            log_file=item["id"]+".log",log_tail=result.stdout[-5000:])
         meta["batches"].append(record)
         print(result.stdout[-6000:],flush=True)
         print("=== END",item["id"],record["status"],"===",flush=True)
