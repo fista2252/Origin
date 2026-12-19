@@ -1,0 +1,31 @@
+{
+  "experiment": "SFS-023",
+  "seeds": 32,
+  "sequences_per_depth_per_seed": 8,
+  "depths": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "summary_median_nmse": {
+    "2": {
+      "pca_source_basis": 0.02579388506846611,
+      "rbf": 0.24934984792919274
+    },
+    "3": {
+      "pca_source_basis": 0.04663905760019889,
+      "rbf": 0.2769613935517291
+    },
+    "4": {
+      "pca_source_basis": 0.0530179783371572,
+      "rbf": 0.27650432332197017
+    },
+    "5": {
+      "pca_source_basis": 0.06197951123566084,
+      "rbf": 0.26114586976047194
+    }
+  },
+  "seconds": 9.44,
+  "claim_limit": "synthetic random-composition test; operator primitives remain shared"
+}

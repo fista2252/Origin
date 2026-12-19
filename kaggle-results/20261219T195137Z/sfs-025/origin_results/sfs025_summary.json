@@ -1,0 +1,12 @@
+{
+  "experiment": "SFS-025",
+  "seeds": 48,
+  "summary_median_nmse": {
+    "coordinate_shuffled_pca": 1.4019502921976756,
+    "learned_pca": 0.00045461524129312243,
+    "random_orthogonal": 1.3483819184101722,
+    "rbf": 0.009340268004401521
+  },
+  "seconds": 1.76,
+  "claim_limit": "tests whether learned source basis beats random/shuffled bases on this synthetic task"
+}
