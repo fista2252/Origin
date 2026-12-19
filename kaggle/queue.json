@@ -1,23 +1,39 @@
 {
   "schema_version": 1,
-  "description": "Initial ORIGIN SFS reproducibility batch: SFS-005 through SFS-014",
+  "description": "ORIGIN large research batch: automatic primitive discovery, transfer distance, unseen composition depth, and neural weight subspace reconstruction.",
   "batches": [
     {
-      "id": "sfs-005-to-012",
-      "branch": "research/sfs-005-blind-mixture-recovery",
-      "script": "run_experiments.py",
-      "notes": "SFS-005 through SFS-012; 64 seeded trials; 8 internal workers."
+      "id": "sfs-015",
+      "branch": "research/sfs-015-automatic-dictionary-discovery",
+      "script": "run_sfs015.py",
+      "output_dir": "origin_results",
+      "notes": "30 seeds; 120 source functions per seed; PCA, dictionary learning, NMF, random basis, polynomial and RBF."
     },
     {
-      "id": "sfs-013-to-014",
-      "branch": "research/sfs-013-disjoint-function-family",
-      "script": "run_crossfamily.py",
-      "notes": "SFS-013 and SFS-014; 32 seeded trials; 8 internal workers."
+      "id": "sfs-016",
+      "branch": "research/sfs-016-source-target-distance",
+      "script": "run_sfs016.py",
+      "output_dir": "origin_results",
+      "notes": "32 seeds x 5 family-overlap levels x 3 source-library sizes; 480 conditions."
+    },
+    {
+      "id": "sfs-017",
+      "branch": "research/sfs-017-unseen-composition-depth",
+      "script": "run_sfs017.py",
+      "output_dir": "origin_results",
+      "notes": "32 seeds x 5 composition depths; held-out compositions and RBF baseline."
+    },
+    {
+      "id": "sfs-018",
+      "branch": "research/sfs-018-neural-weight-subspace",
+      "script": "run_sfs018.py",
+      "output_dir": "origin_results",
+      "notes": "30 seeds; ten aligned one-vs-rest digit MLP donors; held-out donor weight reconstruction; CPU baseline."
     }
   ],
   "execution_policy": {
     "batch_concurrency": 1,
-    "reason": "Each batch already parallelizes its trials; sequential batches avoid multiplying worker pools and exhausting Kaggle RAM.",
+    "reason": "Avoid multiplying memory-heavy model-fitting workers; each experiment controls its own concurrency.",
     "main_branch_write": false,
     "results_branch_prefix": "results/kaggle-"
   }
