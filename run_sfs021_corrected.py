@@ -20,7 +20,9 @@ def task(seed,x):
    ts.append([np.sin(a*np.pi*q+p),np.tanh(a*(q-b)),np.exp(-a*(q-b)**2),np.abs(q-b)][k])
   y=sum(a*b for a,b in zip(w,ts))
   return np.tanh(.9*y+.3*ts[0]*ts[1]) if nl else y
- y=f(x); return (y-y.mean())/(y.std()+1e-8)
+ # Fix normalization from the common training grid so support and evaluation targets share units.
+ yref=f(X); mu,sd=yref.mean(),yref.std()+1e-8
+ return (f(x)-mu)/sd
 def flat(m): return np.concatenate([a.ravel() for a in m.coefs_]+[a.ravel() for a in m.intercepts_])
 def assign(m,v):
  p=0
