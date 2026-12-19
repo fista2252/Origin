@@ -164,3 +164,5 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 | SFS-GRAMMAR-STRESS-64 | parallel-substrate-audit-2026-12-18 | 64 concurrent CPU trials: 3 grammar-conditioned discoverers × 8 synthetic functions × 2 seeds, plus 16 MLP references. Shared scorecard rules added. | MDL passed strict test+extrapolation gates on polynomial and cubic-cross; behavioural passed cubic-cross. Most other methods/tasks failed extrapolation or were partial. Full per-seed CSV and reproduction script committed. | PART (exploratory grammar-conditioned; not blind discovery) |
 
 | SFS-006 | research/sfs-006-max-operator-generalisation | Max-operator generalisation; 8 paired seeds; PCA vs random basis, polynomial ridge and RBF | Median PCA NMSE 0.80179; 7/8 vs random, 4/8 vs polynomial, 2/8 vs RBF | PART — same latent source/target family; PCA only, not blind atom discovery. |
+
+| SFS-006 | research/sfs-006-max-operator-generalisation | Max-operator generalisation; 8 seeds; PCA vs random, polynomial and RBF | Median PCA NMSE 0.80179; 7/8 vs random, 4/8 polynomial, 2/8 RBF | PART — shared latent source/target family; no blind atom discovery. |
