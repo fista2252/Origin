@@ -145,6 +145,11 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 | 55 | Real CNN zoo on CIFAR-10 (16 donors, 2 held-out classes) | **POS** | The frozen zoo beats a scratch CNN and pixel logistic at 32 and 128 labels: 6/6 in-library cells and 6/6 cells with novel held-out classes. Controls pass 12/12. Dense logistic over all donor logits is the best combiner (8/12 cells); sparse compiler 1/12; fine-tuning 0/12. Margin over scratch: +0.06–0.10 AUC at n=32, +0.02–0.05 at n=128. Caveats: scratch and fine-tune are untuned; the unrelated control is weak; only 5 novel tasks per seed. Data is CIFAR-10 from the Hugging Face `uoft-cs/cifar10` mirror. Running cuDNN BatchNorm with cuDNN off gives a 8–10× speedup on a GTX 1660 Ti. |
 
 
+## Added 19 Dec 2026 — Atom/H2 exploratory CPU runs
+
+
+| SFS-003 | research/sfs-003-nonlinear-composition-stress | Nonlinear held-out composition stress test | See branch report | PART / exploratory; no automatic neural-network construction or weight synthesis shown. |
+
 ## Added 19 Dec 2026 — cross-family transfer and runtime check
 
 | ID | Branch | What was tested | Result | Status |
