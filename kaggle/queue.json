@@ -1,25 +1,32 @@
 {
   "schema_version": 1,
-  "description": "Rerun repaired SFS-016 and SFS-017 only; SFS-015 and completed SFS-018 are preserved in prior result branches.",
+  "description": "SFS-019 blind independent-primitive transfer, SFS-020 held-out operator composition, and SFS-021 neural weight functional transfer. Each experiment is isolated on its own research branch; results are published together.",
   "batches": [
     {
-      "id": "sfs-016",
-      "branch": "research/sfs-016-source-target-distance",
-      "script": "run_sfs016.py",
+      "id": "sfs-019",
+      "branch": "research/sfs-019-blind-primitive-transfer",
+      "script": "run_sfs019.py",
       "output_dir": "origin_results",
-      "notes": "32 seeds x 5 family-overlap levels x 3 source-library sizes; 480 conditions."
+      "notes": "32 seeds x 3 target frequency-shift levels; 180 independently sampled source functions per seed; 36 target observations."
     },
     {
-      "id": "sfs-017",
-      "branch": "research/sfs-017-unseen-composition-depth",
-      "script": "run_sfs017.py",
+      "id": "sfs-020",
+      "branch": "research/sfs-020-heldout-operator-composition",
+      "script": "run_sfs020.py",
       "output_dir": "origin_results",
-      "notes": "32 seeds x 5 composition depths; held-out compositions and RBF baseline."
+      "notes": "32 seeds x depths 2-5; source contains only primitives, mixtures, and single-step operators; target sequences held out."
+    },
+    {
+      "id": "sfs-021",
+      "branch": "research/sfs-021-neural-weight-functional-transfer",
+      "script": "run_sfs021.py",
+      "output_dir": "origin_results",
+      "notes": "24 seeds x 8 same-architecture MLP donors; held-out weight reconstruction evaluated by function error."
     }
   ],
   "execution_policy": {
     "batch_concurrency": 1,
-    "reason": "Avoid multiplying memory-heavy model-fitting workers; each experiment controls its own concurrency.",
+    "reason": "Run independent experiment batches sequentially to keep Kaggle memory predictable; scripts preserve deterministic seeds and report per-experiment outputs.",
     "main_branch_write": false,
     "results_branch_prefix": "results/kaggle-"
   }
