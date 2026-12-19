@@ -162,3 +162,5 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 
 
 | SFS-GRAMMAR-STRESS-64 | parallel-substrate-audit-2026-12-18 | 64 concurrent CPU trials: 3 grammar-conditioned discoverers × 8 synthetic functions × 2 seeds, plus 16 MLP references. Shared scorecard rules added. | MDL passed strict test+extrapolation gates on polynomial and cubic-cross; behavioural passed cubic-cross. Most other methods/tasks failed extrapolation or were partial. Full per-seed CSV and reproduction script committed. | PART (exploratory grammar-conditioned; not blind discovery) |
+
+| SFS-013 | research/sfs-013-disjoint-function-family | Disjoint source/target primitive families; 16 paired seeds; PCA against unrelated/random basis and standard regressors | Median PCA NMSE 0.30648; polynomial 0.15367; RBF 0.13554; random basis 1.24631. | PART — synthetic function-space transfer only; no neural-network construction. |
