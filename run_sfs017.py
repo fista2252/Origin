@@ -17,7 +17,7 @@ def compose(A,ops,depth):
   q=A[ops[(i+1)%len(ops)]]
   z=[np.tanh(1.3*z+.25*q),z*q,np.maximum(z,q),np.abs(z-q)][i%4]
  return norm(z)
-def run(seed,depth):
+def run(job):\n seed,depth=job
  r=np.random.default_rng(seed*31+depth); A=primitives(r)
  # Source library contains primitive mixtures and shallow compositions, never this held-out operator sequence.
  S=[]
@@ -34,7 +34,7 @@ def run(seed,depth):
  return [dict(seed=seed,depth=depth,method="pca",nmse=float(np.mean((yy-p)**2)/den)),dict(seed=seed,depth=depth,method="rbf",nmse=float(np.mean((yy-kr)**2)/den))]
 if __name__=="__main__":
  t=time.time(); jobs=[(s,d) for s in range(32) for d in (1,2,3,4,5)]
- with concurrent.futures.ProcessPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex: groups=list(ex.map(lambda q:run(*q),jobs))
+ with concurrent.futures.ProcessPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex: groups=list(ex.map(run,jobs))
  rows=[x for g in groups for x in g]; os.makedirs("origin_results",exist_ok=True)
  with open("origin_results/sfs017.csv","w",newline="") as f:
   w=csv.DictWriter(f,fieldnames=rows[0]); w.writeheader(); w.writerows(rows)
