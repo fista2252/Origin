@@ -19,15 +19,15 @@ def mix(r,families):
  A=np.array([atom(r,int(k)) for k in families]); c=r.normal(size=len(A)); return norm(c@A)
 def one(job):
     seed,overlap,nsource=job
- r=np.random.default_rng(seed*100+overlap*7+nsource); source_fams=np.arange(4); target_fams=np.concatenate([np.arange(overlap),np.arange(4,8)[:4-overlap]])
- S=np.array([mix(r,source_fams) for _ in range(nsource)])
- y=mix(r,target_fams); ix=np.sort(r.choice(len(G),28,False)); ys=y[ix]+r.normal(0,.02,len(ix))
- B=PCA(n_components=10).fit(S).components_; bs=np.array([np.interp(G[ix],G,z) for z in B]).T; be=np.array([np.interp(E,G,z) for z in B]).T
- pred=be@np.linalg.lstsq(bs,ys,rcond=1e-7)[0]
- result=[dict(seed=seed,overlap=overlap,source_tasks=nsource,method="pca",nmse=float(np.mean((np.interp(E,G,y)-pred)**2)/(np.var(y)+1e-12)))]
- for name,m in [("rbf",KernelRidge(alpha=1e-3,kernel="rbf",gamma=2)),("polynomial",make_pipeline(PolynomialFeatures(14),Ridge(alpha=1e-3)))]:
-  m.fit(G[ix,None],ys); p=m.predict(E[:,None]); result.append(dict(seed=seed,overlap=overlap,source_tasks=nsource,method=name,nmse=float(np.mean((np.interp(E,G,y)-p)**2)/(np.var(y)+1e-12))))
- return result
+    r=np.random.default_rng(seed*100+overlap*7+nsource); source_fams=np.arange(4); target_fams=np.concatenate([np.arange(overlap),np.arange(4,8)[:4-overlap]])
+    S=np.array([mix(r,source_fams) for _ in range(nsource)])
+    y=mix(r,target_fams); ix=np.sort(r.choice(len(G),28,False)); ys=y[ix]+r.normal(0,.02,len(ix))
+    B=PCA(n_components=10).fit(S).components_; bs=np.array([np.interp(G[ix],G,z) for z in B]).T; be=np.array([np.interp(E,G,z) for z in B]).T
+    pred=be@np.linalg.lstsq(bs,ys,rcond=1e-7)[0]
+    result=[dict(seed=seed,overlap=overlap,source_tasks=nsource,method="pca",nmse=float(np.mean((np.interp(E,G,y)-pred)**2)/(np.var(y)+1e-12)))]
+    for name,m in [("rbf",KernelRidge(alpha=1e-3,kernel="rbf",gamma=2)),("polynomial",make_pipeline(PolynomialFeatures(14),Ridge(alpha=1e-3)))]:
+        m.fit(G[ix,None],ys); p=m.predict(E[:,None]); result.append(dict(seed=seed,overlap=overlap,source_tasks=nsource,method=name,nmse=float(np.mean((np.interp(E,G,y)-p)**2)/(np.var(y)+1e-12))))
+    return result
 if __name__=="__main__":
  t=time.time(); jobs=[(s,o,n) for s in range(32) for o in (0,1,2,3,4) for n in (50,100,200)]
  with concurrent.futures.ProcessPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex: groups=list(ex.map(one,jobs))
