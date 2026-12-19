@@ -49,18 +49,23 @@ Expected predictions: approximately 3, 9 and 15 volts. The exported model runs i
 
 ## Research evidence
 
-> **Current focus:** automatic model assembly from independently trained donors, with fresh target examples and matched controls. General model generation and a lifecycle-cost advantage remain open.
+> **Main finding (19 Dec 2026):** a library of trained models, combined through its outputs, beats training from scratch when labels are scarce. This holds on synthetic functions, handwritten digits and real CIFAR-10 CNNs, including classes no donor saw. All results were pre-registered and checked by an adversarial verifier. Generating weights directly (strict H1) is still not shown: blending weights fails, and zero-shot generation only interpolates what the library already knows.
 
 
 | Study | Result | Limitation |
 | --- | --- | --- |
+| [Real CIFAR-10 model zoo](experiments/55_cifar_model_zoo/README.md) | 16 frozen CNNs beat a scratch CNN at 32 and 128 labels: 6/6 known-class and 6/6 unseen-class cells. +0.06 to +0.10 AUC at 32 labels. | Small CNNs, one dataset, 3 seeds; untuned scratch and fine-tuning baselines. |
+| [Five-bank replication](experiments/47_five_bank_replication/README.md) | The donor compiler beats random and unrelated donors and every baseline in 5/5 independent banks | Synthetic; near-perfect donors. Robust to 36 distractors ([50](experiments/50_distractor_scaling/README.md)) and to donors about 95% accurate ([51](experiments/51_donor_quality_curve/README.md)). |
+| [How to combine donors](experiments/54_real_digits_frozen/README.md) | On real data, one regularised model over all donor outputs ties or beats sparse donor selection (exps 54, 55). Sparse selection wins 11–20× in-grammar on synthetic data ([53](experiments/53_all_donor_baseline/README.md)). | The sparse win is partly built into the synthetic grammar. |
+| [Zero-shot zoo synthesis](experiments/48_strict_h1_digits_zoo/README.md) | Generated networks reach AUC 0.974 with zero target training, vs 0.896 retrieval and 0.963 interpolation (5/5 seeds) | Only new mixes of known concepts; the edge over interpolation is small. |
+| [Weight-space merging](experiments/52_weight_space_merging/README.md) | Task-arithmetic merging is 176–275× worse than combining outputs | Small MLPs from a shared base. |
 | [Donor compiler](experiments/09_donor_compiler/README.md) | 96/96 pair and triple trials below 0.05 NMSE; 0/96 for matched random and unrelated banks | One synthetic regression domain; 32 or 64 target labels. Only 5/32 saturating-link trials passed. |
 | [Original weight generators](docs/RESEARCH_REVIEW.md) | Nearest checkpoint 0.055 NMSE vs best main-pilot diffusion 0.070 | Small synthetic model populations; near-copying and negative transfer. |
 | [Function algebra](experiments/08_function_lab/README.md) | Exact scalar ReLU addition and nesting to numerical precision | Explicit representations may grow exponentially with depth. |
 | [CSV generator](generator/REAL_RESULTS.md) | Median 97.74% digit accuracy and 0.801 airfoil R² | Strong controls reached 98.87% and 0.878 R². |
 | [Digit transfer](transfer/README.md) | Prime-membership remapping scored 446/450 with zero target membership examples | Source learned all ten digits. Few-shot transfer lost to matched random CNNs. |
 
-Evidence snapshot: 15 December 2026. Results are benchmark-specific and cannot be pooled. The donor compiler emits independently reloadable models with 206,086–309,131 effective parameters. Cross-family transfer, matched lifecycle savings, and integrated V1 readiness remain open. See the [V1 criteria](docs/V1_CHECKLIST.md) and [full evidence record](docs/PROGRESS.md).
+Evidence snapshot: 19 December 2026 (full record in the [experiment registry](docs/EXPERIMENT_REGISTRY.md)). Older rows date from 15 December 2026. Results are benchmark-specific and cannot be pooled. The donor compiler emits independently reloadable models with 206,086–309,131 effective parameters. Cross-family transfer, matched lifecycle savings, and integrated V1 readiness remain open. See the [V1 criteria](docs/V1_CHECKLIST.md) and [full evidence record](docs/PROGRESS.md).
 
 ## Explore the repository
 
