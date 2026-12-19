@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "description": "Initial ORIGIN SFS reproducibility batch: SFS-005 through SFS-014",
+  "batches": [
+    {
+      "id": "sfs-005-to-012",
+      "branch": "research/sfs-005-blind-mixture-recovery",
+      "script": "run_experiments.py",
+      "notes": "SFS-005 through SFS-012; 64 seeded trials; 8 internal workers."
+    },
+    {
+      "id": "sfs-013-to-014",
+      "branch": "research/sfs-013-disjoint-function-family",
+      "script": "run_crossfamily.py",
+      "notes": "SFS-013 and SFS-014; 32 seeded trials; 8 internal workers."
+    }
+  ],
+  "execution_policy": {
+    "batch_concurrency": 1,
+    "reason": "Each batch already parallelizes its trials; sequential batches avoid multiplying worker pools and exhausting Kaggle RAM.",
+    "main_branch_write": false,
+    "results_branch_prefix": "results/kaggle-"
+  }
+}
