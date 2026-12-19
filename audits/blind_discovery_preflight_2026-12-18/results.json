@@ -1,0 +1,117 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "scikit_learn": "1.8.0",
+  "parallel_workers": 15,
+  "total_trials": 15,
+  "results": [
+    {
+      "task": "bessel",
+      "seed": 201,
+      "mse": 0.07522742451588152,
+      "iterations": 1054
+    },
+    {
+      "task": "bessel",
+      "seed": 202,
+      "mse": 0.07250094470148981,
+      "iterations": 557
+    },
+    {
+      "task": "bessel",
+      "seed": 203,
+      "mse": 0.14572975284424386,
+      "iterations": 42
+    },
+    {
+      "task": "bessel",
+      "seed": 204,
+      "mse": 0.07794658723748706,
+      "iterations": 1108
+    },
+    {
+      "task": "bessel",
+      "seed": 205,
+      "mse": 0.08813093555254846,
+      "iterations": 1016
+    },
+    {
+      "task": "modular",
+      "seed": 201,
+      "mse": 10.044777826125,
+      "iterations": 61
+    },
+    {
+      "task": "modular",
+      "seed": 202,
+      "mse": 10.296544947249547,
+      "iterations": 64
+    },
+    {
+      "task": "modular",
+      "seed": 203,
+      "mse": 9.960300399342733,
+      "iterations": 58
+    },
+    {
+      "task": "modular",
+      "seed": 204,
+      "mse": 10.182347214228912,
+      "iterations": 61
+    },
+    {
+      "task": "modular",
+      "seed": 205,
+      "mse": 10.29425762598042,
+      "iterations": 106
+    },
+    {
+      "task": "attention",
+      "seed": 201,
+      "mse": 0.03050949346369773,
+      "iterations": 273
+    },
+    {
+      "task": "attention",
+      "seed": 202,
+      "mse": 0.026950617992980517,
+      "iterations": 431
+    },
+    {
+      "task": "attention",
+      "seed": 203,
+      "mse": 0.028669236035214596,
+      "iterations": 378
+    },
+    {
+      "task": "attention",
+      "seed": 204,
+      "mse": 0.03318283725796965,
+      "iterations": 262
+    },
+    {
+      "task": "attention",
+      "seed": 205,
+      "mse": 0.03198098902422038,
+      "iterations": 307
+    }
+  ],
+  "summary": {
+    "bessel": {
+      "median_test_mse": 0.07794658723748706,
+      "min_test_mse": 0.07250094470148981,
+      "max_test_mse": 0.14572975284424386
+    },
+    "modular": {
+      "median_test_mse": 10.182347214228912,
+      "min_test_mse": 9.960300399342733,
+      "max_test_mse": 10.296544947249547
+    },
+    "attention": {
+      "median_test_mse": 0.03050949346369773,
+      "min_test_mse": 0.026950617992980517,
+      "max_test_mse": 0.03318283725796965
+    }
+  }
+}

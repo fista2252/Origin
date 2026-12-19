@@ -17,7 +17,7 @@ Status key: **NEG** = ran, gate failed (do not repeat as-is). **POS** = ran, gat
 | Hypothesis | Status |
 |---|---|
 | H1: heterogeneous source weights improve strict zero-target-information, zero-update weight synthesis | **Unsupported, not disproven.** Every strict test so far lost to homogeneous sources (exp 13, exp 27). Blocked on a licensed, lineage-documented public checkpoint corpus. |
-| H2 | Open, untested. |
+| H2 | Open; SFS-001 passed hand-authored shared-primitive expressivity only. Automatic discovery, neural-network construction and transfer remain untested. |
 | H4/H6, 10x lifecycle gate (V1) | Open. Lifecycle cost gate failed in exp 41. |
 
 ## Experiments with real measurements
@@ -61,6 +61,7 @@ Status key: **NEG** = ran, gate failed (do not repeat as-is). **POS** = ran, gat
 | BC | breast-cancer-distribution-aware-pruning | Empirical vs analytic-Gaussian calibration pruning, breast cancer | Mixed: better at 16 units, marginally worse at 32. 3 seeds. | PART |
 | DP | digits-source-covariance-pruning | Source-input empirical Gram pruning on digits MLP | 49–54% lower teacher-logit NMSE vs isotropic, 5/5 seeds. | POS (pruning, not H1) |
 | DT | digits-covariance-architecture-transfer | Precommitted second architecture/split replication of DP | Directional replication passed at 12 units (3/3), 2/3 at 24 units. Same dataset, n=3. | POS (modest) |
+| SFS-001 | research/sfs-001-shared-function-substrate | One hand-authored typed primitive vocabulary composed into addition and image-rotation graphs on bundled public scikit-learn digits | Addition 100/100 exact; rotation RMSE 1.6605439865e-16 over 5,391 image-angle cases; both graphs <=4 nodes; ablations fail closed. Expressivity only; no discovery or neural-network reconstruction. | POS (expressivity only) |
 
 ## Preflights and protocol designs (no scoring yet)
 
@@ -118,13 +119,13 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 
 1. **Bootstrap intervals for exp 09 (A1–A5) are unverified.** The committed scripts have never been run end-to-end against the CSV. Use the exact sign-flip test (A8) instead. Resolving the bootstrap needs one execution of `audits/pair_bootstrap_independent_rerun/bootstrap_audit.py experiments/09_donor_compiler/results.csv` with stdout saved, and nothing more.
 2. **Exp 45–46 raw evidence is missing.** It was in a chat-supplied `ORIGIN_Circuit_45_46.zip`. Upload that ZIP or mark the experiment as summary-only.
-3. **Agent execution environment cannot reach github.com or Hugging Face.** Until fixed, no new experiment can run.
+3. **Remote checkpoint access is blocked for the cloud agents only.** On the owner's PC (19 Dec) Hugging Face works: CIFAR-10 was fetched from the `uoft-cs/cifar10` mirror for exp 55, so corpus preflights can run there. Original note: the agent execution environment cannot resolve github.com or Hugging Face. SFS-001 was executable because its public dataset is bundled with scikit-learn; this does not unblock model-zoo checkpoint experiments.
 
 ## Next experiments (in priority order)
 
-1. **ResNet-18 CIFAR-10 corpus preflight (L5).** File manifest, checksums, safe loading of one final checkpoint per seed, then the P4 gate. If it passes, run the strict H1 comparison: homogeneous vs heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls, target-trained reference.
-2. **Five-bank donor replication** using the P3 seed plan, to turn exp 09 from a one-bank result into a bank-level result.
-3. Optional, separate track: pruning (DP/DT) on a second, genuinely different dataset. It is not H1.
+1. **ResNet-18 CIFAR-10 corpus preflight (L5)** once remote files can be fetched: manifest, checksums, safe loading of one final checkpoint per seed, then P4. If it passes, run strict H1 with homogeneous/heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls and target-trained reference.
+2. **SFS-002 automatic primitive discovery** as the next self-contained H2 discriminator; freeze a held-out task suite and compare to typed DSL/program-synthesis and symbolic-regression baselines.
+3. Revisit exp 49 only under the frozen expanded-baseline protocol. Exp 47 five-bank replication is complete. Pruning remains a separate track, not H1.
 
 ## Added 18 Dec 2026 (local runs on a GTX 1660 Ti PC; all verified by an adversarial agent)
 
@@ -142,3 +143,22 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 | 53 | All-donor dense baselines + off-grammar targets | **POS** (in-grammar) | Sparse selection beats ridge, lasso and elastic net on all donor outputs, and ridge on donor hidden features, in 5/5 banks: 0.007 vs best dense 0.140 at n=32 and 0.006 vs 0.068 at n=64. The win is partly built in (the targets use the compiler's own grammar). Off-grammar: small wins on ratio, compose and link; loses on max3 and sin_sum; clearly loses on unrelated targets, where ridge on donor hidden features wins. |
 | 54 | Exp 49 rerun, logit fix frozen | **PARTIAL** | On fresh seeds it beats the random and unrelated banks and all pixel baselines, 60/60. It does NOT beat dense ridge over the same 12 real donors (14/20 medians ≤ 0). It wins only on multiplicative (gated) targets, 20/20. On real data most of the gain comes from the donors, not from sparse selection. |
 | 55 | Real CNN zoo on CIFAR-10 (16 donors, 2 held-out classes) | **POS** | The frozen zoo beats a scratch CNN and pixel logistic at 32 and 128 labels: 6/6 in-library cells and 6/6 cells with novel held-out classes. Controls pass 12/12. Dense logistic over all donor logits is the best combiner (8/12 cells); sparse compiler 1/12; fine-tuning 0/12. Margin over scratch: +0.06–0.10 AUC at n=32, +0.02–0.05 at n=128. Caveats: scratch and fine-tune are untuned; the unrelated control is weak; only 5 novel tasks per seed. Data is CIFAR-10 from the Hugging Face `uoft-cs/cifar10` mirror. Running cuDNN BatchNorm with cuDNN off gives a 8–10× speedup on a GTX 1660 Ti. |
+
+
+## Added 19 Dec 2026 — cross-family transfer and runtime check
+
+| ID | Branch | What was tested | Result | Status |
+|---|---|---|---|---|
+| XF1 | research/cross-family-transfer-2026-12-19 | Source-selected 16-atom transfer across six synthetic semantic families; 10 variants/family; full dictionary and modest MLP controls | Transfer reached GREEN on 7/60 cases; full hand-designed dictionary 42/60; MLP 0/60. Transfer had 480 source + 192 target observations vs 192 target observations for other methods, yet usually lost. No primitive discovery or weight synthesis. | NEG (transfer robustness) |
+| ENV1 | research/runtime-blocker-ledger-2026-12-19 | Runtime DNS reachability check for the public checkpoint-corpus preflight | Python 3.13.5 CPU runtime available (3 CPUs, ~4.97 GB free RAM), but DNS resolution failed for both github.com and huggingface.co. GitHub connector reads worked; local runtime cannot clone/download the required public corpus. No model experiment executed. | BLOCKED |
+
+**Decision after XF1** (renumbered from "53" to avoid clashing with experiments/53_all_donor_baseline): Do not repeat the same source-selected transfer. The next discriminating test, once corpus access is restored, is the frozen strict-H1 ResNet-18 CIFAR-10 corpus gate (P4), then the full matched comparison only if the corpus passes. For the separate atom-transfer track, any future run must add a random 16-atom control and equalize total source+target query budgets; it must not be presented as H1.
+
+| SFS-AUDIT-01 | parallel-substrate-audit-2026-12-18 | 50 parallel synthetic falsification cases: SCALE rewrite, alpha-renaming, fixed-probe collisions, primitive payload/compute accounting, basis-conditioned symbolic regression, toy decoder templates, attention semantics, out-of-grammar approximation, sample-count sensitivity. | SCALE additive rewrite false 5/5; fingerprint collision 5/5; alpha-renaming canonicalization 5/5 in tiny DAG; primitive parameter-only budget shown gameable; symbolic recovery/decoder only toy and basis/template-conditioned. No H1 or general weight synthesis evidence. | PART (synthetic audit) |
+
+| SFS-BLIND-PREFLIGHT-01 | blind_discovery_preflight_2026-12-18 | Three hidden-function families (Bessel J0, modular arithmetic, softmax attention); 5 MLP seeds each, 15 concurrent trials. | MLP median MSE: Bessel 0.07795; modular 10.1823; attention 0.03051. Baseline preflight only; no discoverer scored. | BASELINE ONLY |
+
+| SFS-DISCOVERERS-01 | three-discoverers-exploratory-2026-12-18 | Mathematical-program search, behavioural/invariance probing, and MDL candidate selection across Bessel-like scalar, modular arithmetic, and weighted-set functions; 9 primary + 6 transfer runs. Exact modular/weighted-set fits and transfer; MDL scalar approximation loses extrapolation accuracy. Candidate grammar contained target structures; no process isolation; exact query vectors not retained. | PART (exploratory grammar-conditioned; not blind primitive discovery) |
+
+
+| SFS-GRAMMAR-STRESS-64 | parallel-substrate-audit-2026-12-18 | 64 concurrent CPU trials: 3 grammar-conditioned discoverers × 8 synthetic functions × 2 seeds, plus 16 MLP references. Shared scorecard rules added. | MDL passed strict test+extrapolation gates on polynomial and cubic-cross; behavioural passed cubic-cross. Most other methods/tasks failed extrapolation or were partial. Full per-seed CSV and reproduction script committed. | PART (exploratory grammar-conditioned; not blind discovery) |
