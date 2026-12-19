@@ -36,3 +36,8 @@ A fresh runtime check on 19 Dec used Python 3.13.5 on a CPU container with 3 CPU
 - Distinguish weight-only synthesis, adaptation, pruning, distillation and support-labelled composition in every report.
 - Use public data only; no paid compute, external spending, secrets, private samples or unsafe checkpoint deserialization. Keep memory headroom and avoid oversubscription.
 - The repository owner decides merges. Never auto-approve or merge a PR.
+
+
+## Atom/H2 exploratory CPU batch (19 Dec 2026)
+
+New branch-local result: `research/sfs-006-max-operator-generalisation`. This is an eight-seed synthetic PCA source-basis test with random-basis, polynomial-ridge and RBF controls. See `REPORT.md` and `results.csv` on this branch. These results are exploratory only: source and target share a latent function family; they do not demonstrate blind primitive discovery, neural-network construction or weight synthesis. Do not merge or promote without independent review.
