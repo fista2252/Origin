@@ -1,14 +1,7 @@
 {
   "schema_version": 1,
-  "description": "ORIGIN large research batch: automatic primitive discovery, transfer distance, unseen composition depth, and neural weight subspace reconstruction.",
+  "description": "Repair rerun for previously failed SFS-016 through SFS-018; SFS-015 already completed and is preserved in prior result branch.",
   "batches": [
-    {
-      "id": "sfs-015",
-      "branch": "research/sfs-015-automatic-dictionary-discovery",
-      "script": "run_sfs015.py",
-      "output_dir": "origin_results",
-      "notes": "30 seeds; 120 source functions per seed; PCA, dictionary learning, NMF, random basis, polynomial and RBF."
-    },
     {
       "id": "sfs-016",
       "branch": "research/sfs-016-source-target-distance",
