@@ -14,3 +14,13 @@ seed 1 held [4, 5] banks 770s
   seed 1 B [4] vs [5] checkpointed (440 rows) 2164s
 seed 1 total 2164s
 COMPLETE: 440 rows; unique task/method coverage and diagnostics verified for 64 donors.
+EXECUTION AUDIT: {"cuda_runtime": "13.0", "cuda_visible_devices": "1", "cudnn": 92700, "dataset_path": "/kaggle/working/origin_cifar10", "donor_count": 64, "git_commit": "b27a62c03f9c7bbc640c7da3b93213f87136fbc8", "gpu_name": "Tesla T4", "hostname": "c9d24526c43f", "logical_cuda_device": 0, "physical_gpu_index": null, "physical_gpu_name": null, "physical_gpu_uuid": null, "pid": 423, "python": "3.13.16", "seeds": [2], "started_unix": 1797771050.460796, "test_npz_bytes": 28252368, "torch": "2.11.0+cu130", "train_npz_bytes": 141358340}
+RESUME: loaded 440 checkpoint rows
+seed 2 held [2, 7] banks 760s
+2 {'trained': 0.9135079604166667, 'random': 0.4777419791666667, 'unrel': 0.8079084285714286}
+  seed 2 A [3, 5] vs [9] checkpointed (480 rows) 1177s
+  seed 2 A [5] vs [0, 3] checkpointed (520 rows) 1298s
+  seed 2 A [5, 9] vs [6] checkpointed (560 rows) 1413s
+  seed 2 A [3, 9] vs [8] checkpointed (600 rows) 1528s
+  seed 2 A [0] vs [5] checkpointed (640 rows) 1645s
+  seed 2 A [8] vs [6] checkpointed (680 rows) 1759s
