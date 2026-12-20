@@ -24,3 +24,16 @@ seed 2 held [2, 7] banks 760s
   seed 2 A [3, 9] vs [8] checkpointed (600 rows) 1528s
   seed 2 A [0] vs [5] checkpointed (640 rows) 1645s
   seed 2 A [8] vs [6] checkpointed (680 rows) 1759s
+  seed 2 B [2] vs [1] checkpointed (720 rows) 1874s
+  seed 2 B [2] vs [5] checkpointed (760 rows) 1993s
+  seed 2 B [7] vs [1] checkpointed (800 rows) 2108s
+  seed 2 B [7] vs [9] checkpointed (840 rows) 2213s
+  seed 2 B [2] vs [7] checkpointed (880 rows) 2319s
+seed 2 total 2319s
+Traceback (most recent call last):
+  File "/kaggle/working/Origin_d64run/experiments/56_donor_scaling/run.py", line 390, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/Origin_d64run/experiments/56_donor_scaling/run.py", line 383, in main
+    raise RuntimeError(f"RESULT VALIDATION FAILED: rows={len(rows)}/{expected_rows}, missing={len(missing)}, extra={len(extra)}")
+RuntimeError: RESULT VALIDATION FAILED: rows=880/440, missing=0, extra=440
