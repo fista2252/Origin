@@ -231,15 +231,18 @@ def main():
     donor_count = int(os.environ["ORIGIN_DONORS"])
     if donor_count not in (16, 32, 64):
         raise ValueError("ORIGIN_DONORS must be 16, 32 or 64.")
-    out = HERE / f"results_d{donor_count}.csv"
-    diag_path = HERE / f"donor_diagnostics_d{donor_count}.json"
+    suffix = os.environ.get("ORIGIN_OUTPUT_SUFFIX", "")
+    out = HERE / f"results_d{donor_count}{suffix}.csv"
+    diag_path = HERE / f"donor_diagnostics_d{donor_count}{suffix}.json"
     rows = []
     if out.exists():
         with open(out, newline="") as fh:
             rows = list(csv.DictReader(fh))
         print(f"RESUME: loaded {len(rows)} checkpoint rows", flush=True)
     diag = json.loads(diag_path.read_text()) if diag_path.exists() else {}
-    for seed_idx, seed in enumerate(SEEDS):
+    for seed in SEEDS:
+        # Preserve original [0, 1, 2] sampling mapping across GPU workers.
+        seed_idx = seed
         t0 = time.time(); rng = np.random.default_rng(seed)
         held = sorted(rng.choice(10, 2, replace=False).tolist()); seen = [c for c in range(10) if c not in held]
         target_specs = target_tasks(seen, held, np.random.default_rng(1000 + seed))
