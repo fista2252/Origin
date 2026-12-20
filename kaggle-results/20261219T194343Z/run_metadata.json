@@ -1,0 +1,57 @@
+{
+  "run_id": "20261219T194343Z",
+  "started_utc": "2026-12-19T19:43:43.829713+00:00",
+  "repo": "fista2252/Origin",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "status": "completed",
+  "batches": [
+    {
+      "id": "sfs-019",
+      "branch": "research/sfs-019-blind-primitive-transfer",
+      "script": "run_sfs019.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "60c4d240576f49cb15e62dc5fc6ed60e68c86b90",
+      "seconds": 8.59,
+      "produced_files": [
+        "origin_results/sfs019.csv",
+        "origin_results/sfs019_summary.json"
+      ],
+      "log_file": "sfs-019.log",
+      "log_tail": "{\n  \"experiment\": \"SFS-019\",\n  \"design\": \"independent source/target primitive instances; no shared parameters or target labels in source basis\",\n  \"seeds\": 32,\n  \"source_functions_per_seed\": 180,\n  \"frequency_shifts\": [\n    0.0,\n    1.5,\n    3.0\n  ],\n  \"observations_per_target\": 36,\n  \"median_nmse_by_shift\": {\n    \"0.0\": {\n      \"pca_source_basis\": 0.0019336944277216083,\n      \"rbf_kernel_ridge\": 0.0527386571146982,\n      \"polynomial_ridge_deg5\": 0.17248316199116603,\n      \"pca_seed_wins_vs_rbf\": 29\n    },\n    \"1.5\": {\n      \"pca_source_basis\": 0.009936666659270316,\n      \"rbf_kernel_ridge\": 0.364892076383165,\n      \"polynomial_ridge_deg5\": 0.49295423308985065,\n      \"pca_seed_wins_vs_rbf\": 30\n    },\n    \"3.0\": {\n      \"pca_source_basis\": 0.02475489515170671,\n      \"rbf_kernel_ridge\": 0.2749912495531115,\n      \"polynomial_ridge_deg5\": 0.31453549151343657,\n      \"pca_seed_wins_vs_rbf\": 31\n    }\n  },\n  \"seconds\": 7.07,\n  \"claim_limit\": \"synthetic function transfer only; not automatic atom discovery or neural weight generation\"\n}\n"
+    },
+    {
+      "id": "sfs-020",
+      "branch": "research/sfs-020-heldout-operator-composition",
+      "script": "run_sfs020.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "24a9c2af04ebd6976bdf834fc3e1b0f248034e54",
+      "seconds": 5.46,
+      "produced_files": [
+        "origin_results/sfs020.csv",
+        "origin_results/sfs020_summary.json"
+      ],
+      "log_file": "sfs-020.log",
+      "log_tail": "{\n  \"experiment\": \"SFS-020\",\n  \"seeds\": 32,\n  \"depths\": [\n    2,\n    3,\n    4,\n    5\n  ],\n  \"source_operator_sequences\": \"single-step only\",\n  \"target_operator_sequences\": \"ordered multi-step sequences excluded from source\",\n  \"median_nmse_by_depth\": {\n    \"2\": {\n      \"pca_source_basis\": 0.0157715086256896,\n      \"rbf_kernel_ridge\": 0.23948947835633777,\n      \"polynomial_ridge_deg5\": 0.3331343134444389,\n      \"pca_seed_wins_vs_rbf\": 31\n    },\n    \"3\": {\n      \"pca_source_basis\": 0.020497629957106182,\n      \"rbf_kernel_ridge\": 0.28090199779856095,\n      \"polynomial_ridge_deg5\": 0.3834186175260892,\n      \"pca_seed_wins_vs_rbf\": 30\n    },\n    \"4\": {\n      \"pca_source_basis\": 0.07920437420946236,\n      \"rbf_kernel_ridge\": 0.4232508915179692,\n      \"polynomial_ridge_deg5\": 0.543627562770341,\n      \"pca_seed_wins_vs_rbf\": 32\n    },\n    \"5\": {\n      \"pca_source_basis\": 0.06628193328303988,\n      \"rbf_kernel_ridge\": 0.24984570163565273,\n      \"polynomial_ridge_deg5\": 0.3754475444499885,\n      \"pca_seed_wins_vs_rbf\": 31\n    }\n  },\n  \"seconds\": 3.92,\n  \"claim_limit\": \"synthetic compositional generalisation only; not primitive discovery or neural weight generation\"\n}\n"
+    },
+    {
+      "id": "sfs-021",
+      "branch": "research/sfs-021-neural-weight-functional-transfer",
+      "script": "run_sfs021.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "753ed5ea88ef33d795a30217d54ee5f6ee88978f",
+      "seconds": 52.23,
+      "produced_files": [
+        "origin_results/sfs021.csv",
+        "origin_results/sfs021_summary.json"
+      ],
+      "log_file": "sfs-021.log",
+      "log_tail": "{\n  \"experiment\": \"SFS-021\",\n  \"seeds\": 24,\n  \"donor_tasks_per_seed\": 8,\n  \"architecture\": [\n    1,\n    32,\n    16,\n    1\n  ],\n  \"shared_initialization_seed\": 777,\n  \"summary\": {\n    \"donor_mean_weights\": {\n      \"median_function_nmse\": 2.5018478375328823,\n      \"n\": 24,\n      \"median_weight_nmse\": 0.7893332293615523\n    },\n    \"donor_output_ensemble\": {\n      \"median_function_nmse\": 1.069365966465982,\n      \"n\": 24\n    },\n    \"pca_weight_reconstruction\": {\n      \"median_function_nmse\": 2.04570345554885,\n      \"n\": 96,\n      \"median_weight_nmse\": 0.3895158720355313\n    }\n  },\n  \"seconds\": 50.71,\n  \"claim_limit\": \"same-architecture synthetic MLP pilot only; no arbitrary cross-architecture weight synthesis claim\"\n}\n"
+    }
+  ],
+  "finished_utc": "2026-12-19T19:44:54.709718+00:00",
+  "elapsed_seconds": 70.88
+}

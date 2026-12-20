@@ -162,3 +162,40 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 
 
 | SFS-GRAMMAR-STRESS-64 | parallel-substrate-audit-2026-12-18 | 64 concurrent CPU trials: 3 grammar-conditioned discoverers × 8 synthetic functions × 2 seeds, plus 16 MLP references. Shared scorecard rules added. | MDL passed strict test+extrapolation gates on polynomial and cubic-cross; behavioural passed cubic-cross. Most other methods/tasks failed extrapolation or were partial. Full per-seed CSV and reproduction script committed. | PART (exploratory grammar-conditioned; not blind discovery) |
+
+
+## Added 20 Dec 2026 — consolidation of 40 branches (exp 56, SFS-002…025, Kaggle runs)
+
+Every branch is preserved as tag `archive/2026-12-20/<branch>`. SFS files that branches wrote at the repo root are now under `research/<branch>/`. Kaggle outputs are under `kaggle-results/`. For run 20261219T190732Z only README, metadata and provenance were kept; it was a 685-file snapshot of older experiment outputs, and the full copy is in its archive tag.
+
+| ID | Location | What | Result | Verdict |
+|---|---|---|---|---|
+| 56 | experiments/56_donor_scaling | CIFAR-10 donor library 16 vs 32 (64 not run), 3 seeds, exp-55 tasks | Dense combiner AUC at 32 labels: known classes 0.964→0.970, unseen 0.894→0.902. Random-donor control rose more (0.772→0.799, 0.704→0.724). | PART — library still beats scratch (+0.09–0.12); scaling the same-dataset library is nearly flat. d16 ran before the donor-uniqueness fix (829a29d); d32 used the protocol-fix run. |
+| SFS-015 | research/sfs-015-automatic-dictionary-discovery | Automatic dictionary discovery, 30 seeds | Median NMSE: PCA 0.129, RBF 0.179, NMF 0.219, dictionary 0.263, polynomial 0.354, random 1.43 | PART (synthetic) |
+| SFS-016 | research/sfs-016-source-target-distance | Transfer vs source/target overlap, 32 seeds | No clean monotone trend; RBF often best | PART (synthetic) |
+| SFS-017 | research/sfs-017-unseen-composition-depth | Composition depth 1–5, 32 seeds | PCA 0.002→0.264, RBF 0.024→0.496 | PART (synthetic) |
+| SFS-018 | research/sfs-018-neural-weight-subspace | Neural weight subspace, 30 seeds | Balanced accuracy 0.5 (chance) | NEG |
+| SFS-019 | research/sfs-019-blind-primitive-transfer | Independent source/target primitive instances, 32 seeds | Shift 0: PCA 0.0019 vs RBF 0.053; 29/32 seed wins | POS (synthetic only) |
+| SFS-020 | research/sfs-020-heldout-operator-composition | Held-out multi-step operator compositions | Depth 2: PCA 0.016 vs RBF 0.239; 31/32 seed wins | POS (synthetic only) |
+| SFS-021 | research/sfs-021-neural-weight-functional-transfer (+ corrected) | Weight averaging / meta-predicted weights vs output ensemble | Weight mean 2.50, meta-prediction 3.06, output ensemble 1.07–1.13 | NEG for weight space; consistent with exp 52 |
+| SFS-022 | research/sfs-022-independent-function-families | Disjoint function families | PCA 0.0009 vs RBF 0.0031, polynomial 0.0027 | POS (synthetic only) |
+| SFS-023 | research/sfs-023-random-heldout-compositions | Random held-out compositions, depth 2–5 | PCA 0.026–0.062 vs RBF 0.25–0.28 | POS (synthetic only) |
+| SFS-025 | research/sfs-025-source-basis-ablation | Learned vs random/shuffled basis, 48 seeds | Learned 0.0005 vs random 1.35, shuffled 1.40, RBF 0.009 | POS control: the learned basis carries the signal |
+
+Rows carried over from SFS-002…014 branches:
+
+| ID | Location | What | Result | Verdict |
+|---|---|---|---|---|
+| SFS-002 | research/sfs-002-function-subspace-discovery | Data-driven function-subspace discovery | See branch report | PART / exploratory; no automatic neural-network construction or weight synthesis shown. |
+| SFS-003 | research/sfs-003-nonlinear-composition-stress | Nonlinear held-out composition stress test | See branch report | PART / exploratory; no automatic neural-network construction or weight synthesis shown. |
+| SFS-004 | research/sfs-004-support-budget-scaling | Target-support budget scaling | See branch report | PART / exploratory; no automatic neural-network construction or weight synthesis shown. |
+| SFS-005 | research/sfs-005-blind-mixture-recovery | Blind mixture recovery; 8 paired seeds; PCA vs random basis, polynomial ridge and RBF | Median PCA NMSE 0.01485; 8/8 vs random, polynomial and RBF | PART — same latent source/target family; PCA only, not blind atom discovery. |
+| SFS-006 | research/sfs-006-max-operator-generalisation | Max-operator generalisation; 8 paired seeds; PCA vs random basis, polynomial ridge and RBF | Median PCA NMSE 0.80179; 7/8 vs random, 4/8 vs polynomial, 2/8 vs RBF | PART — same latent source/target family; PCA only, not blind atom discovery. |
+| SFS-007 | research/sfs-007-product-composition | Product composition; 8 paired seeds; PCA vs random basis, polynomial ridge and RBF | Median PCA NMSE 1.33615; 8/8 vs random, 5/8 vs polynomial, 4/8 vs RBF | PART — same latent source/target family; PCA only, not blind atom discovery. |
+| SFS-008 | research/sfs-008-noisy-nonlinear-transfer | Noisy nonlinear transfer; 8 paired seeds; PCA vs random basis, polynomial ridge and RBF | Median PCA NMSE 0.13906; 8/8 vs random, 7/8 vs polynomial and RBF | PART — same latent source/target family; PCA only, not blind atom discovery. |
+| SFS-009 | research/sfs-009-absolute-difference-ood | Absolute-difference OOD; 8 seeds; PCA vs random basis, polynomial ridge and RBF | PCA median NMSE 5.90539; beats RBF in only 1/8 seeds; polynomial and RBF outperform it in most trials. | PART — source and target share latent functions; no blind atom discovery. |
+| SFS-010 | research/sfs-010-nested-composition-depth | Nested composition depth; 8 seeds; PCA vs random basis, polynomial ridge and RBF | PCA median NMSE 0.34512; beats random and polynomial in 8/8, RBF in 5/8. | PART — source and target share latent functions; no blind atom discovery. |
+| SFS-011 | research/sfs-011-threshold-operator-ood | Threshold-operator OOD; 8 seeds; PCA vs random basis, polynomial ridge and RBF | PCA median NMSE 1.51231; beats random 7/8 but polynomial and RBF only 1/8 each. | PART — source and target share latent functions; no blind atom discovery. |
+| SFS-012 | research/sfs-012-division-operator-ood | Division-like operator; 8 seeds; PCA vs random basis, polynomial ridge and RBF | PCA median NMSE 0.21570; beats random 8/8, polynomial 6/8 and RBF 6/8. | PART — source and target share latent functions; no blind atom discovery. |
+| SFS-013 | research/sfs-013-disjoint-function-family | Disjoint source/target primitive families; 16 paired seeds; PCA against unrelated/random basis and standard regressors | Median PCA NMSE 0.30648; polynomial 0.15367; RBF 0.13554; random basis 1.24631. | PART — synthetic function-space transfer only; no neural-network construction. |
+| SFS-014 | research/sfs-014-source-relevance-control | Source relevance control; 16 paired seeds; PCA against unrelated/random basis and standard regressors | Median relevant-source PCA NMSE 0.00103 vs unrelated-source PCA 0.36035. Random 1.23024; polynomial 0.54863; RBF 0.31862. | PART — synthetic function-space transfer only; no neural-network construction. |

@@ -1,0 +1,5 @@
+seed,heldout_digit,method,components,weight_nmse,accuracy
+0,0,pca,1,0.15628930332825114,0.9
+0,0,pca,2,0.1562663953398434,0.9
+0,0,pca,4,0.1528331045912669,0.9
+0,0,pca,6,0.1518941976246992,0.9

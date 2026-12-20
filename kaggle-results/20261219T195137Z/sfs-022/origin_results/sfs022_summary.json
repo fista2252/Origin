@@ -1,0 +1,13 @@
+{
+  "experiment": "SFS-022",
+  "seeds": 32,
+  "source_family": "sin/tanh/Gaussian/absolute",
+  "target_family": "cubic/rational/sawtooth/chirp",
+  "summary_median_nmse": {
+    "pca_source_basis": 0.0009497214339984526,
+    "rbf": 0.003094080395332912,
+    "polynomial": 0.0027490109747707273
+  },
+  "seconds": 1.14,
+  "claim_limit": "tests transfer across disjoint function families; not neural atom discovery"
+}
