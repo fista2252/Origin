@@ -181,9 +181,39 @@ def target_tasks(seen, held, rng):
     return [("A", t) for t in A] + [("B", t) for t in B]
 
 
+def write_checkpoint(out, rows):
+    """Atomically persist completed target-task rows."""
+    if not rows:
+        return
+    tmp = out.with_suffix(".csv.tmp")
+    with open(tmp, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, out)
+
+
+def task_done(rows, seed, fam, pos, neg):
+    expected = 40  # 2 support sizes x 2 draws x 10 methods
+    return sum(
+        int(r["seed"]) == seed and r["family"] == fam
+        and r["pos"] == "+".join(map(str, pos))
+        and r["neg"] == "+".join(map(str, neg))
+        for r in rows
+    ) == expected
+
+
 def main():
-    rows, diag = [], {}
     out = HERE / "results.csv"
+    diag_path = HERE / "donor_diagnostics.json"
+    rows = []
+    if out.exists():
+        with open(out, newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        print(f"RESUME: loaded {len(rows)} checkpoint rows", flush=True)
+    diag = json.loads(diag_path.read_text()) if diag_path.exists() else {}
     for seed in SEEDS:
         t0 = time.time(); rng = np.random.default_rng(seed)
         held = sorted(rng.choice(10, 2, replace=False).tolist()); seen = [c for c in range(10) if c not in held]
@@ -211,11 +241,14 @@ def main():
         resp = {k: (respond(b[0], XTR), respond(b[0], XTE)) for k, b in banks.items()}
         specs = candidates(resp["trained"][0][0].shape[1])
         trng = np.random.default_rng(1000 + seed)
-        for fam, (pos, neg) in target_tasks(seen, held, trng):
+        for task_idx, (fam, (pos, neg)) in enumerate(target_tasks(seen, held, trng)):
+            if task_done(rows, seed, fam, pos, neg):
+                print(f"  seed {seed} {fam} {pos} vs {neg} already checkpointed; skipping", flush=True)
+                continue
             q = np.where(np.isin(yte, pos + neg))[0]; yq = np.isin(yte[q], pos).astype(int)
             for n in (32, 128):
                 for draw in range(2):
-                    ep_seed = seed * 10000 + len(rows)
+                    ep_seed = seed * 100000 + task_idx * 100 + (0 if n == 32 else 10) + draw
                     srng = np.random.default_rng(ep_seed)
                     s = np.concatenate([srng.choice(tpool[np.isin(ytr[tpool], side)], n // 2, replace=False) for side in (pos, neg)])
                     ys = np.isin(ytr[s], pos).astype(int)
@@ -242,10 +275,13 @@ def main():
                         rows.append(dict(seed=seed, family=fam, pos="+".join(map(str, pos)), neg="+".join(map(str, neg)), n=n, draw=draw,
                                          method=m, auc=float(roc_auc_score(yq, p)),
                                          extra=(str(list(sol[0])) if m == "compiler" else str(donor) if m == "finetune" else "")))
-            print(f"  seed {seed} {fam} {pos} vs {neg} done {time.time()-t0:.0f}s", flush=True)
-        with open(out, "w", newline="") as fh:
-            w = csv.DictWriter(fh, rows[0].keys()); w.writeheader(); w.writerows(rows)
-        (HERE / "donor_diagnostics.json").write_text(json.dumps(diag, indent=1))
+            write_checkpoint(out, rows)
+            (HERE / "donor_diagnostics.json.tmp").write_text(json.dumps(diag, indent=1))
+            os.replace(HERE / "donor_diagnostics.json.tmp", diag_path)
+            print(f"  seed {seed} {fam} {pos} vs {neg} checkpointed ({len(rows)} rows) {time.time()-t0:.0f}s", flush=True)
+        write_checkpoint(out, rows)
+        (HERE / "donor_diagnostics.json.tmp").write_text(json.dumps(diag, indent=1))
+        os.replace(HERE / "donor_diagnostics.json.tmp", diag_path)
         print(f"seed {seed} total {time.time()-t0:.0f}s", flush=True)
 
 
