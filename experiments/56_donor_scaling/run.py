@@ -148,7 +148,7 @@ def build_bank(tasks, x, y, seed, kind):
 
 
 def logcv(x, y, seed):
-    m = make_pipeline(StandardScaler(), LogisticRegressionCV(alphas=np.logspace(-3, 3, 7), cv=StratifiedKFold(4, shuffle=True, random_state=seed),
+    m = make_pipeline(StandardScaler(), LogisticRegressionCV(Cs=np.logspace(-3, 3, 7), cv=StratifiedKFold(4, shuffle=True, random_state=seed),
                                                             scoring="roc_auc", max_iter=300))
     return m.fit(x, y)
 
