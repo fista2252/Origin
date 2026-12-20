@@ -310,7 +310,11 @@ def main():
         print(seed, dg, flush=True)
         resp = {k: (respond(b[0], XTR), respond(b[0], XTE)) for k, b in banks.items()}
         del xd, xd_perm; torch.cuda.empty_cache()
-        specs = candidates(resp["trained"][0][0].shape[1])
+        # Chunk the compiler's candidate combinations: identical selection (solve keeps the first
+        # strict minimum across specs), but peak RAM drops from ~15-20 GB to <1 GB at 64 donors.
+        CH = 20000
+        specs = [(ids[i:i + CH], terms[i:i + CH]) for ids, terms in candidates(resp["trained"][0][0].shape[1])
+                 for i in range(0, len(ids), CH)]
         for task_idx, (fam, (pos, neg)) in enumerate(target_specs):
             if task_done(rows, seed, fam, pos, neg):
                 print(f"  seed {seed} {fam} {pos} vs {neg} already checkpointed; skipping", flush=True)

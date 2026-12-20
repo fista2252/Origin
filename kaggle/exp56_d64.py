@@ -15,7 +15,7 @@ EXP = REPO / "experiments" / "56_donor_scaling"
 DATA = Path("/kaggle/working/origin_cifar10")
 WORK = Path("/kaggle/working")
 BRANCH = "results/exp56-d64-kaggle"
-SHARDS = {0: [0, 2], 1: [1]}
+SHARDS = {0: [0, 2], 1: [1]}  # first run; plan_shards() rebalances on reruns
 PUSH_EVERY = 30 * 60
 
 
@@ -90,11 +90,32 @@ def merge():
     return len(rows)
 
 
+def plan_shards():
+    """A seed already started in results_d64_gpuN.csv stays on GPU N (its checkpoint lives there);
+    finished seeds are dropped; the rest go to the GPU with less work."""
+    done, owner = {}, {}
+    for g in SHARDS:
+        p = EXP / f"results_d64_gpu{g}.csv"
+        if p.exists():
+            for r in csv.DictReader(open(p)):
+                s = int(r["seed"]); owner[s] = g; done[s] = done.get(s, 0) + 1
+    plan = {g: [] for g in SHARDS}
+    for s in (0, 1, 2):
+        if done.get(s, 0) >= 440:
+            continue
+        g = owner.get(s, min(plan, key=lambda k: len(plan[k])))
+        plan[g].append(s)
+    return {g: s for g, s in plan.items() if s}
+
+
 def main():
     ensure_cifar()
+    shards = plan_shards()
+    if not shards:
+        print("All seeds already complete.", flush=True)
     print(sh("nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader"), flush=True)
     procs = {}
-    for gpu, seeds in SHARDS.items():
+    for gpu, seeds in shards.items():
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), ORIGIN_DONORS="64", ORIGIN_OUTPUT_SUFFIX=f"_gpu{gpu}",
                    ORIGIN_CIFAR_DIR=str(DATA), OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2",
                    PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", PYTHONUNBUFFERED="1")
