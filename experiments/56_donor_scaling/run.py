@@ -1,5 +1,5 @@
 """Exp 55: CIFAR-10 model zoo reuse vs scratch. See PROTOCOL.md."""
-import copy, csv, json, sys, time, warnings, os
+import copy, csv, json, sys, time, warnings, os, platform, subprocess, hashlib
 from pathlib import Path
 import numpy as np, torch
 from torch import nn
@@ -242,6 +242,23 @@ def main():
     donor_count = int(os.environ["ORIGIN_DONORS"])
     if donor_count not in (16, 32, 64):
         raise ValueError("ORIGIN_DONORS must be 16, 32 or 64.")
+    gpu_name = torch.cuda.get_device_name(0)
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=HERE, text=True).strip()
+    except Exception:
+        commit = "unavailable"
+    manifest = {
+        "pid": os.getpid(), "hostname": platform.node(), "python": platform.python_version(),
+        "torch": torch.__version__, "cuda_runtime": torch.version.cuda,
+        "cudnn": torch.backends.cudnn.version(), "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+        "logical_cuda_device": torch.cuda.current_device(), "gpu_name": gpu_name,
+        "donor_count": donor_count, "seeds": SEEDS, "git_commit": commit,
+        "dataset_path": str(DATA), "train_npz_bytes": (DATA / "train.npz").stat().st_size,
+        "test_npz_bytes": (DATA / "test.npz").stat().st_size, "started_unix": time.time(),
+    }
+    manifest_path = HERE / f"execution_manifest_d{donor_count}{os.environ.get('ORIGIN_OUTPUT_SUFFIX', '')}.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+    print("EXECUTION AUDIT:", json.dumps(manifest, sort_keys=True), flush=True)
     suffix = os.environ.get("ORIGIN_OUTPUT_SUFFIX", "")
     out = HERE / f"results_d{donor_count}{suffix}.csv"
     diag_path = HERE / f"donor_diagnostics_d{donor_count}{suffix}.json"
