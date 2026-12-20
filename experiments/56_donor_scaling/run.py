@@ -206,8 +206,11 @@ def task_done(rows, seed, fam, pos, neg):
 
 
 def main():
-    out = HERE / "results.csv"
-    diag_path = HERE / "donor_diagnostics.json"
+    donor_count = int(os.environ["ORIGIN_DONORS"])
+    if donor_count not in (16, 32, 64):
+        raise ValueError("ORIGIN_DONORS must be 16, 32 or 64.")
+    out = HERE / f"results_d{donor_count}.csv"
+    diag_path = HERE / f"donor_diagnostics_d{donor_count}.json"
     rows = []
     if out.exists():
         with open(out, newline="") as fh:
@@ -217,6 +220,10 @@ def main():
     for seed in SEEDS:
         t0 = time.time(); rng = np.random.default_rng(seed)
         held = sorted(rng.choice(10, 2, replace=False).tolist()); seen = [c for c in range(10) if c not in held]
+        target_specs = target_tasks(seen, held, np.random.default_rng(1000 + seed))
+        if all(task_done(rows, seed, fam, pos, neg) for fam, (pos, neg) in target_specs):
+            print(f"seed {seed}: all 11 target tasks already checkpointed; skipping donor rebuild", flush=True)
+            continue
         order = rng.permutation(50000); dpool, tpool = order[:30000], order[30000:]
         dpool = dpool[np.isin(ytr[dpool], seen)]
         xd, yd = XTR[torch.tensor(dpool, device=DEV)], ytr[dpool]
@@ -240,8 +247,7 @@ def main():
         print(seed, dg, flush=True)
         resp = {k: (respond(b[0], XTR), respond(b[0], XTE)) for k, b in banks.items()}
         specs = candidates(resp["trained"][0][0].shape[1])
-        trng = np.random.default_rng(1000 + seed)
-        for task_idx, (fam, (pos, neg)) in enumerate(target_tasks(seen, held, trng)):
+        for task_idx, (fam, (pos, neg)) in enumerate(target_specs):
             if task_done(rows, seed, fam, pos, neg):
                 print(f"  seed {seed} {fam} {pos} vs {neg} already checkpointed; skipping", flush=True)
                 continue
@@ -272,7 +278,7 @@ def main():
                     px = xtr[s].reshape(n, -1).astype(np.float32) / 255; pq = xte[q].reshape(len(q), -1).astype(np.float32) / 255
                     res["pixel"] = logcv(px, ys, ep_seed).decision_function(pq)
                     for m, p in res.items():
-                        rows.append(dict(seed=seed, family=fam, pos="+".join(map(str, pos)), neg="+".join(map(str, neg)), n=n, draw=draw,
+                        rows.append(dict(donor_count=donor_count, seed=seed, family=fam, pos="+".join(map(str, pos)), neg="+".join(map(str, neg)), n=n, draw=draw,
                                          method=m, auc=float(roc_auc_score(yq, p)),
                                          extra=(str(list(sol[0])) if m == "compiler" else str(donor) if m == "finetune" else "")))
             write_checkpoint(out, rows)
