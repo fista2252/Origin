@@ -9,7 +9,6 @@ send SIGINT to the workers; rerunning the script reconnects to live workers.
 import csv
 import json
 import os
-import signal
 import subprocess
 import sys
 import time
@@ -107,9 +106,11 @@ def main():
                     active.pop(gpu)
                     readers[gpu].close()
                     count = row_count(EXP / f"results_d32_gpu{gpu}.csv")
-                    if count != EXPECTED[gpu]:
+                    log_text = (BASE / f"exp56_d32_gpu{gpu}.log").read_text(errors="replace")
+                    bad_exit = proc is not None and proc.returncode != 0
+                    if count != EXPECTED[gpu] or bad_exit or "COMPLETE:" not in log_text:
                         raise RuntimeError(
-                            f"GPU {gpu} worker stopped with {count}/{EXPECTED[gpu]} rows. "
+                            f"GPU {gpu} did not finish cleanly: {count}/{EXPECTED[gpu]} rows. "
                             f"Inspect /kaggle/working/exp56_d32_gpu{gpu}.log"
                         )
                     completed.add(gpu)
