@@ -158,6 +158,8 @@ def main():
     try:
         while active:
             for gpu, reader in readers.items():
+                if reader.closed or gpu not in active:
+                    continue
                 for line in reader:
                     print(f"[GPU{gpu}] {line}", end="", flush=True)
             for gpu, (pid, proc) in list(active.items()):
