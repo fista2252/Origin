@@ -111,41 +111,52 @@ def respond(bank, x):
 
 
 
+def _task_key(task):
+    kind, classes = task
+    cls = tuple(sorted(int(x) for x in classes))
+    # A one-class binary super-task is exactly the corresponding OVR task.
+    if kind == "super" and len(cls) == 1:
+        kind = "ovr"
+    return kind, cls
+
+
 def donor_tasks(seen, rng):
-    tasks = [("ovr", {int(c)}) for c in seen]
-
-    for k, s in enumerate(SUPER):
-        s2 = s & set(seen)
-        if 0 < len(s2) < len(seen):
-            tasks.append(("super", s2))
-        else:
-            tasks.append(("ovr", {int(seen[k % len(seen)])}))
-
-    tasks += [
-        ("multi", [
-            int(c) for c in rng.choice(seen, 4, replace=False)
-        ])
-        for _ in range(4)
-    ]
-
     requested = int(os.environ["ORIGIN_DONORS"])
     if requested not in (16, 32, 64):
         raise ValueError("ORIGIN_DONORS must be 16, 32 or 64.")
 
-    while len(tasks) < requested:
-        if len(tasks) % 2 == 0:
-            k = int(rng.integers(2, min(6, len(seen)) + 1))
-            chosen = set(
-                int(c) for c in rng.choice(seen, k, replace=False)
-            )
-            tasks.append(("super", chosen))
-        else:
-            chosen = [
-                int(c) for c in rng.choice(seen, 4, replace=False)
-            ]
-            tasks.append(("multi", chosen))
+    tasks, keys = [], set()
 
-    return tasks[:requested]
+    def add(task):
+        key = _task_key(task)
+        if key not in keys:
+            keys.add(key)
+            tasks.append(task)
+
+    for c in seen:
+        add(("ovr", {int(c)}))
+    for subset in SUPER:
+        chosen = subset & set(seen)
+        if 1 < len(chosen) < len(seen):
+            add(("super", chosen))
+    for _ in range(4):
+        add(("multi", [int(c) for c in rng.choice(seen, 4, replace=False)]))
+
+    attempts = 0
+    while len(tasks) < requested:
+        attempts += 1
+        if attempts > 10000:
+            raise RuntimeError(f"Could only generate {len(tasks)}/{requested} unique donor tasks.")
+        if rng.random() < 0.5:
+            k = int(rng.integers(2, min(6, len(seen)) + 1))
+            chosen = set(int(c) for c in rng.choice(seen, k, replace=False))
+            add(("super", chosen))
+        else:
+            chosen = [int(c) for c in rng.choice(seen, 4, replace=False)]
+            add(("multi", chosen))
+
+    assert len({_task_key(t) for t in tasks}) == requested
+    return tasks
 
 def build_bank(tasks, x, y, seed, kind):
     bank, meta = [], []
@@ -296,7 +307,9 @@ def main():
                     col = int(sup_auc.argmax()); widths = [1 if t != "multi" else 4 for t, _ in banks["trained"][1]]
                     donor = int(np.searchsorted(np.cumsum(widths), col, side="right"))
                     xs_t, xq_t = XTR[torch.tensor(s, device=DEV)], XTE[torch.tensor(q, device=DEV)]
-                    net = copy.deepcopy(banks["trained"][0][donor]); net.head = nn.Linear(128, 1).to(DEV)
+                    net = copy.deepcopy(banks["trained"][0][donor])
+                    torch.manual_seed(ep_seed)
+                    net.head = nn.Linear(128, 1).to(DEV)
                     res["finetune"] = score(train_support(net, xs_t, ys, 60, 5e-4, 5e-3, seed=ep_seed), xq_t)
                     torch.manual_seed(ep_seed)
                     res["scratch"] = score(train_support(Net(1).to(DEV), xs_t, ys, 150, 2e-3, wd=5e-4, seed=ep_seed), xq_t)
@@ -318,10 +331,26 @@ def main():
         print(f"seed {seed} total {time.time()-t0:.0f}s", flush=True)
 
     expected_rows = len(SEEDS) * 11 * 40
-    if len(rows) != expected_rows:
-        print(f"INCOMPLETE: {len(rows)}/{expected_rows} expected rows saved.", flush=True)
-    else:
-        print(f"COMPLETE: {len(rows)} rows verified for {donor_count} donors.", flush=True)
+    keys = [(int(r["seed"]), r["family"], r["pos"], r["neg"], int(r["n"]), int(r["draw"]), r["method"]) for r in rows]
+    if len(keys) != len(set(keys)):
+        raise RuntimeError("Duplicate result keys detected; refusing to mark run complete.")
+    expected = set()
+    for seed in SEEDS:
+        rr = np.random.default_rng(seed)
+        held = sorted(rr.choice(10, 2, replace=False).tolist())
+        seen = [c for c in range(10) if c not in held]
+        for fam, (pos, neg) in target_tasks(seen, held, np.random.default_rng(1000 + seed)):
+            for n in (32, 128):
+                for draw in range(2):
+                    for method in ("compiler", "dense_logit", "feat_probe", "rand_dense", "rand_probe", "unrel_dense", "unrel_probe", "finetune", "scratch", "pixel"):
+                        expected.add((seed, fam, "+".join(map(str, pos)), "+".join(map(str, neg)), n, draw, method))
+    missing = expected - set(keys)
+    extra = set(keys) - expected
+    if len(rows) != expected_rows or missing or extra:
+        raise RuntimeError(f"RESULT VALIDATION FAILED: rows={len(rows)}/{expected_rows}, missing={len(missing)}, extra={len(extra)}")
+    if set(map(str, SEEDS)) - set(map(str, diag.keys())):
+        raise RuntimeError("Donor diagnostics missing one or more requested seeds.")
+    print(f"COMPLETE: {len(rows)} rows; unique task/method coverage and diagnostics verified for {donor_count} donors.", flush=True)
 
 
 if __name__ == "__main__":
