@@ -239,7 +239,7 @@ def main():
             rows = list(csv.DictReader(fh))
         print(f"RESUME: loaded {len(rows)} checkpoint rows", flush=True)
     diag = json.loads(diag_path.read_text()) if diag_path.exists() else {}
-    for seed in SEEDS:
+    for seed_idx, seed in enumerate(SEEDS):
         t0 = time.time(); rng = np.random.default_rng(seed)
         held = sorted(rng.choice(10, 2, replace=False).tolist()); seen = [c for c in range(10) if c not in held]
         target_specs = target_tasks(seen, held, np.random.default_rng(1000 + seed))
@@ -276,7 +276,7 @@ def main():
             q = np.where(np.isin(yte, pos + neg))[0]; yq = np.isin(yte[q], pos).astype(int)
             for n in (32, 128):
                 for draw in range(2):
-                    ep_seed = seed * 100000 + task_idx * 100 + (0 if n == 32 else 10) + draw
+                    ep_seed = seed_idx * 440 + task_idx * 40 + (0 if n == 32 else 20) + draw * 10
                     srng = np.random.default_rng(ep_seed)
                     s = np.concatenate([srng.choice(tpool[np.isin(ytr[tpool], side)], n // 2, replace=False) for side in (pos, neg)])
                     ys = np.isin(ytr[s], pos).astype(int)
