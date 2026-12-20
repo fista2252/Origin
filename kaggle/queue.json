@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "description": "Corrected SFS-021 donor-only meta-prediction rerun plus SFS-022 disjoint-family transfer, SFS-023 broad random held-out compositions, and SFS-025 source-basis ablation.",
+  "batches": [
+    {
+      "id": "sfs-021-corrected",
+      "branch": "research/sfs-021-corrected-meta-prediction",
+      "script": "run_sfs021_corrected.py",
+      "output_dir": "origin_results",
+      "notes": "24 seeds; 7 donor MLPs; predict held-out task weights from 24 support labels using donor-only meta-regression; held-out weights excluded from prediction."
+    },
+    {
+      "id": "sfs-022",
+      "branch": "research/sfs-022-independent-function-families",
+      "script": "run_sfs022.py",
+      "output_dir": "origin_results",
+      "notes": "32 seeds; source sine/tanh/Gaussian/absolute families; target cubic/rational/sawtooth/chirp families; 36 target observations."
+    },
+    {
+      "id": "sfs-023",
+      "branch": "research/sfs-023-random-heldout-compositions",
+      "script": "run_sfs023.py",
+      "output_dir": "origin_results",
+      "notes": "32 seeds x 8 random sequences x depths 2-5; compare source-derived PCA basis with RBF; shared primitives, varied held-out sequences."
+    },
+    {
+      "id": "sfs-025",
+      "branch": "research/sfs-025-source-basis-ablation",
+      "script": "run_sfs025.py",
+      "output_dir": "origin_results",
+      "notes": "48 seeds; compare learned PCA basis, random orthogonal basis, coordinate-shuffled PCA, and RBF baseline."
+    }
+  ],
+  "execution_policy": {
+    "batch_concurrency": 1,
+    "reason": "Run independent experiment batches sequentially to keep Kaggle memory predictable; scripts preserve deterministic seeds and report per-experiment outputs.",
+    "main_branch_write": false,
+    "results_branch_prefix": "results/kaggle-"
+  }
+}
