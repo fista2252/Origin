@@ -8,3 +8,9 @@ seed 1 held [4, 5] banks 770s
   seed 1 A [0] vs [3] checkpointed (200 rows) 1581s
   seed 1 A [2] vs [9] checkpointed (240 rows) 1677s
   seed 1 B [4] vs [2] checkpointed (280 rows) 1777s
+  seed 1 B [4] vs [0] checkpointed (320 rows) 1874s
+  seed 1 B [5] vs [7] checkpointed (360 rows) 1970s
+  seed 1 B [5] vs [1] checkpointed (400 rows) 2065s
+  seed 1 B [4] vs [5] checkpointed (440 rows) 2164s
+seed 1 total 2164s
+COMPLETE: 440 rows; unique task/method coverage and diagnostics verified for 64 donors.
