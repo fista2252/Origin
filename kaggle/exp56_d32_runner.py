@@ -111,7 +111,7 @@ def start_or_attach(gpu, seeds):
     uuid, name = gpu_identity(gpu)
     env = os.environ.copy()
     env.update({
-        "CUDA_VISIBLE_DEVICES": str(gpu),
+        "CUDA_VISIBLE_DEVICES": uuid,
         "ORIGIN_PHYSICAL_GPU_INDEX": str(gpu),
         "ORIGIN_PHYSICAL_GPU_UUID": uuid,
         "ORIGIN_PHYSICAL_GPU_NAME": name,
