@@ -1,0 +1,3 @@
+EXECUTION AUDIT: {"cuda_runtime": "13.0", "cuda_visible_devices": "0", "cudnn": 92700, "dataset_path": "/kaggle/working/origin_cifar10", "donor_count": 64, "git_commit": "294608f28bc3cc522c8cea985f9f31524bd2a67c", "gpu_name": "Tesla T4", "hostname": "c9d24526c43f", "logical_cuda_device": 0, "physical_gpu_index": null, "physical_gpu_name": null, "physical_gpu_uuid": null, "pid": 212, "python": "3.13.16", "seeds": [0, 2], "started_unix": 1797768613.378879, "test_npz_bytes": 28252368, "torch": "2.11.0+cu130", "train_npz_bytes": 141358340}
+seed 0 held [6, 7] banks 749s
+0 {'trained': 0.9029899333333332, 'random': 0.5231334285714286, 'unrel': 0.8020827499999998}
