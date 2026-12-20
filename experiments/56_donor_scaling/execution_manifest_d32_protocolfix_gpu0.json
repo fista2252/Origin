@@ -1,0 +1,24 @@
+{
+  "pid": 534,
+  "hostname": "6075705d3bf3",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "cudnn": 92700,
+  "cuda_visible_devices": "GPU-415efa7a-f418-c25c-3118-00457c324405",
+  "logical_cuda_device": 0,
+  "gpu_name": "Tesla T4",
+  "physical_gpu_index": "0",
+  "physical_gpu_uuid": "GPU-415efa7a-f418-c25c-3118-00457c324405",
+  "physical_gpu_name": "Tesla T4",
+  "donor_count": 32,
+  "seeds": [
+    0,
+    2
+  ],
+  "git_commit": "86208b559e7eecb39eb845e5d7e6ff0253dd46eb",
+  "dataset_path": "/kaggle/working/origin_cifar10",
+  "train_npz_bytes": 141358340,
+  "test_npz_bytes": 28252368,
+  "started_unix": 1797742572.7429001
+}

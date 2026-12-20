@@ -1,0 +1,30 @@
+EXECUTION AUDIT: {"cuda_runtime": "13.0", "cuda_visible_devices": "GPU-415efa7a-f418-c25c-3118-00457c324405", "cudnn": 92700, "dataset_path": "/kaggle/working/origin_cifar10", "donor_count": 32, "git_commit": "86208b559e7eecb39eb845e5d7e6ff0253dd46eb", "gpu_name": "Tesla T4", "hostname": "6075705d3bf3", "logical_cuda_device": 0, "physical_gpu_index": "0", "physical_gpu_name": "Tesla T4", "physical_gpu_uuid": "GPU-415efa7a-f418-c25c-3118-00457c324405", "pid": 534, "python": "3.13.16", "seeds": [0, 2], "started_unix": 1797742572.7429001, "test_npz_bytes": 28252368, "torch": "2.11.0+cu130", "train_npz_bytes": 141358340}
+seed 0 held [6, 7] banks 416s
+0 {'trained': 0.9218064166666666, 'random': 0.5220504976190476, 'unrel': 0.8232737589285714}
+  seed 0 A [8] vs [4, 5] checkpointed (40 rows) 643s
+  seed 0 A [1] vs [2, 3] checkpointed (80 rows) 707s
+  seed 0 A [1] vs [0, 3] checkpointed (120 rows) 772s
+  seed 0 A [4, 8] vs [1, 5] checkpointed (160 rows) 846s
+  seed 0 A [3] vs [1] checkpointed (200 rows) 910s
+  seed 0 A [2, 3] vs [8, 9] checkpointed (240 rows) 977s
+  seed 0 B [6] vs [4] checkpointed (280 rows) 1049s
+  seed 0 B [6] vs [5] checkpointed (320 rows) 1111s
+  seed 0 B [7] vs [2] checkpointed (360 rows) 1178s
+  seed 0 B [7] vs [3] checkpointed (400 rows) 1237s
+  seed 0 B [6] vs [7] checkpointed (440 rows) 1262s
+seed 0 total 1262s
+seed 2 held [2, 7] banks 393s
+2 {'trained': 0.9381490666666665, 'random': 0.480597, 'unrel': 0.8381643999999999}
+  seed 2 A [3, 5] vs [9] checkpointed (480 rows) 566s
+  seed 2 A [5] vs [0, 3] checkpointed (520 rows) 597s
+  seed 2 A [5, 9] vs [6] checkpointed (560 rows) 627s
+  seed 2 A [3, 9] vs [8] checkpointed (600 rows) 655s
+  seed 2 A [0] vs [5] checkpointed (640 rows) 683s
+  seed 2 A [8] vs [6] checkpointed (680 rows) 710s
+  seed 2 B [2] vs [1] checkpointed (720 rows) 736s
+  seed 2 B [2] vs [5] checkpointed (760 rows) 766s
+  seed 2 B [7] vs [1] checkpointed (800 rows) 792s
+  seed 2 B [7] vs [9] checkpointed (840 rows) 820s
+  seed 2 B [2] vs [7] checkpointed (880 rows) 849s
+seed 2 total 849s
+COMPLETE: 880 rows; unique task/method coverage and diagnostics verified for 32 donors.
