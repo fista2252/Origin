@@ -21,7 +21,15 @@ if not compiler_dirs:
 sys.path.insert(0, str(compiler_dirs[0]))
 from compiler import candidates, solve, predict  # noqa: E402
 
-DATA = Path(os.environ["ORIGIN_CIFAR_DIR"])
+data_dir = os.environ.get("ORIGIN_CIFAR_DIR")
+if not data_dir:
+    raise RuntimeError("ORIGIN_CIFAR_DIR is missing; set it to the folder containing train.npz and test.npz.")
+DATA = Path(data_dir)
+for split in ("train", "test"):
+    if not (DATA / f"{split}.npz").is_file():
+        raise FileNotFoundError(f"Missing {DATA / f'{split}.npz'}")
+if not torch.cuda.is_available():
+    raise RuntimeError("CUDA GPU is unavailable. Enable a Kaggle GPU accelerator before running Exp56.")
 DEV = "cuda"
 SEEDS = [int(a) for a in sys.argv[1:]] or [0, 1, 2]
 ANIMAL, MAMMAL4 = {2, 3, 4, 5, 6, 7}, {3, 4, 5, 7}
@@ -35,7 +43,15 @@ def load(split):
 
 
 xtr, ytr = load("train"); xte, yte = load("test")
+if xtr.ndim != 4 or xte.ndim != 4 or xtr.shape[1:] != (32, 32, 3) or xte.shape[1:] != (32, 32, 3):
+    raise ValueError(f"Expected CIFAR-10 NHWC images shaped (N, 32, 32, 3); got train={xtr.shape}, test={xte.shape}.")
+if len(xtr) != 50000 or len(ytr) != 50000:
+    raise ValueError(f"Expected 50,000 CIFAR-10 training images; got x={len(xtr)}, y={len(ytr)}.")
+if len(xte) != len(yte) or set(np.unique(ytr)) != set(range(10)) or set(np.unique(yte)) != set(range(10)):
+    raise ValueError("CIFAR-10 labels or split sizes are invalid; expected all 10 classes in both splits.")
 mean = xtr.reshape(-1, 3).mean(0) / 255; std = xtr.reshape(-1, 3).std(0) / 255
+if np.any(std == 0):
+    raise ValueError("CIFAR-10 channel standard deviation is zero; cannot normalize images.")
 
 
 def to_gpu(x):
@@ -197,12 +213,18 @@ def write_checkpoint(out, rows):
 
 def task_done(rows, seed, fam, pos, neg):
     expected = 40  # 2 support sizes x 2 draws x 10 methods
-    return sum(
+    count = sum(
         int(r["seed"]) == seed and r["family"] == fam
         and r["pos"] == "+".join(map(str, pos))
         and r["neg"] == "+".join(map(str, neg))
         for r in rows
-    ) == expected
+    )
+    if count not in (0, expected):
+        raise RuntimeError(
+            f"Incomplete checkpoint for seed={seed}, task={fam} {pos} vs {neg}: "
+            f"found {count}/{expected} rows. Refusing to duplicate or skip it."
+        )
+    return count == expected
 
 
 def main():
@@ -282,13 +304,21 @@ def main():
                                          method=m, auc=float(roc_auc_score(yq, p)),
                                          extra=(str(list(sol[0])) if m == "compiler" else str(donor) if m == "finetune" else "")))
             write_checkpoint(out, rows)
-            (HERE / "donor_diagnostics.json.tmp").write_text(json.dumps(diag, indent=1))
-            os.replace(HERE / "donor_diagnostics.json.tmp", diag_path)
+            diag_tmp = diag_path.with_suffix(".json.tmp")
+            diag_tmp.write_text(json.dumps(diag, indent=1))
+            os.replace(diag_tmp, diag_path)
             print(f"  seed {seed} {fam} {pos} vs {neg} checkpointed ({len(rows)} rows) {time.time()-t0:.0f}s", flush=True)
         write_checkpoint(out, rows)
-        (HERE / "donor_diagnostics.json.tmp").write_text(json.dumps(diag, indent=1))
-        os.replace(HERE / "donor_diagnostics.json.tmp", diag_path)
+        diag_tmp = diag_path.with_suffix(".json.tmp")
+        diag_tmp.write_text(json.dumps(diag, indent=1))
+        os.replace(diag_tmp, diag_path)
         print(f"seed {seed} total {time.time()-t0:.0f}s", flush=True)
+
+    expected_rows = len(SEEDS) * 11 * 40
+    if len(rows) != expected_rows:
+        print(f"INCOMPLETE: {len(rows)}/{expected_rows} expected rows saved.", flush=True)
+    else:
+        print(f"COMPLETE: {len(rows)} rows verified for {donor_count} donors.", flush=True)
 
 
 if __name__ == "__main__":
