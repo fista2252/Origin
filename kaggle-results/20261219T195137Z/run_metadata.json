@@ -1,0 +1,72 @@
+{
+  "run_id": "20261219T195137Z",
+  "started_utc": "2026-12-19T19:51:37.024690+00:00",
+  "repo": "fista2252/Origin",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "status": "completed",
+  "batches": [
+    {
+      "id": "sfs-021-corrected",
+      "branch": "research/sfs-021-corrected-meta-prediction",
+      "script": "run_sfs021_corrected.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "a50f92d3f86efe331b32221372d2629d15b3c1da",
+      "seconds": 31.64,
+      "produced_files": [
+        "origin_results/sfs021_corrected.csv",
+        "origin_results/sfs021_corrected_summary.json"
+      ],
+      "log_file": "sfs-021-corrected.log",
+      "log_tail": "{\n  \"experiment\": \"SFS-021-corrected\",\n  \"seeds\": 24,\n  \"summary_median_function_nmse\": {\n    \"donor_meta_prediction\": 3.0648006972178554,\n    \"donor_output_ensemble\": 1.1325750149693499\n  },\n  \"prediction_access\": \"held-out weights are not used; 24 target support labels are used for task conditioning\",\n  \"caveat\": \"small same-architecture synthetic meta-learning pilot\",\n  \"seconds\": 30.07\n}\n"
+    },
+    {
+      "id": "sfs-022",
+      "branch": "research/sfs-022-independent-function-families",
+      "script": "run_sfs022.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "9671e85d16e9570d7f1a6031cecc425cc288003b",
+      "seconds": 2.67,
+      "produced_files": [
+        "origin_results/sfs022_summary.json",
+        "origin_results/sfs022.csv"
+      ],
+      "log_file": "sfs-022.log",
+      "log_tail": "{\n  \"experiment\": \"SFS-022\",\n  \"seeds\": 32,\n  \"source_family\": \"sin/tanh/Gaussian/absolute\",\n  \"target_family\": \"cubic/rational/sawtooth/chirp\",\n  \"summary_median_nmse\": {\n    \"pca_source_basis\": 0.0009497214339984526,\n    \"rbf\": 0.003094080395332912,\n    \"polynomial\": 0.0027490109747707273\n  },\n  \"seconds\": 1.14,\n  \"claim_limit\": \"tests transfer across disjoint function families; not neural atom discovery\"\n}\n"
+    },
+    {
+      "id": "sfs-023",
+      "branch": "research/sfs-023-random-heldout-compositions",
+      "script": "run_sfs023.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "5e6dc924e84ec4fc4998fd6eccbb8c3ee43afa38",
+      "seconds": 11.0,
+      "produced_files": [
+        "origin_results/sfs023.csv",
+        "origin_results/sfs023_summary.json"
+      ],
+      "log_file": "sfs-023.log",
+      "log_tail": "{\n  \"experiment\": \"SFS-023\",\n  \"seeds\": 32,\n  \"sequences_per_depth_per_seed\": 8,\n  \"depths\": [\n    2,\n    3,\n    4,\n    5\n  ],\n  \"summary_median_nmse\": {\n    \"2\": {\n      \"pca_source_basis\": 0.02579388506846611,\n      \"rbf\": 0.24934984792919274\n    },\n    \"3\": {\n      \"pca_source_basis\": 0.04663905760019889,\n      \"rbf\": 0.2769613935517291\n    },\n    \"4\": {\n      \"pca_source_basis\": 0.0530179783371572,\n      \"rbf\": 0.27650432332197017\n    },\n    \"5\": {\n      \"pca_source_basis\": 0.06197951123566084,\n      \"rbf\": 0.26114586976047194\n    }\n  },\n  \"seconds\": 9.44,\n  \"claim_limit\": \"synthetic random-composition test; operator primitives remain shared\"\n}\n"
+    },
+    {
+      "id": "sfs-025",
+      "branch": "research/sfs-025-source-basis-ablation",
+      "script": "run_sfs025.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "64a60f4cd15cbfaf3c3c70f9dc77ca93d7f5e6c5",
+      "seconds": 3.36,
+      "produced_files": [
+        "origin_results/sfs025_summary.json",
+        "origin_results/sfs025.csv"
+      ],
+      "log_file": "sfs-025.log",
+      "log_tail": "{\n  \"experiment\": \"SFS-025\",\n  \"seeds\": 48,\n  \"summary_median_nmse\": {\n    \"coordinate_shuffled_pca\": 1.4019502921976756,\n    \"learned_pca\": 0.00045461524129312243,\n    \"random_orthogonal\": 1.3483819184101722,\n    \"rbf\": 0.009340268004401521\n  },\n  \"seconds\": 1.76,\n  \"claim_limit\": \"tests whether learned source basis beats random/shuffled bases on this synthetic task\"\n}\n"
+    }
+  ],
+  "finished_utc": "2026-12-19T19:52:32.702114+00:00",
+  "elapsed_seconds": 55.68
+}

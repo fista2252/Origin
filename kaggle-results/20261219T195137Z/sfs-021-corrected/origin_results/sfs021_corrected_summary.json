@@ -1,0 +1,11 @@
+{
+  "experiment": "SFS-021-corrected",
+  "seeds": 24,
+  "summary_median_function_nmse": {
+    "donor_meta_prediction": 3.0648006972178554,
+    "donor_output_ensemble": 1.1325750149693499
+  },
+  "prediction_access": "held-out weights are not used; 24 target support labels are used for task conditioning",
+  "caveat": "small same-architecture synthetic meta-learning pilot",
+  "seconds": 30.07
+}

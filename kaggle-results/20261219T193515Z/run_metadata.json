@@ -1,0 +1,42 @@
+{
+  "run_id": "20261219T193515Z",
+  "started_utc": "2026-12-19T19:35:15.856892+00:00",
+  "repo": "fista2252/Origin",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "status": "completed",
+  "batches": [
+    {
+      "id": "sfs-016",
+      "branch": "research/sfs-016-source-target-distance",
+      "script": "run_sfs016.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "b6662103a6462e7e6e9584a1917a66562f75ed85",
+      "seconds": 12.2,
+      "produced_files": [
+        "origin_results/sfs016.csv",
+        "origin_results/sfs016_summary.json"
+      ],
+      "log_file": "sfs-016.log",
+      "log_tail": "{\n  \"0\": {\n    \"pca\": 0.16957075628106044,\n    \"rbf\": 0.13151932813197825,\n    \"polynomial\": 0.19976692602886725\n  },\n  \"1\": {\n    \"pca\": 0.1377081359660209,\n    \"rbf\": 0.07873851122391631,\n    \"polynomial\": 0.18387758791503672\n  },\n  \"2\": {\n    \"pca\": 0.09323791217957778,\n    \"rbf\": 0.09695207493688685,\n    \"polynomial\": 0.148428537200415\n  },\n  \"3\": {\n    \"pca\": 0.14227449362366637,\n    \"rbf\": 0.08614251579754631,\n    \"polynomial\": 0.16964648194743875\n  },\n  \"4\": {\n    \"pca\": 0.2566142837302203,\n    \"rbf\": 0.3410044265615225,\n    \"polynomial\": 0.5225938707450188\n  }\n}\n"
+    },
+    {
+      "id": "sfs-017",
+      "branch": "research/sfs-017-unseen-composition-depth",
+      "script": "run_sfs017.py",
+      "status": "completed",
+      "return_code": 0,
+      "source_commit": "4e6a51ae270846ba106273093955fce6dd3a6d76",
+      "seconds": 2.78,
+      "produced_files": [
+        "origin_results/sfs017_summary.json",
+        "origin_results/sfs017.csv"
+      ],
+      "log_file": "sfs-017.log",
+      "log_tail": "{\n  \"1\": {\n    \"pca\": 0.0021082231066519436,\n    \"rbf\": 0.023965839318920233\n  },\n  \"2\": {\n    \"pca\": 0.0489774645164138,\n    \"rbf\": 0.14260374112568094\n  },\n  \"3\": {\n    \"pca\": 0.04540304686577447,\n    \"rbf\": 0.19111375128961483\n  },\n  \"4\": {\n    \"pca\": 0.14831984442246726,\n    \"rbf\": 0.35046121846411193\n  },\n  \"5\": {\n    \"pca\": 0.26445012608025475,\n    \"rbf\": 0.49602161831677194\n  }\n}\n"
+    }
+  ],
+  "finished_utc": "2026-12-19T19:35:34.125274+00:00",
+  "elapsed_seconds": 18.27
+}
