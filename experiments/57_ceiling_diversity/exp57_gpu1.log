@@ -1,0 +1,26 @@
+seeds [1, 3] | n (32, 128, 512, 2048) | 9 libraries | 152 rows per task | resume 0 rows
+seed 1 held [4, 5] 96 donors 732s {'cifar10': 0.9099651875, 'cifar100': 0.8708511942659103, 'svhn': 0.8877995105778663}
+  seed 1 A [0, 6] vs [1, 3] done (152 rows) 1295s
+  seed 1 A [1] vs [3] done (304 rows) 1578s
+  seed 1 A [1] vs [6] done (456 rows) 1809s
+  seed 1 A [0] vs [7, 9] done (608 rows) 2177s
+  seed 1 A [0] vs [3] done (760 rows) 2518s
+  seed 1 A [2] vs [9] done (912 rows) 2811s
+  seed 1 B [4] vs [2] done (1064 rows) 3396s
+  seed 1 B [4] vs [0] done (1216 rows) 3754s
+  seed 1 B [5] vs [7] done (1368 rows) 4247s
+  seed 1 B [5] vs [1] done (1520 rows) 4520s
+  seed 1 B [4] vs [5] done (1672 rows) 4992s
+seed 3 held [0, 7] 96 donors 705s {'cifar10': 0.9167686666666667, 'cifar100': 0.8796866680706384, 'svhn': 0.9147567418337974}
+  seed 3 A [3] vs [5] done (1824 rows) 1431s
+  seed 3 A [4] vs [6, 8] done (1976 rows) 1880s
+  seed 3 A [9] vs [5] done (2128 rows) 2142s
+  seed 3 A [2, 5] vs [8] done (2280 rows) 2411s
+  seed 3 A [6, 8] vs [1, 4] done (2432 rows) 2872s
+  seed 3 A [5, 8] vs [3, 6] done (2584 rows) 3480s
+  seed 3 B [0] vs [6] done (2736 rows) 3799s
+  seed 3 B [0] vs [5] done (2888 rows) 4124s
+  seed 3 B [7] vs [1] done (3040 rows) 4397s
+  seed 3 B [7] vs [5] done (3192 rows) 4769s
+  seed 3 B [0] vs [7] done (3344 rows) 4939s
+COMPLETE: 3344/3344 rows for seeds [1, 3]
