@@ -7,3 +7,7 @@ seed 0 held [6, 7] 96 donors 693s {'cifar10': 0.9028350333333333, 'cifar100': 0.
   seed 0 A [3] vs [1] done (760 rows) 2382s
   seed 0 A [2, 3] vs [8, 9] done (912 rows) 2748s
   seed 0 B [6] vs [4] done (1064 rows) 3208s
+  seed 0 B [6] vs [5] done (1216 rows) 3606s
+  seed 0 B [7] vs [2] done (1368 rows) 4054s
+  seed 0 B [7] vs [3] done (1520 rows) 4538s
+  seed 0 B [6] vs [7] done (1672 rows) 4916s
