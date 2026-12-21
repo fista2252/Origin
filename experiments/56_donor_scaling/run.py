@@ -310,11 +310,7 @@ def main():
         print(seed, dg, flush=True)
         resp = {k: (respond(b[0], XTR), respond(b[0], XTE)) for k, b in banks.items()}
         del xd, xd_perm; torch.cuda.empty_cache()
-        # Chunk the compiler's candidate combinations: identical selection (solve keeps the first
-        # strict minimum across specs), but peak RAM drops from ~15-20 GB to <1 GB at 64 donors.
-        CH = 20000
-        specs = [(ids[i:i + CH], terms[i:i + CH]) for ids, terms in candidates(resp["trained"][0][0].shape[1])
-                 for i in range(0, len(ids), CH)]
+        specs = candidates(resp["trained"][0][0].shape[1])
         for task_idx, (fam, (pos, neg)) in enumerate(target_specs):
             if task_done(rows, seed, fam, pos, neg):
                 print(f"  seed {seed} {fam} {pos} vs {neg} already checkpointed; skipping", flush=True)
@@ -364,6 +360,7 @@ def main():
         del banks, resp, xs_te; gc.collect(); torch.cuda.empty_cache()
 
     expected_rows = len(SEEDS) * 11 * 40
+    rows = [r for r in rows if int(r["seed"]) in SEEDS]  # resumed files may hold other shards' seeds
     keys = [(int(r["seed"]), r["family"], r["pos"], r["neg"], int(r["n"]), int(r["draw"]), r["method"]) for r in rows]
     if len(keys) != len(set(keys)):
         raise RuntimeError("Duplicate result keys detected; refusing to mark run complete.")
