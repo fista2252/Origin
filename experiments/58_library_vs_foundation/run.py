@@ -129,7 +129,7 @@ def extract(part, nparts):
         t0 = time.time()
         m = make_model(name).cuda().eval()
         cfg = timm.data.resolve_model_data_config(m)
-        size = cfg["input_size"][1:]
+        size = (224, 224) if "dinov2" in name else cfg["input_size"][1:]   # built at 224; cfg still says 518
         mean = torch.tensor(cfg["mean"], device="cuda").view(1, 3, 1, 1); std = torch.tensor(cfg["std"], device="cuda").view(1, 3, 1, 1)
         params = sum(p.numel() for p in m.parameters()) / 1e6
         for ds in todo:
@@ -276,7 +276,7 @@ def finetune(part, nparts):
         xs = torch.from_numpy(d["xp"][idx]).cuda(); ys = torch.from_numpy(yp[idx]).cuda()
         torch.manual_seed(draw)
         m = make_model(FOUNDATION, num_classes=int(yp.max() + 1)).cuda().train()
-        cfg = timm.data.resolve_model_data_config(m); size = cfg["input_size"][1:]
+        cfg = timm.data.resolve_model_data_config(m); size = (224, 224) if "dinov2" in FOUNDATION else cfg["input_size"][1:]
         mean = torch.tensor(cfg["mean"], device="cuda").view(1, 3, 1, 1); std = torch.tensor(cfg["std"], device="cuda").view(1, 3, 1, 1)
         head = set(id(p) for p in m.get_classifier().parameters())
         opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if id(p) not in head], "lr": 1e-5},
