@@ -2,3 +2,8 @@ seeds [1, 3] | n (32, 128, 512, 2048) | 9 libraries | 152 rows per task | resume
 seed 1 held [4, 5] 96 donors 732s {'cifar10': 0.9099651875, 'cifar100': 0.8708511942659103, 'svhn': 0.8877995105778663}
   seed 1 A [0, 6] vs [1, 3] done (152 rows) 1295s
   seed 1 A [1] vs [3] done (304 rows) 1578s
+  seed 1 A [1] vs [6] done (456 rows) 1809s
+  seed 1 A [0] vs [7, 9] done (608 rows) 2177s
+  seed 1 A [0] vs [3] done (760 rows) 2518s
+  seed 1 A [2] vs [9] done (912 rows) 2811s
+  seed 1 B [4] vs [2] done (1064 rows) 3396s
