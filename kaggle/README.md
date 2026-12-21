@@ -24,7 +24,7 @@ import os, shutil, subprocess
 os.environ["ORIGIN_GH_TOKEN"] = UserSecretsClient().get_secret("ORIGIN_GH_TOKEN")
 shutil.rmtree("/kaggle/working/origin-runner", ignore_errors=True)
 subprocess.run([
-    "git", "clone", "--depth", "1", "--branch", "infra/kaggle-runner",
+    "git", "clone", "--depth", "1", "--branch", "main",
     "https://github.com/fista2252/Origin.git",
     "/kaggle/working/origin-runner"
 ], check=True)

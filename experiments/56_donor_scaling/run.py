@@ -1,5 +1,5 @@
 """Exp 55: CIFAR-10 model zoo reuse vs scratch. See PROTOCOL.md."""
-import copy, csv, json, sys, time, warnings, os, platform, subprocess, hashlib
+import copy, csv, gc, json, sys, time, warnings, os, platform, subprocess, hashlib
 from pathlib import Path
 import numpy as np, torch
 from torch import nn
@@ -101,13 +101,20 @@ def train_donor(x, y, out, seed, epochs=6):
 
 @torch.no_grad()
 def respond(bank, x):
-    logits, feats = [], []
-    for net in bank:
-        outs_l, outs_f = [], []
+    """Same values as before, but written straight into preallocated host arrays,
+    one donor and one batch at a time. The old version concatenated every donor's
+    features on the GPU first, which needs about twice the memory at 64 donors."""
+    widths = [net.head.out_features for net in bank]
+    L = np.empty((len(x), sum(widths)), np.float32); Fe = np.empty((len(x), 128 * len(bank)), np.float32)
+    col = 0
+    for i, net in enumerate(bank):
+        i0 = 0
         for b in x.split(2048):
-            f = net.body(b); outs_f.append(f); outs_l.append(net.head(f))
-        logits.append(torch.cat(outs_l).clamp(-12, 12)); feats.append(torch.cat(outs_f))
-    return torch.cat(logits, 1).cpu().numpy(), torch.cat(feats, 1).cpu().numpy()
+            f = net.body(b); lo = net.head(f).clamp(-12, 12)
+            L[i0:i0 + len(b), col:col + widths[i]] = lo.cpu().numpy(); Fe[i0:i0 + len(b), 128 * i:128 * (i + 1)] = f.cpu().numpy()
+            i0 += len(b)
+        col += widths[i]
+    return L, Fe
 
 
 
@@ -302,6 +309,7 @@ def main():
         diag[seed] = {"held": held, "donors": banks["trained"][1], "own_task_test_auc_median": dg, "bank_time_s": time.time() - t0}
         print(seed, dg, flush=True)
         resp = {k: (respond(b[0], XTR), respond(b[0], XTE)) for k, b in banks.items()}
+        del xd, xd_perm; torch.cuda.empty_cache()
         specs = candidates(resp["trained"][0][0].shape[1])
         for task_idx, (fam, (pos, neg)) in enumerate(target_specs):
             if task_done(rows, seed, fam, pos, neg):
@@ -349,8 +357,10 @@ def main():
         diag_tmp.write_text(json.dumps(diag, indent=1))
         os.replace(diag_tmp, diag_path)
         print(f"seed {seed} total {time.time()-t0:.0f}s", flush=True)
+        del banks, resp, xs_te; gc.collect(); torch.cuda.empty_cache()
 
     expected_rows = len(SEEDS) * 11 * 40
+    rows = [r for r in rows if int(r["seed"]) in SEEDS]  # resumed files may hold other shards' seeds
     keys = [(int(r["seed"]), r["family"], r["pos"], r["neg"], int(r["n"]), int(r["draw"]), r["method"]) for r in rows]
     if len(keys) != len(set(keys)):
         raise RuntimeError("Duplicate result keys detected; refusing to mark run complete.")
