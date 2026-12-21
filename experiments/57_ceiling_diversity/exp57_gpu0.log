@@ -21,3 +21,6 @@ seed 2 held [2, 7] 96 donors 670s {'cifar10': 0.9141155, 'cifar100': 0.858627934
   seed 2 B [2] vs [1] done (2736 rows) 3154s
   seed 2 B [2] vs [5] done (2888 rows) 3680s
   seed 2 B [7] vs [1] done (3040 rows) 3957s
+  seed 2 B [7] vs [9] done (3192 rows) 4259s
+  seed 2 B [2] vs [7] done (3344 rows) 4716s
+COMPLETE: 3344/3344 rows for seeds [0, 2]
