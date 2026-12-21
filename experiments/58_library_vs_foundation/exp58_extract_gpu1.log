@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14:21:00 extracted resnet50.a1_in1k: {'params_m': 23.508032, 'dim': 2048, 'input': [224, 224], 'sec': 30}
+14:21:36 extracted densenet121.tv_in1k: {'params_m': 6.953856, 'dim': 1024, 'input': [224, 224], 'sec': 36}
+14:22:31 extracted efficientnet_b3.ra2_in1k: {'params_m': 10.696232, 'dim': 1536, 'input': [288, 288], 'sec': 55}
+14:23:18 extracted regnety_032.ra_in1k: {'params_m': 17.923338, 'dim': 1512, 'input': [224, 224], 'sec': 47}
+14:23:57 extracted convnext_tiny.fb_in22k: {'params_m': 27.820128, 'dim': 768, 'input': [224, 224], 'sec': 38}
+Unexpected keys (head.bn.num_batches_tracked, head.bn.bias, head.bn.running_mean, head.bn.running_var, head.bn.weight, head_dist.bn.num_batches_tracked, head_dist.bn.bias, head_dist.bn.running_mean, head_dist.bn.running_var, head_dist.bn.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+14:24:10 extracted levit_256.fb_dist_in1k: {'params_m': 17.865828, 'dim': 512, 'input': [224, 224], 'sec': 13}
+14:25:00 extracted swin_tiny_patch4_window7_224.ms_in1k: {'params_m': 27.519354, 'dim': 768, 'input': [224, 224], 'sec': 50}
+14:26:03 extracted vit_base_patch16_224.augreg2_in21k_ft_in1k: {'params_m': 85.798656, 'dim': 768, 'input': [224, 224], 'sec': 63}
+14:27:10 extracted beitv2_base_patch16_224.in1k_ft_in22k: {'params_m': 85.761984, 'dim': 768, 'input': [224, 224], 'sec': 67}
+14:28:16 extracted vit_base_patch16_clip_224.openai: {'params_m': 85.799424, 'dim': 768, 'input': [224, 224], 'sec': 66}
+14:29:19 extracted vit_base_patch16_siglip_224.webli: {'params_m': 92.884224, 'dim': 768, 'input': [224, 224], 'sec': 63}
+Traceback (most recent call last):
+  File "/kaggle/working/Origin_exp58/experiments/58_library_vs_foundation/run.py", line 312, in <module>
+    {"prep": prep, "extract": extract, "eval": evaluate, "finetune": finetune}[cmd](*args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/kaggle/working/Origin_exp58/experiments/58_library_vs_foundation/run.py", line 142, in extract
+    fs.append(m(norm_batch(xb, size, mean, std)).float().cpu().numpy())
+              ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/vision_transformer.py", line 1308, in forward
+    x = self.forward_features(x, attn_mask=attn_mask, is_causal=is_causal)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/vision_transformer.py", line 1246, in forward_features
+    x = self.patch_embed(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/timm/layers/patch_embed.py", line 121, in forward
+    _assert(H == self.img_size[0], f"Input height ({H}) doesn't match model ({self.img_size[0]}).")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2255, in _assert
+    raise AssertionError(message)
+AssertionError: Input height (518) doesn't match model (224).

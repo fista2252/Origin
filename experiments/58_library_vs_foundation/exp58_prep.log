@@ -1,0 +1,19 @@
+14:18:26 download tanganke/dtd/parquet/default/train/0.parquet
+14:18:33 download tanganke/dtd/parquet/default/test/0.parquet
+14:18:56 saved dtd: 47 classes, pool 1880, test 1880, min pool/class 40
+14:18:56 download tanganke/eurosat/parquet/default/train/0.parquet
+14:18:58 download tanganke/eurosat/parquet/default/test/0.parquet
+14:19:01 saved eurosat: 10 classes, pool 400, test 2000, min pool/class 40
+14:19:01 download tanganke/resisc45/parquet/default/train/0.parquet
+14:19:04 download tanganke/resisc45/parquet/default/test/0.parquet
+14:19:14 saved resisc45: 45 classes, pool 1800, test 2000, min pool/class 40
+14:19:14 download tanganke/gtsrb/parquet/default/train/0.parquet
+14:19:17 download tanganke/gtsrb/parquet/default/test/0.parquet
+14:19:23 saved gtsrb: 43 classes, pool 1720, test 2000, min pool/class 40
+14:19:23 download timm/oxford-iiit-pet/parquet/default/train/0.parquet
+14:19:27 download timm/oxford-iiit-pet/parquet/default/test/0.parquet
+14:19:49 saved pets: 37 classes, pool 1480, test 2000, min pool/class 40
+14:19:49 download marmal88/skin_cancer/parquet/default/validation/0.parquet
+14:19:56 download marmal88/skin_cancer/parquet/default/validation/1.parquet
+14:20:01 download marmal88/skin_cancer/parquet/default/test/0.parquet
+14:20:21 saved skin: 7 classes, pool 265, test 1285, min pool/class 30

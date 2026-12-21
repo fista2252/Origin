@@ -1,0 +1,39 @@
+14:20:45 extracted resnet18.a1_in1k: {'params_m': 11.176512, 'dim': 512, 'input': [224, 224], 'sec': 15}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14:21:10 extracted resnet50.fb_swsl_ig1b_ft_in1k: {'params_m': 23.508032, 'dim': 2048, 'input': [224, 224], 'sec': 25}
+14:21:28 extracted efficientnet_b0.ra_in1k: {'params_m': 4.007548, 'dim': 1280, 'input': [224, 224], 'sec': 18}
+14:21:39 extracted mobilenetv3_large_100.ra_in1k: {'params_m': 4.202032, 'dim': 1280, 'input': [224, 224], 'sec': 11}
+14:22:13 extracted convnext_tiny.fb_in1k: {'params_m': 27.820128, 'dim': 768, 'input': [224, 224], 'sec': 35}
+14:22:51 extracted inception_v3.tv_in1k: {'params_m': 21.785568, 'dim': 2048, 'input': [299, 299], 'sec': 38}
+14:23:13 extracted deit_small_patch16_224.fb_in1k: {'params_m': 21.665664, 'dim': 384, 'input': [224, 224], 'sec': 21}
+14:23:34 extracted vit_small_patch16_224.augreg_in21k_ft_in1k: {'params_m': 21.665664, 'dim': 384, 'input': [224, 224], 'sec': 22}
+14:24:28 extracted vit_base_patch16_224.mae: {'params_m': 85.798656, 'dim': 768, 'input': [224, 224], 'sec': 54}
+14:25:08 extracted eva02_small_patch14_224.mim_in22k: {'params_m': 21.62112, 'dim': 384, 'input': [224, 224], 'sec': 39}
+14:26:02 extracted vit_base_patch16_clip_224.laion2b: {'params_m': 85.799424, 'dim': 768, 'input': [224, 224], 'sec': 55}
+Traceback (most recent call last):
+  File "/kaggle/working/Origin_exp58/experiments/58_library_vs_foundation/run.py", line 312, in <module>
+    {"prep": prep, "extract": extract, "eval": evaluate, "finetune": finetune}[cmd](*args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/kaggle/working/Origin_exp58/experiments/58_library_vs_foundation/run.py", line 142, in extract
+    fs.append(m(norm_batch(xb, size, mean, std)).float().cpu().numpy())
+              ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/vision_transformer.py", line 1308, in forward
+    x = self.forward_features(x, attn_mask=attn_mask, is_causal=is_causal)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/vision_transformer.py", line 1246, in forward_features
+    x = self.patch_embed(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/timm/layers/patch_embed.py", line 121, in forward
+    _assert(H == self.img_size[0], f"Input height ({H}) doesn't match model ({self.img_size[0]}).")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2255, in _assert
+    raise AssertionError(message)
+AssertionError: Input height (518) doesn't match model (224).
