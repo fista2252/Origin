@@ -15,9 +15,11 @@ resnet18.a1_in1k,{"params_m": 11.176512; "dim": 512; "input": [224; 224]; "sec":
 resnet50.a1_in1k,{"params_m": 23.508032; "dim": 2048; "input": [224; 224]; "sec": 30}
 resnet50.fb_swsl_ig1b_ft_in1k,{"params_m": 23.508032; "dim": 2048; "input": [224; 224]; "sec": 25}
 swin_tiny_patch4_window7_224.ms_in1k,{"params_m": 27.519354; "dim": 768; "input": [224; 224]; "sec": 50}
+vit_base_patch14_dinov2.lvd142m,{"params_m": 85.724928; "dim": 768; "input": [224; 224]; "sec": 78}
 vit_base_patch16_224.augreg2_in21k_ft_in1k,{"params_m": 85.798656; "dim": 768; "input": [224; 224]; "sec": 63}
 vit_base_patch16_224.mae,{"params_m": 85.798656; "dim": 768; "input": [224; 224]; "sec": 54}
 vit_base_patch16_clip_224.laion2b,{"params_m": 85.799424; "dim": 768; "input": [224; 224]; "sec": 55}
 vit_base_patch16_clip_224.openai,{"params_m": 85.799424; "dim": 768; "input": [224; 224]; "sec": 66}
 vit_base_patch16_siglip_224.webli,{"params_m": 92.884224; "dim": 768; "input": [224; 224]; "sec": 63}
+vit_small_patch14_dinov2.lvd142m,{"params_m": 21.6288; "dim": 384; "input": [224; 224]; "sec": 24}
 vit_small_patch16_224.augreg_in21k_ft_in1k,{"params_m": 21.665664; "dim": 384; "input": [224; 224]; "sec": 22}

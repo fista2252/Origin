@@ -37,3 +37,5 @@ Traceback (most recent call last):
   File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2255, in _assert
     raise AssertionError(message)
 AssertionError: Input height (518) doesn't match model (224).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14:31:44 extracted vit_small_patch14_dinov2.lvd142m: {'params_m': 21.6288, 'dim': 384, 'input': [224, 224], 'sec': 24}

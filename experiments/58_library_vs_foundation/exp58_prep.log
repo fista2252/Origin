@@ -17,3 +17,9 @@
 14:19:56 download marmal88/skin_cancer/parquet/default/validation/1.parquet
 14:20:01 download marmal88/skin_cancer/parquet/default/test/0.parquet
 14:20:21 saved skin: 7 classes, pool 265, test 1285, min pool/class 30
+14:30:56 reusing /kaggle/working/exp58/data/dtd.npz
+14:30:56 reusing /kaggle/working/exp58/data/eurosat.npz
+14:30:56 reusing /kaggle/working/exp58/data/resisc45.npz
+14:30:56 reusing /kaggle/working/exp58/data/gtsrb.npz
+14:30:56 reusing /kaggle/working/exp58/data/pets.npz
+14:30:56 reusing /kaggle/working/exp58/data/skin.npz
