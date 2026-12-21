@@ -14,5 +14,5 @@ else:
 %run {R}/kaggle/exp57.py
 ~~~
 
-First run downloads CIFAR-100 (~130 MB) and SVHN train (~250 MB) once; CIFAR-10 is reused.
+First run downloads CIFAR-100 (~120 MB) and SVHN train (~135 MB) once; CIFAR-10 is reused.
 Results go to GitHub branch `results/exp57-kaggle` every 30 minutes and at the end. If the session dies, run the cell again.
