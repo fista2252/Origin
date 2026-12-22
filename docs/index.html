@@ -157,6 +157,8 @@ window.ORIGIN_NODES=[
 ['DP','prune','pos','Source-covariance pruning','49–54% lower teacher-logit error than the Gaussian assumption, 5/5 digit seeds.',E+'audits/digits_source_covariance_pruning'],
 ['DT','prune','pos','Second-architecture replication','Precommitted replication passed: 3/3 seeds at 12 units, 2/3 at 24.',E+'audits/digits_covariance_arch_transfer'],
 ['A18','prune','audit','Inference-boundary audit','Arithmetic correct; three seeds are too few for a population claim.',E+'audits/digits_covariance_inference_boundary','DT'],
+['61','transfer','neg','Shared neuron codebook','50 aligned MLPs share no neuron vocabulary and no low-rank subspace in deep layers; SFS closed.',E+'experiments/61_neuron_codebook'],
+['60','transfer','neg','SFS atom suite','1-D atom libraries fail all 7 gates; atoms are only a prior for their own family.',E+'experiments/60_sfs_atoms'],
 ['58','library','pos','24 public models vs one foundation model','Top-3 routing beats best single, DINOv2 linear and fine-tuned DINOv2 on 5/6 datasets (gate ≥4). Stacking all 24: 3/6. Edge vanishes at 25 labels per class.',E+'experiments/58_library_vs_foundation'],
 ['57','library','part','Ceiling and diversity','64 vs 16 donors: −28% error at 2,048 labels. Donors from other datasets do not beat same-domain donors at equal count.',E+'experiments/57_ceiling_diversity'],
 ['56','library','part','16 vs 32 vs 64 CIFAR donors','Dense combiner saturates at about 32 donors with 32 labels; still +0.09–0.12 over scratch.',E+'experiments/56_donor_scaling'],

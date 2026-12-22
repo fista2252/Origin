@@ -51,3 +51,36 @@ Each gate is checked for layers 2 and 3, the deep layers. Layer 1 is in pixel sp
 **Limits and prior work:**
 - Small MLPs on small image datasets. A pass would motivate repeating the test on CNNs and pretrained models; it would not prove the vocabulary is universal.
 - Related prior work: Git Re-Basin (Ainsworth et al. 2023), Entezari et al. 2022, Convergent Learning (Li et al. 2016), Deep Compression (Han et al. 2016).
+
+## Results (Kaggle, 22 Dec 2026): FAIL, no shared neuron vocabulary
+
+2 datasets × 3 populations × 50 MLPs, 2,088 rows. Mean test accuracy: Fashion-MNIST 0.888, CIFAR-10 0.510.
+
+**Accuracy points lost when one deep layer (layer 2 or 3) is replaced:**
+
+| Test | Fashion-MNIST | CIFAR-10 |
+|---|---|---|
+| 1 network, 64 codes for its 256 neurons | −11 to −24 | −22 to −24 |
+| 50 networks, 256 shared codes, aligned | −28 to −53 | −32 to −33 |
+| 50 networks, 256 shared codes, unaligned | −64 to −78 | −38 to −39 |
+| 50 networks, 8,192 shared codes, aligned (64% of 12,800 neurons) | −1 to −2 | −6 to −8 |
+| shared subspace, r = 128 of 257 | — | −6 to −8 |
+| shared subspace, r = 256 (full rank) | — | 0 |
+| 10 unseen networks, codebook from 40 (layer 3, K = 8192) | −29 to −32 | not reached |
+
+- K_needed(1) = 256 for every layer: a single network has no two neurons that can share a code.
+- K_needed grows roughly linearly with the number of networks (growth exponent 0.86–0.90).
+- G1 (ratio ≤ 0.2): 0/6 on both datasets. The best ratio reached is 0.64, and only where any K reaches the 1-point tolerance.
+- G2 (alignment halves K): 0/6.
+- G3 (unseen networks): 0/6.
+- Alignment does reduce the loss at small codebooks (Fashion-MNIST layer 3, 64 codes: −20 aligned vs −75 unaligned), but not nearly enough.
+- The shared-subspace baseline also needs full rank in the deep layers. In the pixel-space first layer, r = 64 is enough, which is already known.
+
+**Run notes:**
+- The Fashion-MNIST populations and CIFAR-10 population 0 ran on commit 97d7dfe, before the subspace baseline was added. The first session crashed in CIFAR-10 population 1, and the rerun pulled 4132885. So subspace rows exist only for CIFAR-10 populations 1–2.
+- The "G0 FAIL" and "G4 2/6" lines printed by `analyze.py` are artifacts, not results. The random codebook is scored only where some K met the tolerance, and wherever it was scored it lost 55–64 points. The two G4 "passes" are Fashion-MNIST cases with no subspace rows.
+
+**Conclusion:**
+- Small MLPs trained from scratch do not converge to shared neuron atoms, either discrete or as a low-dimensional shared subspace. This matches the finding that only 1–5% of GPT-2 neurons are universal (Gurnee et al. 2024).
+- The shared subspace reported for model populations (Kaushik et al. 2025) comes mainly from models fine-tuned from a common pretrained base. Shared structure appears to come from shared pretraining, not from training itself.
+- Under the rule fixed before the run, **SFS is closed as a "new substrate" claim.**

@@ -58,3 +58,35 @@ Extra sweeps: **E_scale** varies library size S ∈ {20, 60, 180, 540} and atoms
 - **Analysis:** run `python analyze.py results.csv`.
 
 **Limits:** synthetic 1-D functions only. Passing would show a transfer effect in a toy setting, not a universal substrate or a method for real models.
+
+## Results (Kaggle, 22 Dec 2026): all gates FAIL
+
+24 seeds, 43,776 rows; about 83 s per seed. `python analyze.py results.csv`.
+
+| Median NMSE | pca | dict | neuron | atom_algebra | mt_finetune | rbf_src | rbf_loo | mlp_scratch |
+|---|---|---|---|---|---|---|---|---|
+| A in-family, n=16 | .014 | .020 | .030 | .158 | .006 | .010 | .008 | .012 |
+| B held-out families, n=16 | 1.10 | .88 | .63 | .68 | .74 | .90 | .51 | .74 |
+| B held-out families, n=32 | .39 | .49 | .29 | .37 | .29 | .30 | .19 | .37 |
+| C composition, n=16 | .086 | .092 | .061 | .209 | .020 | .039 | .041 | .034 |
+
+| Gate | Seeds passed (16/24 needed) |
+|---|---|
+| G1 in-family | 5 |
+| G2 held-out families | 1 |
+| G3 composition | 4 |
+| G4 atom algebra | 2 |
+| G5 neuron vs shuffled | 13 (chance) |
+| G6 vs fine-tuning | 0 |
+| G7 MDL | fail |
+
+Library-size sweep (held-out families, n=32, 24 atoms): learned PCA atoms .53–.75 against random smooth atoms .31–.33. Going from 20 to 540 source functions does not help.
+
+**Independent review (Opus sub-agent) found design flaws. They weaken G2, but do not change the verdict:**
+- Atom methods were tuned on source functions, while `rbf_loo` was tuned by leave-one-out on the target. Against the equally tuned `rbf_src`, neuron atoms tie or win on B (.63 vs .90 at n=16; .29 vs .30 at n=32).
+- PCA components were not weighted by their eigenvalues.
+- G5 is uninformative in 1-D, because a tanh unit is only a shifted sigmoid.
+- G7 counted parameters rather than bits.
+- No extrapolation was scored.
+
+**Conclusion:** in this setting, linear atom libraries are a prior for their own family and nothing more. Ordinary multitask transfer was the strongest learned prior. The review recommended a single real-network test (Exp 61).
