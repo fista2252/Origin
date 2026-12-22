@@ -86,7 +86,7 @@ Evidence snapshot: 22 December 2026 (full record in the [experiment registry](do
 | [transfer/](transfer/README.md) | Zero-example remapping, few-shot controls and standalone exports |
 | [docs/](docs/README.md) | Research history, model catalog, reproduction, current milestones and website |
 
-Start with the [research journey](docs/JOURNEY.md) for the scientific argument, or the [model catalog](docs/MODELS.md) for runnable artifacts.
+Read the [project vision](docs/VISION.md) for the long-term goal. Start with the [research journey](docs/JOURNEY.md) for the scientific argument, or the [model catalog](docs/MODELS.md) for runnable artifacts.
 
 ## Contributing
 

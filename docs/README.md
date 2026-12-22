@@ -2,6 +2,7 @@
 
 | Document | Purpose |
 | --- | --- |
+| [Vision](VISION.md) | Long-term goal, open questions and known limits; not a results page |
 | [Research journey](JOURNEY.md) | Chronological scientific narrative, including unsuccessful approaches |
 | [Model catalog](MODELS.md) | Published models and inference contracts |
 | [Reproduce](REPRODUCE.md) | Setup, verification and rerun commands |
