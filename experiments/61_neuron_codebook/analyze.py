@@ -9,7 +9,7 @@ d = defaultdict(dict)                         # (dataset, rep, layer, mode, spli
 for r in R:
     d[(r["dataset"], int(r["rep"]), int(r["layer"]), r["mode"], r["split"])][(int(r["m"]), int(r["K"]))] = float(r["drop"])
 MMAX = max(int(r["m"]) for r in R if r["mode"] == "random")
-KMAX = max(int(r["K"]) for r in R)
+KMAX = max(int(r["K"]) for r in R if r["mode"] != "subspace")
 
 
 def kneed(key, m):
@@ -36,7 +36,16 @@ for ds, rep in groups:
         print(f"  layer {l}: K_needed aligned " + " ".join(f"m{m}:{ka[m]}" for m in ms) + f" | unaligned m{MMAX}:{ku[MMAX]} m1:{ku[1]}")
         print(f"           ratio K({MMAX})/({MMAX}*K(1)) aligned {ratio:.3f} unaligned {ratio_u:.3f} | growth exponent {slope:.2f}"
               f" | held-out drop at K={kh}: {held} | random-codebook drop: {rnd}")
+        sk = (ds, rep, l, "subspace", "in")
+        rn = kneed(sk, MMAX)
+        cb_bits = math.log2(ka[MMAX]) + 16 if ka[MMAX] < math.inf else math.inf
+        sub_bits = 16 * rn
+        sh = d[(ds, rep, l, "subspace", "held")]
+        sub_held = sh.get((max(m for m, _ in sh), rn), math.nan) if rn < math.inf and sh else math.nan
+        print(f"           bits/neuron: codebook {cb_bits:.1f} (K={ka[MMAX]}) vs shared subspace {sub_bits} (r={rn}, held drop {sub_held})"
+              f" (fp32 original: 32 x (fan-in + 1))")
         if l >= 2:
+            res["G4 codebook beats shared subspace: fewer bits per neuron at <= 1 pt drop (layers 2-3)"].append((ds, cb_bits < sub_bits))
             res["G1 shared codebook: ratio <= 0.2 (layers 2-3)"].append((ds, ratio <= .2))
             res["G2 alignment matters: aligned K <= 0.5 x unaligned K (layers 2-3)"].append((ds, ka[MMAX] <= .5 * (ku[MMAX] if ku[MMAX] < math.inf else 2 * KMAX)))
             res["G3 unseen models fit the codebook: held-out drop <= 2 pt (layers 2-3)"].append((ds, held == held and held <= 2.0))
@@ -51,3 +60,4 @@ for g, v in res.items():
     print(f"  {'PASS' if ok else 'FAIL'}  {g}: " + ", ".join(f"{ds} {p}/{n}" for ds, (p, n) in per.items()))
 print("\nSUMMARY:", ", ".join(f"{g} {'PASS' if ok else 'FAIL'}" for g, ok in summary))
 print("Headline (trained networks share a small neuron vocabulary in deeper layers) needs G1 AND G3.")
+print("Novelty over the known shared-subspace result (Universal Weight Subspace, 2025) additionally needs G4.")

@@ -19,6 +19,7 @@ Exp 60 (1-D toy atoms) failed every gate, and an independent review found design
 - unaligned: the same pipeline without the permutation;
 - random: a codebook of random unit vectors;
 - held-out: a codebook from the first 40 models, applied to 10 models it never saw.
+- **shared weight subspace (main baseline):** the continuous form of the same idea, as in *The Universal Weight Subspace Hypothesis* (Kaushik et al., arXiv 2512.05117, 2025). Every raw neuron [w, b] of the aligned models is projected onto the top-r principal directions of all pooled neurons, with the mean included. This costs r coefficients per neuron (16 bits each), against log2 K + 16 bits for a code ID plus its scale. The shared dictionary (K or r vectors) is stored once and is not counted per neuron for either method.
 
 The comparison that decides the question is a shared codebook against one codebook per model (Deep-Compression-style per-model quantisation). With no shared vocabulary, a shared codebook for 50 models needs about 50 × K_needed(1) codes.
 
@@ -32,10 +33,12 @@ Each gate is checked for layers 2 and 3, the deep layers. Layer 1 is in pixel sp
 | **G1** | K_needed(50) / (50 × K_needed(1)) ≤ 0.2 for aligned models | the shared codebook needs at least 5× fewer codes than separate per-model codebooks |
 | G2 | aligned K_needed(50) ≤ 0.5 × unaligned K_needed(50) | the symmetry removal is what creates the sharing |
 | **G3** | the held-out drop at K = K_needed(50) is at most 2 points | **unseen** networks are already written in the existing vocabulary |
+| **G4** | at a drop of at most 1 point, the codebook uses fewer bits per neuron than the shared subspace (r_needed at m = 50) | discrete atoms add something beyond the published shared-subspace result |
 
 **Headline:** "trained networks share a small neuron vocabulary in deeper layers" needs **G1 and G3** to pass.
 - If G1 passes and G3 fails, the codebook memorises the population rather than describing networks in general.
 - If G1 fails, there is no shared vocabulary at this scale, and SFS should be closed.
+- If G1 and G3 pass but G4 fails, the sharing is real but is already explained by the known shared-subspace result: nothing new, and SFS should be closed as a novelty claim.
 
 `analyze.py` also prints the growth exponent of K_needed against m: an exponent of 1 means no sharing, near 0 means one fixed vocabulary. It also prints bits per neuron, which is log2 K + 16 for a half-precision scale, against 32 × (fan-in + 1) for the original fp32 weights.
 

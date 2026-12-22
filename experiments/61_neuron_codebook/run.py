@@ -21,6 +21,7 @@ EPOCHS = 3 if QUICK else 20
 MS = [1, 2, 4, 8] if QUICK else [1, 2, 5, 10, 25, 50]       # models in the codebook
 KS = [4, 8, 16, 32, 64, 128] if QUICK else [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192]
 HELD = 2 if QUICK else 10                  # held-out models for the generalisation test
+RS = [1, 2, 4, 8, 16] if QUICK else [1, 2, 4, 8, 16, 32, 64, 128, 256]   # subspace ranks
 FIELDS = ["dataset", "rep", "layer", "mode", "m", "K", "split", "n_models", "acc_orig", "acc_q", "drop", "bits_per_neuron"]
 
 
@@ -118,6 +119,19 @@ def quantized_acc(Ws, bs, l, C, models, X, y):
     return accuracy(W2, b2, X, y)
 
 
+@torch.no_grad()
+def subspace_acc(Ws, bs, l, fit_models, models, r, X, y):
+    """Baseline (shared weight subspace): project every raw neuron [w, b] onto the top-r principal directions of the
+    pooled neurons of fit_models (mean included). Costs r coefficients per neuron (16 bits each)."""
+    V = torch.cat([Ws[l], bs[l][:, :, None]], 2)
+    P = V[fit_models].reshape(-1, V.shape[2]); mu = P.mean(0)
+    B = torch.linalg.svd(P - mu, full_matrices=False)[2][:r]              # [r, d]
+    Q = mu + (V[models] - mu) @ B.T @ B
+    W2 = [W[models].clone() for W in Ws]; b2 = [b[models].clone() for b in bs]
+    W2[l], b2[l] = Q[:, :, :-1].contiguous(), Q[:, :, -1].contiguous()
+    return accuracy(W2, b2, X, y)
+
+
 def run(dataset, rep, data):
     t0 = time.time(); rows = []
     Xtr, ytr, Xte, yte = data
@@ -132,7 +146,8 @@ def run(dataset, rep, data):
         o = acc0[models]
         rows.append(dict(dataset=dataset, rep=rep, layer=l + 1, mode=mode, m=m, K=K, split=split, n_models=len(models),
                          acc_orig=round(float(o.mean()), 5), acc_q=round(float(acc.mean()), 5),
-                         drop=round(float((o - acc).mean()) * 100, 3), bits_per_neuron=round(float(np.log2(K)) + 16, 2)))
+                         drop=round(float((o - acc).mean()) * 100, 3),
+                         bits_per_neuron=16 * K if mode == "subspace" else round(float(np.log2(K)) + 16, 2)))
 
     for l in range(3):
         for mode, (W_, b_) in (("aligned", (Wa, ba)), ("unaligned", (Ws, bs))):
@@ -152,6 +167,11 @@ def run(dataset, rep, data):
                 for K in KS:
                     C = kmeans(U[tr].reshape(-1, U.shape[2]), K, rep * 1000 + K + 77)
                     add(l, mode, M - HELD, K, "held", he, quantized_acc(W_, b_, l, C, he, Xt, yt))
+        # baseline: shared weight subspace (K column = r components), aligned models, all M and held-out
+        tr, he, allm = list(range(M - HELD)), list(range(M - HELD, M)), list(range(M))
+        for r in RS:
+            add(l, "subspace", M, r, "in", allm, subspace_acc(Wa, ba, l, allm, allm, r, Xt, yt))
+            add(l, "subspace", M - HELD, r, "held", he, subspace_acc(Wa, ba, l, tr, he, r, Xt, yt))
         # control: random unit codebook, all models
         for K in KS:
             g = torch.Generator().manual_seed(rep * 1000 + K + 99)
