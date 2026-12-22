@@ -1,6 +1,6 @@
 # ORIGIN — agent handoff (canonical)
 
-Updated 19 December 2026. This is the only handoff file. Edit it in place; do not create per-branch copies. Older handoffs are archived in `docs/archive/handoffs/`.
+Updated 22 December 2026. This is the only handoff file. Edit it in place; do not create per-branch copies. Older handoffs are archived in `docs/archive/handoffs/`.
 
 ## Start here
 
@@ -15,6 +15,8 @@ Updated 19 December 2026. This is the only handoff file. Edit it in place; do no
 - Exp 09 pair statistics are settled; use exact sign-flip result A8. Do not re-audit those statistics.
 - Covariance-prior pruning failed its frozen gate; do not tune that heuristic again. Empirical source-input Gram pruning is a separate pruning result.
 - **Model-library track (main positive result, 19 Dec):** exps 47, 50, 51, 53, 54 and 55 show that reusing trained donors through their outputs beats scratch training with few labels. That includes real CIFAR-10 CNNs and unseen classes (exp 55). A dense regularised combiner over all donor outputs is the default on real data; sparse selection only wins in-grammar. Exp 52: weight-space merging fails. Do not repeat these; scale them instead.
+- **Scaling and diversity (exps 56–57, Kaggle):** a same-dataset CIFAR-10 library saturates at ~32 donors with 32 labels but keeps helping with more labels (64 vs 16 donors: −28% unseen-class error at 2,048 labels). Swapping in CIFAR-100/SVHN donors never beats same-domain donors at equal count: relevance matters more than diversity. Small-CNN zoos are now exhausted; do not run more of them.
+- **Library vs one foundation model (exp 58, Kaggle, 22 Dec): gate PASSED.** 24 frozen timm models on 6 image datasets, 5/10/25 shots. Top-3 routing by support-set CV with concatenated features beats the best of (CV-selected single model, DINOv2-B linear, DINOv2-B fine-tuned) on 5/6 datasets, 45/54 paired episodes vs fine-tuning. Stacking all 24 fails (3/6). The edge over fine-tuning is +6.8 points at 5 shots and −0.5 at 25 shots; ~3× inference parameters.
 - XF1 (cross-family transfer, 19 Dec; registered on its branch as "Experiment 53", renumbered to avoid the clash with experiments/53_all_donor_baseline): source-selected 16-atom transfer was GREEN on 7/60 cases; full hand-designed dictionary 42/60; modest MLP 0/60. Transfer used more observations than the comparison methods and still generally lost. This is not atom discovery or H1. See `research/2026-12-19-cross-family-transfer/REPORT.md` on its branch.
 
 ## Current execution blocker
@@ -24,7 +26,8 @@ A fresh runtime check on 19 Dec used Python 3.13.5 on a CPU container with 3 CPU
 ## Next discriminating work
 
 0. **Read `docs/NOVELTY_REVIEW_2026-12-19.md` first.** Results 47–55 confirm published findings, so never present them as discoveries; cite the prior work. The research question is a **mixed-modality** library against adapting one large model, on accuracy per unit of total compute. Required baselines: linear probe on the best single encoder, LoRA, in-context learning with a large multimodal model, LogME/Model Spider rank-then-fuse, RouteFM, AutoGluon-MM, and the most-downloaded model. Verify the review's [M] and unverified citations before publishing.
-0. **Priority, model-library track:** repeat exp 55 with hundreds of real pretrained models from public hubs (vision first, then text). Add a learned router that picks which models to run, scored on accuracy against compute. Add tuned scratch and fine-tuning baselines and more held-out concepts.
+0. **Priority, exp 59:** fine-tune the model the library selects (often SigLIP/CLIP), not a fixed DINOv2, and compare at matched training and inference compute from 5 to 100 labels per class. Reuse `experiments/58_library_vs_foundation` and `kaggle/exp58.py` (Kaggle 2× T4 handles it in ~1 h).
+0. **Then:** a mixed-modality library (image + text + audio models for one task), then hundreds of models with a learned router scored on accuracy against compute.
 1. Restore runtime DNS/network access. Then perform the already-frozen P4 strict-H1 ResNet-18 CIFAR-10 corpus gate: manifest, license/provenance, lineage counts and disjointness, checksums, safe metadata inspection; never deserialize untrusted pickle checkpoints. If P4 fails, reject the corpus and find another small openly licensed corpus. If it passes, run the frozen matched strict-H1 comparison (homogeneous vs heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls and target-trained reference).
 2. Five-bank donor replication is already recorded as experiment 47; do not rerun unless a named reproducibility defect is found.
 3. For the separate H2/atom track, next require a random 16-atom control and equal total source+target query budget, with executable operator contracts and a held-out semantic family. Do not conflate it with H1.

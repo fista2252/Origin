@@ -95,4 +95,12 @@ The trained compiler passed all 96 pair and triple trials at NMSE <0.05, with me
 
 Hold scale. The strongest result tests one synthetic regression domain with a single relevant source bank and a known grammar. The next falsifiable question is whether a small saturating-residual head lowers NMSE on fresh, reserved link groups at the same support budgets while preserving pair and triple accuracy. Compare it against the frozen multilinear baseline and check each head with trained, random, and privileged exact responses. To establish broader V1 readiness, repeat in independent source populations and two additional task families, and measure complete deployment cost at matched quality.
 
+## 10. From synthetic donors to real pretrained libraries (18–22 December)
+
+Experiments 47–54 replicated the donor compiler in five independent banks and moved it to real digits. On real data, one regularised model over all donor outputs tied or beat sparse donor selection, and merging donor weights was 176–275× worse than combining outputs (exp 52). Experiment 55 moved to real CIFAR-10 CNNs: 16 frozen donors beat a scratch CNN with 32 and 128 labels, including on classes no donor had seen. These results confirm published transfer-learning findings ([novelty review](NOVELTY_REVIEW_2026-12-19.md)).
+
+Experiments 56 and 57 ran on Kaggle. A same-dataset library saturated at about 32 donors with 32 labels, but more donors kept helping once there were more labels (−28% unseen-class error from 16 to 64 donors at 2,048 labels). Donors trained on other datasets never beat same-domain donors at equal count. The lesson: relevance matters more than diversity, and tiny same-architecture zoos had nothing more to teach.
+
+Experiment 58 tested ORIGIN's own claim with 24 real public models (CNNs, ViTs, MAE, BEiTv2, EVA02, CLIP, SigLIP, DINOv2) on six image datasets with 5–25 labels per class. Routing each task to the 3 models with the best support-set cross-validation and fusing their features beat the best single model, DINOv2 with a linear probe and fully fine-tuned DINOv2 on 5 of 6 datasets, passing the pre-registered gate. Stacking all 24 models did not pass. The margins are small, the edge over fine-tuning is gone at 25 labels per class, and the library runs about three times the parameters per image. The next test compares the library with fine-tuning the model it selects, at matched compute.
+
 [V1 checklist and thresholds](V1_CHECKLIST.md) · [Dated evidence](PROGRESS.md) · [Handoff](HANDOFF.md)
