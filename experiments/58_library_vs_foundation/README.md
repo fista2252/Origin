@@ -30,3 +30,29 @@
 **Run.** Kaggle 2× T4: see `kaggle/EXP58.md`. Summary: `python analyze.py results.csv`.
 
 **Limitations.** Image only (no cross-modal targets). Most models saw ImageNet-like data, so Pets is not a far target. Fine-tuning hyperparameters are fixed, not tuned per dataset. Parameters, not FLOPs, are the compute proxy.
+
+## Results (Kaggle 2× T4, 6 datasets × 3 shots × 3 draws, 1,782 rows, 2026-12-22)
+
+Mean balanced accuracy over shots (5/10/25) and draws; rerun with `python analyze.py results.csv`.
+
+| Dataset | select_cv | DINOv2 linear | DINOv2 fine-tune | **top3_cv_concat** | stack_all | oracle single |
+|---|---|---|---|---|---|---|
+| DTD | .737 | .713 | .716 | **.752** | .730 | .740 |
+| EuroSAT | .866 | .825 | .850 | **.889** | .909 | .889 |
+| GTSRB | .766 | .453 | .810 | **.794** | .778 | .773 |
+| Pets | .912 | .923 | .911 | **.934** | .939 | .924 |
+| RESISC45 | .853 | .767 | .820 | **.874** | .873 | .859 |
+| Skin | .543 | .512 | .564 | **.580** | .548 | .569 |
+
+**Gate.** `top3_cv_concat` beats the best of select_cv / DINOv2 linear / DINOv2 fine-tune on **5/6 datasets: PASS** (loses on GTSRB, −0.015). `stack_all` wins 3/6: FAIL.
+
+Paired episodes (54): top3 beats select_cv 50/54 (+0.025), DINOv2 linear 53/54 (+0.105), DINOv2 fine-tune 45/54 (+0.026), oracle single 47/54 (+0.012). Versus fine-tuning by shot: 5-shot 18/18 (+0.068), 10-shot 14/18 (+0.015), 25-shot 13/18 (−0.005; fine-tune wins GTSRB .948 vs .862).
+
+Findings:
+
+1. Routing to a few relevant models and fusing them beats picking or adapting one model with few labels, and beats even the oracle best single model: fusion adds information.
+2. Fusing all 24 does not pass: relevance-based selection matters (as in Exp 57).
+3. The edge over fine-tuning shrinks with labels and is gone at 25 shots on average.
+4. Cost: top3 runs ~264M parameters per image vs 86M (≈3× inference); training is three ridge fits vs 300 backprop steps.
+
+Verdict: POS (gate passed), small margins. Caveats: the fine-tuned baseline is DINOv2, not the model selection prefers (SigLIP/CLIP); 3 draws; image only; Pets is near ImageNet. Next: fine-tune the selected model and compare at matched compute; cross-modal targets.
