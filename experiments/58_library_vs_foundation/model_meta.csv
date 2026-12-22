@@ -1,0 +1,25 @@
+model,json
+beitv2_base_patch16_224.in1k_ft_in22k,{"params_m": 85.761984; "dim": 768; "input": [224; 224]; "sec": 67}
+convnext_tiny.fb_in1k,{"params_m": 27.820128; "dim": 768; "input": [224; 224]; "sec": 35}
+convnext_tiny.fb_in22k,{"params_m": 27.820128; "dim": 768; "input": [224; 224]; "sec": 38}
+deit_small_patch16_224.fb_in1k,{"params_m": 21.665664; "dim": 384; "input": [224; 224]; "sec": 21}
+densenet121.tv_in1k,{"params_m": 6.953856; "dim": 1024; "input": [224; 224]; "sec": 36}
+efficientnet_b0.ra_in1k,{"params_m": 4.007548; "dim": 1280; "input": [224; 224]; "sec": 18}
+efficientnet_b3.ra2_in1k,{"params_m": 10.696232; "dim": 1536; "input": [288; 288]; "sec": 55}
+eva02_small_patch14_224.mim_in22k,{"params_m": 21.62112; "dim": 384; "input": [224; 224]; "sec": 39}
+inception_v3.tv_in1k,{"params_m": 21.785568; "dim": 2048; "input": [299; 299]; "sec": 38}
+levit_256.fb_dist_in1k,{"params_m": 17.865828; "dim": 512; "input": [224; 224]; "sec": 13}
+mobilenetv3_large_100.ra_in1k,{"params_m": 4.202032; "dim": 1280; "input": [224; 224]; "sec": 11}
+regnety_032.ra_in1k,{"params_m": 17.923338; "dim": 1512; "input": [224; 224]; "sec": 47}
+resnet18.a1_in1k,{"params_m": 11.176512; "dim": 512; "input": [224; 224]; "sec": 15}
+resnet50.a1_in1k,{"params_m": 23.508032; "dim": 2048; "input": [224; 224]; "sec": 30}
+resnet50.fb_swsl_ig1b_ft_in1k,{"params_m": 23.508032; "dim": 2048; "input": [224; 224]; "sec": 25}
+swin_tiny_patch4_window7_224.ms_in1k,{"params_m": 27.519354; "dim": 768; "input": [224; 224]; "sec": 50}
+vit_base_patch14_dinov2.lvd142m,{"params_m": 85.724928; "dim": 768; "input": [224; 224]; "sec": 78}
+vit_base_patch16_224.augreg2_in21k_ft_in1k,{"params_m": 85.798656; "dim": 768; "input": [224; 224]; "sec": 63}
+vit_base_patch16_224.mae,{"params_m": 85.798656; "dim": 768; "input": [224; 224]; "sec": 54}
+vit_base_patch16_clip_224.laion2b,{"params_m": 85.799424; "dim": 768; "input": [224; 224]; "sec": 55}
+vit_base_patch16_clip_224.openai,{"params_m": 85.799424; "dim": 768; "input": [224; 224]; "sec": 66}
+vit_base_patch16_siglip_224.webli,{"params_m": 92.884224; "dim": 768; "input": [224; 224]; "sec": 63}
+vit_small_patch14_dinov2.lvd142m,{"params_m": 21.6288; "dim": 384; "input": [224; 224]; "sec": 24}
+vit_small_patch16_224.augreg_in21k_ft_in1k,{"params_m": 21.665664; "dim": 384; "input": [224; 224]; "sec": 22}
