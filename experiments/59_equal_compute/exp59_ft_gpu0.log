@@ -1,0 +1,36 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+13:54:43 ft dtd s5 d0 r2 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.6707 (linear 0.6372, exp58 0.6372) loss 0.009 111s
+13:56:24 ft dtd s5 d2 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.6782 (linear 0.6436, exp58 0.6436) loss 0.008 101s
+13:58:05 ft dtd s10 d1 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.7617 (linear 0.7239, exp58 0.7239) loss 0.014 102s
+13:59:50 ft dtd s25 d0 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.7947 (linear 0.7782, exp58 0.7782) loss 0.062 104s
+14:01:30 ft eurosat s5 d0 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.8713 (linear 0.7888, exp58 0.7888) loss 0.001 100s
+14:03:12 ft eurosat s25 d1 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.9464 (linear 0.9050, exp58 0.9050) loss 0.002 101s
+14:04:54 ft pets s10 d0 r0 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.9366 (linear 0.9145, exp58 0.9145) loss 0.006 102s
+14:06:38 ft pets s25 d0 r0 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.9479 (linear 0.9364, exp58 0.9364) loss 0.007 103s
+14:08:22 ft pets s25 d2 r0 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.9508 (linear 0.9377, exp58 0.9377) loss 0.008 104s
+14:09:59 ft skin s5 d2 r0 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.5083 (linear 0.4422, exp58 0.4422) loss 0.001 97s
+14:11:35 ft skin s10 d2 r0 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.6021 (linear 0.5680, exp58 0.5680) loss 0.001 97s
+14:13:13 ft skin s25 d1 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.7331 (linear 0.6663, exp58 0.6663) loss 0.002 98s
+14:14:16 ft eurosat s10 d1 r0 convnext_tiny.fb_in1k: bacc 0.8056 (linear 0.7828, exp58 0.7828) loss 0.020 62s
+14:15:17 ft pets s10 d0 r2 convnext_tiny.fb_in1k: bacc 0.9130 (linear 0.8866, exp58 0.8866) loss 0.143 61s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:16:18 ft eurosat s25 d2 r1 convnext_tiny.fb_in22k: bacc 0.9226 (linear 0.9058, exp58 0.9058) loss 0.009 61s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:17:16 ft skin s10 d1 r2 convnext_tiny.fb_in22k: bacc 0.5195 (linear 0.5479, exp58 0.5478) loss 0.008 58s
+14:17:50 ft skin s10 d0 r0 deit_small_patch16_224.fb_in1k: bacc 0.5060 (linear 0.4792, exp58 0.4792) loss 0.006 34s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:18:17 ft eurosat s5 d0 r0 efficientnet_b0.ra_in1k: bacc 0.4191 (linear 0.8011, exp58 0.8011) loss 0.025 27s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:18:42 ft eurosat s25 d0 r2 efficientnet_b0.ra_in1k: bacc 0.5475 (linear 0.8944, exp58 0.8944) loss 0.253 25s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:20:00 ft eurosat s5 d2 r2 efficientnet_b3.ra2_in1k: bacc 0.5282 (linear 0.7459, exp58 0.7455) loss 0.208 78s
+14:21:18 ft pets s5 d1 r1 regnety_032.ra_in1k: bacc 0.7502 (linear 0.9016, exp58 0.9015) loss 0.069 78s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:21:58 ft eurosat s10 d1 r1 resnet50.fb_swsl_ig1b_ft_in1k: bacc 0.8273 (linear 0.8124, exp58 0.8124) loss 0.001 40s
+14:22:38 ft pets s25 d0 r1 resnet50.fb_swsl_ig1b_ft_in1k: bacc 0.9177 (linear 0.9334, exp58 0.9335) loss 0.019 40s
