@@ -123,3 +123,30 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 /kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
   opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
 15:21:31 ft gtsrb s25 d2 r1 vit_base_patch16_clip_224.openai: bacc 0.9667 (linear 0.7830, exp58 0.7830) loss 0.005 96s
+15:23:04 ft resisc45 s5 d1 r2 vit_base_patch16_clip_224.openai: bacc 0.7906 (linear 0.7892, exp58 0.7892) loss 0.005 93s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:24:37 ft resisc45 s10 d0 r2 vit_base_patch16_clip_224.openai: bacc 0.8601 (linear 0.8235, exp58 0.8235) loss 0.008 94s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:26:11 ft resisc45 s10 d2 r2 vit_base_patch16_clip_224.openai: bacc 0.8626 (linear 0.8156, exp58 0.8156) loss 0.006 94s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:27:48 ft resisc45 s25 d1 r2 vit_base_patch16_clip_224.openai: bacc 0.8955 (linear 0.8716, exp58 0.8716) loss 0.012 97s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:29:17 ft skin s25 d0 r2 vit_base_patch16_clip_224.openai: bacc 0.6919 (linear 0.6131, exp58 0.6131) loss 0.002 89s
+15:30:51 ft dtd s5 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.6793 (linear 0.6638, exp58 0.6638) loss 0.005 94s
+15:32:26 ft dtd s10 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.7559 (linear 0.7484, exp58 0.7484) loss 0.013 95s
+15:34:00 ft dtd s10 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.7654 (linear 0.7516, exp58 0.7516) loss 0.012 95s
+15:35:37 ft dtd s25 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.8027 (linear 0.7840, exp58 0.7840) loss 0.025 97s
+15:37:10 ft eurosat s5 d1 r2 vit_base_patch16_siglip_224.webli: bacc 0.8051 (linear 0.8113, exp58 0.8113) loss 0.000 93s
+15:38:45 ft gtsrb s5 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.8834 (linear 0.7330, exp58 0.7330) loss 0.004 94s
+15:40:19 ft gtsrb s5 d2 r1 vit_base_patch16_siglip_224.webli: bacc 0.8947 (linear 0.7025, exp58 0.7029) loss 0.003 94s
+15:41:54 ft gtsrb s10 d1 r2 vit_base_patch16_siglip_224.webli: bacc 0.9228 (linear 0.7472, exp58 0.7472) loss 0.003 95s
+15:43:31 ft gtsrb s25 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.9564 (linear 0.8260, exp58 0.8260) loss 0.003 97s
+15:45:08 ft gtsrb s25 d2 r2 vit_base_patch16_siglip_224.webli: bacc 0.9554 (linear 0.8319, exp58 0.8319) loss 0.007 97s
+15:46:43 ft resisc45 s5 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.8366 (linear 0.8232, exp58 0.8232) loss 0.005 95s
+15:48:17 ft resisc45 s5 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.8254 (linear 0.8288, exp58 0.8288) loss 0.005 94s
+15:49:52 ft resisc45 s10 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.8630 (linear 0.8474, exp58 0.8474) loss 0.007 95s
+15:51:30 ft resisc45 s25 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.9053 (linear 0.8869, exp58 0.8869) loss 0.033 97s

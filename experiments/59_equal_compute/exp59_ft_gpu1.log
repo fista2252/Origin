@@ -129,3 +129,31 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 /kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
   opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
 15:22:44 ft resisc45 s10 d1 r2 vit_base_patch16_clip_224.openai: bacc 0.8594 (linear 0.8192, exp58 0.8192) loss 0.007 90s
+15:24:15 ft resisc45 s25 d0 r2 vit_base_patch16_clip_224.openai: bacc 0.9093 (linear 0.8746, exp58 0.8746) loss 0.018 92s
+15:25:47 ft resisc45 s25 d2 r2 vit_base_patch16_clip_224.openai: bacc 0.9091 (linear 0.8688, exp58 0.8688) loss 0.019 92s
+15:27:21 ft dtd s5 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.6739 (linear 0.6840, exp58 0.6840) loss 0.006 94s
+15:28:52 ft dtd s5 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.6904 (linear 0.6926, exp58 0.6925) loss 0.006 90s
+15:30:22 ft dtd s10 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.7691 (linear 0.7426, exp58 0.7426) loss 0.007 91s
+15:31:55 ft dtd s25 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.8064 (linear 0.7968, exp58 0.7968) loss 0.023 93s
+15:33:28 ft dtd s25 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.8122 (linear 0.7973, exp58 0.7973) loss 0.048 93s
+15:34:58 ft eurosat s25 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.9275 (linear 0.9038, exp58 0.9038) loss 0.002 90s
+15:36:29 ft gtsrb s5 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.8647 (linear 0.7321, exp58 0.7321) loss 0.003 90s
+15:38:00 ft gtsrb s10 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.9449 (linear 0.7526, exp58 0.7526) loss 0.004 91s
+15:39:31 ft gtsrb s10 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.9432 (linear 0.7522, exp58 0.7522) loss 0.004 91s
+15:41:04 ft gtsrb s25 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.9661 (linear 0.8216, exp58 0.8216) loss 0.005 93s
+15:42:35 ft pets s10 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.9265 (linear 0.9077, exp58 0.9077) loss 0.005 91s
+15:44:06 ft resisc45 s5 d1 r1 vit_base_patch16_siglip_224.webli: bacc 0.8238 (linear 0.8305, exp58 0.8305) loss 0.005 91s
+15:45:37 ft resisc45 s10 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.8723 (linear 0.8549, exp58 0.8549) loss 0.009 91s
+15:47:09 ft resisc45 s10 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.8649 (linear 0.8522, exp58 0.8517) loss 0.008 91s
+15:48:42 ft resisc45 s25 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.9064 (linear 0.8880, exp58 0.8880) loss 0.014 93s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:50:08 ft skin s5 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.4510 (linear 0.4684, exp58 0.4685) loss 0.001 86s
+15:51:35 ft skin s25 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.6786 (linear 0.6396, exp58 0.6396) loss 0.002 87s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:52:20 ft skin s5 d2 r2 vit_small_patch14_dinov2.lvd142m: bacc 0.4452 (linear 0.3500, exp58 0.3500) loss 0.000 45s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:52:53 ft skin s10 d1 r1 vit_small_patch16_224.augreg_in21k_ft_in1k: bacc 0.5328 (linear 0.5397, exp58 0.5396) loss 0.006 33s
+15:52:53 FINETUNE COMPLETE
