@@ -76,6 +76,10 @@ resisc45,5,0,0,vit_base_patch16_siglip_224.webli,92.9,0.83657,0.837,0.82324,0.82
 resisc45,5,2,0,vit_base_patch16_siglip_224.webli,92.9,0.82539,0.8255,0.82883,0.82883,82
 resisc45,10,1,0,vit_base_patch16_siglip_224.webli,92.9,0.863,0.8625,0.84743,0.84743,82
 resisc45,25,0,0,vit_base_patch16_siglip_224.webli,92.9,0.90533,0.9065,0.88687,0.88687,82
+resisc45,25,2,0,vit_base_patch16_siglip_224.webli,92.9,0.9048,0.9065,0.88215,0.88215,82
+skin,5,1,2,vit_base_patch16_siglip_224.webli,92.9,0.50331,0.41167,0.45843,0.45843,81
+skin,25,2,1,vit_base_patch16_siglip_224.webli,92.9,0.68081,0.61245,0.64479,0.64479,81
+skin,10,0,2,vit_small_patch16_224.augreg_in21k_ft_in1k,21.7,0.50457,0.46693,0.52911,0.52911,29
 dtd,5,1,1,beitv2_base_patch16_224.in1k_ft_in22k,85.8,0.63564,0.63564,0.61755,0.61755,85
 dtd,10,0,1,beitv2_base_patch16_224.in1k_ft_in22k,85.8,0.74894,0.74894,0.72287,0.72287,86
 dtd,10,2,1,beitv2_base_patch16_224.in1k_ft_in22k,85.8,0.74787,0.74787,0.7234,0.7234,86

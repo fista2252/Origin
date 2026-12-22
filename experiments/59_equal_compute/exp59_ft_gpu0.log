@@ -150,3 +150,10 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 15:48:17 ft resisc45 s5 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.8254 (linear 0.8288, exp58 0.8288) loss 0.005 94s
 15:49:52 ft resisc45 s10 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.8630 (linear 0.8474, exp58 0.8474) loss 0.007 95s
 15:51:30 ft resisc45 s25 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.9053 (linear 0.8869, exp58 0.8869) loss 0.033 97s
+15:53:07 ft resisc45 s25 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.9048 (linear 0.8821, exp58 0.8821) loss 0.018 97s
+15:54:36 ft skin s5 d1 r2 vit_base_patch16_siglip_224.webli: bacc 0.5033 (linear 0.4584, exp58 0.4584) loss 0.000 89s
+15:56:06 ft skin s25 d2 r1 vit_base_patch16_siglip_224.webli: bacc 0.6808 (linear 0.6448, exp58 0.6448) loss 0.001 90s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:56:38 ft skin s10 d0 r2 vit_small_patch16_224.augreg_in21k_ft_in1k: bacc 0.5046 (linear 0.5291, exp58 0.5291) loss 0.007 32s
+15:56:38 FINETUNE COMPLETE
