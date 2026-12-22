@@ -53,3 +53,4 @@
 14:52:27 eval skin shot 25 draw 1: 32 rows 5s | {'oracle_single': np.float64(0.66628), 'select_cv': np.float64(0.63964), 'select_logme': np.float64(0.66628), 'foundation_linear': np.float64(0.5642), 'top3_cv_concat': np.float64(0.68759), 'top3_logme_concat': np.float64(0.69285), 'all_concat': np.float64(0.63952), 'stack_all': np.float64(0.63699)}
 14:52:32 eval skin shot 25 draw 2: 32 rows 5s | {'oracle_single': np.float64(0.66459), 'select_cv': np.float64(0.65666), 'select_logme': np.float64(0.66459), 'foundation_linear': np.float64(0.60692), 'top3_cv_concat': np.float64(0.68351), 'top3_logme_concat': np.float64(0.70025), 'all_concat': np.float64(0.68465), 'stack_all': np.float64(0.69833)}
 14:52:32 EVAL COMPLETE
+10:00:42 EVAL COMPLETE
