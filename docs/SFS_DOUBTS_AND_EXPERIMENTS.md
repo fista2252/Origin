@@ -2,6 +2,13 @@
 
 This document turns the proposed "atoms below weights" idea into falsifiable questions. A pass on one row does not imply the next row.
 
+## Status (22 Dec 2026): closed as a "new substrate" claim
+
+- **Exp 60 (1-D atom suite):** failed all 7 pre-registered gates. Atoms help only inside their source family (D6 and D11 are confirmed as failures).
+- **Exp 61 (shared neuron codebook across 50 aligned MLPs):** no shared vocabulary and no low-rank shared subspace in deep layers (D3: the vocabulary grows with every network).
+- **What reuse actually comes from:** shared pretraining, which is what the model-library wing exploits.
+- **If this is reopened,** start from pretrained models or adapters, not from networks trained from scratch.
+
 ## Twelve core doubts
 
 | ID | Doubt / alternative explanation | Discriminating experiment | What would count as evidence |
