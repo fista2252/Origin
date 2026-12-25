@@ -49,19 +49,20 @@ Expected predictions: approximately 3, 9 and 15 volts. The exported model runs i
 
 ## Research evidence
 
-> **Status (22 Dec 2026):** ORIGIN's first test of its own claim passed its pre-registered gate. With 5–25 labels per class, routing each task to the top 3 of 24 frozen public models (CNNs, ViTs, CLIP, SigLIP, DINOv2…) and fusing their features beat the best single model, DINOv2 with a linear probe and fully fine-tuned DINOv2 on **5 of 6** image datasets ([exp 58](experiments/58_library_vs_foundation/README.md)). Margins are small (+1 to +2 points), the edge over fine-tuning is gone at 25 labels per class, and the library runs about 3× the parameters per image.
+> **Status (25 Dec 2026): paused.** ORIGIN's main claim did not survive its strongest test. Routing each task to 3 of 24 frozen public models beat fine-tuned DINOv2 on 5 of 6 image datasets ([exp 58](experiments/58_library_vs_foundation/README.md)), but **fine-tuning those same 3 models and averaging them beats the frozen library on 5 of 6** (0.840 vs 0.804 mean balanced accuracy) at the same inference cost ([exp 59](experiments/59_equal_compute/README.md)). The frozen library remains much cheaper to train. [What is closed and what is parked](docs/EXPERIMENT_REGISTRY.md#project-status-paused-25-december-2026).
 >
 > Earlier results **confirm published findings**; they are not new discoveries.
 > - A library of trained models, combined through its outputs, beats training from scratch with few labels, including on real CIFAR-10 CNNs and unseen classes. Prior work: [Luo et al., ICML 2023](https://arxiv.org/abs/2301.12246); [SUR, ECCV 2020](https://arxiv.org/abs/2003.09338).
 > - Combining all models beats picking a few. Prior work: [Hub-Pathway](https://arxiv.org/abs/2206.03726); [ZooD](https://arxiv.org/abs/2210.09236).
 > - Zero-shot weight generation only interpolates. Prior work: [Zeng et al., CVPR 2026](https://arxiv.org/abs/2506.07998).
 >
-> The open research questions are whether the library still wins at **equal compute** against fine-tuning the model it selects, and whether a **mixed-modality** model library beats adapting one large model on accuracy per unit of total compute. We found no prior work on this in a literature review ([`docs/NOVELTY_REVIEW_2026-12-19.md`](docs/NOVELTY_REVIEW_2026-12-19.md)), but that does not prove it is open.
+> One question is worth testing first if work resumes: does the library's **choice of models** help fine-tuning, or would any 3 good models do as well? A **mixed-modality** library is also untested; our literature review found no prior work on it ([`docs/NOVELTY_REVIEW_2026-12-19.md`](docs/NOVELTY_REVIEW_2026-12-19.md)), but that does not prove it is open.
 
 
 | Study | Result | Limitation |
 | --- | --- | --- |
-| [Library vs one foundation model](experiments/58_library_vs_foundation/README.md) | Top-3 routing over 24 public models beats best single model, DINOv2 linear and fine-tuned DINOv2 on 5/6 datasets (mean balanced accuracy 0.804 vs 0.780 / 0.699 / 0.778). Stacking all 24: 3/6. | Image only; 3 draws; ~3× inference parameters; loses to fine-tuning on traffic signs and at 25 labels per class. |
+| [Library vs fine-tuning the same models](experiments/59_equal_compute/README.md) | **Negative.** Fine-tuned top-3 ensemble 0.840, frozen library 0.804, fine-tuned single pick 0.804. The library wins 1/6 datasets against the ensemble and 5/6 against the single pick. | Image only; 3 draws; one untuned fine-tuning recipe; no control for which 3 models are chosen. |
+| [Library vs one foundation model](experiments/58_library_vs_foundation/README.md) | Top-3 routing over 24 public models beats best single model, DINOv2 linear and fine-tuned DINOv2 on 5/6 datasets (mean balanced accuracy 0.804 vs 0.780 / 0.699 / 0.778). Stacking all 24: 3/6. | Image only; 3 draws; ~3× inference parameters; the fine-tuned baseline was too weak (see exp 59). |
 | [SFS atoms: toy and real-network tests](experiments/61_neuron_codebook/README.md) | **Closed (negative).** 1-D atom libraries fail every gate ([exp 60](experiments/60_sfs_atoms/README.md)); 50 independently trained MLPs share no neuron vocabulary and no low-rank subspace in deep layers (exp 61). Shared structure comes from shared pretraining, not from training itself. | Small MLPs on small image datasets; not tested on pretrained models. |
 | [Donor scaling, ceiling and diversity](experiments/57_ceiling_diversity/README.md) | 64 vs 16 CIFAR-10 donors cuts unseen-class error 28% at 2,048 labels; with 32 labels the library saturates at ~32 donors ([56](experiments/56_donor_scaling/README.md)). Donors from CIFAR-100/SVHN never beat same-domain donors at equal count. | One small CNN architecture. |
 | [Real CIFAR-10 model zoo](experiments/55_cifar_model_zoo/README.md) | 16 frozen CNNs beat a scratch CNN at 32 and 128 labels: 6/6 known-class and 6/6 unseen-class cells. +0.06 to +0.10 AUC at 32 labels. | Small CNNs, one dataset, 3 seeds; untuned scratch and fine-tuning baselines. |
@@ -75,7 +76,7 @@ Expected predictions: approximately 3, 9 and 15 volts. The exported model runs i
 | [CSV generator](generator/REAL_RESULTS.md) | Median 97.74% digit accuracy and 0.801 airfoil R² | Strong controls reached 98.87% and 0.878 R². |
 | [Digit transfer](transfer/README.md) | Prime-membership remapping scored 446/450 with zero target membership examples | Source learned all ten digits. Few-shot transfer lost to matched random CNNs. |
 
-Evidence snapshot: 22 December 2026 (full record in the [experiment registry](docs/EXPERIMENT_REGISTRY.md)). Older rows date from 15 December 2026. Results are benchmark-specific and cannot be pooled. The donor compiler emits independently reloadable models with 206,086–309,131 effective parameters. Cross-family transfer, matched lifecycle savings, and integrated V1 readiness remain open. See the [V1 criteria](docs/V1_CHECKLIST.md) and [full evidence record](docs/PROGRESS.md).
+Evidence snapshot: 25 December 2026 (full record in the [experiment registry](docs/EXPERIMENT_REGISTRY.md)). Older rows date from 15 December 2026. Results are benchmark-specific and cannot be pooled. The donor compiler emits independently reloadable models with 206,086–309,131 effective parameters. Cross-family transfer, matched lifecycle savings, and integrated V1 readiness remain open. See the [V1 criteria](docs/V1_CHECKLIST.md) and [full evidence record](docs/PROGRESS.md).
 
 ## Explore the repository
 

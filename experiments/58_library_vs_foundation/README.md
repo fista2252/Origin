@@ -55,4 +55,6 @@ Findings:
 3. The edge over fine-tuning shrinks with labels and is gone at 25 shots on average.
 4. Cost: top3 runs ~264M parameters per image vs 86M (≈3× inference); training is three ridge fits vs 300 backprop steps.
 
-Verdict: POS (gate passed), small margins. Caveats: the fine-tuned baseline is DINOv2, not the model selection prefers (SigLIP/CLIP); 3 draws; image only; Pets is near ImageNet. Next: fine-tune the selected model and compare at matched compute; cross-modal targets.
+Verdict: POS (gate passed), small margins. Caveats: the fine-tuned baseline is DINOv2, not the model selection prefers (SigLIP/CLIP); 3 draws; image only; Pets is near ImageNet.
+
+**Follow-up (Exp 59, 22 Dec 2026): the win over fine-tuning does not hold.** Fine-tuning the same 3 models and averaging them scores .840 against the library's .804 and wins 5/6 datasets. See [Exp 59](../59_equal_compute/README.md).

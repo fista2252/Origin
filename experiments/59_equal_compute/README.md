@@ -43,3 +43,35 @@ How to read the outcomes:
 - 3 draws per cell.
 - Image only.
 - Fine-tuning hyperparameters are not tuned per model, so this gives fine-tuning no per-model advantage.
+
+## Results (Kaggle 2× T4, 162 jobs, 54/54 episodes, 22 December 2026)
+
+**I0 integrity: PASS.** The re-scored linear probe matches Exp 58 within 0.01 in 162/162 jobs (max difference 0.0006).
+
+Mean balanced accuracy over shots and draws:
+
+| Dataset | select_cv | DINOv2 linear | DINOv2 fine-tune | ft_selected | **ft_top3_ensemble** | library (top3_cv_concat) |
+|---|---|---|---|---|---|---|
+| DTD | .737 | .713 | .716 | .749 | **.770** | .752 |
+| EuroSAT | .866 | .825 | .850 | .822 | **.894** | .889 |
+| GTSRB | .766 | .453 | .810 | .926 | **.945** | .794 |
+| Pets | .912 | .923 | .911 | .890 | .928 | **.934** |
+| RESISC45 | .853 | .767 | .820 | .866 | **.891** | .874 |
+| Skin | .543 | .512 | .564 | .574 | **.613** | .580 |
+| **Mean** | .780 | .699 | .778 | .804 | **.840** | .804 |
+
+| Shots | ft_selected | ft_top3_ensemble | library | library wins vs ensemble |
+|---|---|---|---|---|
+| 5 | .728 | **.785** | .751 | 6/18 |
+| 10 | .814 | **.844** | .803 | 2/18 |
+| 25 | .871 | **.892** | .858 | 1/18 |
+
+| Gate | Result |
+|---|---|
+| **G1** library beats ft_top3_ensemble on ≥ 4/6 datasets | **FAIL**, 1/6 (Pets only) |
+| G2 library beats ft_selected on ≥ 4/6 datasets | PASS, 5/6. The means tie at .804 because of a large loss on GTSRB. |
+| G3 at 5 shots, library beats ft_top3_ensemble in ≥ 12/18 episodes | **FAIL**, 6/18 |
+
+**Verdict: NEG.** G1 and G3 both fail, so the reading fixed before the run applies: Exp 58's win over fine-tuning came from a weak baseline. At equal inference cost, fine-tuning the same 3 models beats the frozen library by 3 to 4 points at every shot count. The library still trains far more cheaply (ridge heads only, against 3 × about 78 s of T4 time per task).
+
+**Not shown:** that the library's *selection* causes the .840. Averaging any 3 good fine-tuned models might do as well, and this run has no such control. The deciding test is a fixed trio (DINOv2, CLIP, SigLIP), fine-tuned and averaged on the same 54 episodes.
