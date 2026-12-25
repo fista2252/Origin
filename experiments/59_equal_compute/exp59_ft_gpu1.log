@@ -1,0 +1,159 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+13:54:41 ft dtd s5 d1 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.6356 (linear 0.6176, exp58 0.6176) loss 0.008 110s
+13:56:20 ft dtd s10 d0 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.7489 (linear 0.7229, exp58 0.7229) loss 0.018 98s
+13:57:58 ft dtd s10 d2 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.7479 (linear 0.7234, exp58 0.7234) loss 0.019 98s
+13:59:39 ft dtd s25 d1 r2 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.8000 (linear 0.7718, exp58 0.7718) loss 0.055 101s
+14:01:17 ft eurosat s10 d1 r2 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.8854 (linear 0.8520, exp58 0.8520) loss 0.001 98s
+14:02:55 ft pets s5 d0 r2 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.9242 (linear 0.9033, exp58 0.9033) loss 0.004 98s
+14:04:34 ft pets s10 d1 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.9390 (linear 0.9164, exp58 0.9164) loss 0.005 99s
+14:06:14 ft pets s25 d1 r0 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.9489 (linear 0.9316, exp58 0.9315) loss 0.011 100s
+14:07:48 ft skin s5 d0 r0 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.5168 (linear 0.4517, exp58 0.4517) loss 0.001 94s
+14:09:22 ft skin s10 d0 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.6187 (linear 0.5581, exp58 0.5581) loss 0.001 94s
+14:10:57 ft skin s25 d0 r1 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.7306 (linear 0.6671, exp58 0.6672) loss 0.002 94s
+14:12:31 ft skin s25 d2 r2 beitv2_base_patch16_224.in1k_ft_in22k: bacc 0.7389 (linear 0.6646, exp58 0.6646) loss 0.003 95s
+14:13:38 ft pets s5 d0 r1 convnext_tiny.fb_in1k: bacc 0.8920 (linear 0.8727, exp58 0.8728) loss 0.076 67s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:14:41 ft eurosat s25 d1 r2 convnext_tiny.fb_in22k: bacc 0.9245 (linear 0.9089, exp58 0.9090) loss 0.015 63s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:15:39 ft skin s5 d1 r1 convnext_tiny.fb_in22k: bacc 0.4194 (linear 0.4411, exp58 0.4411) loss 0.006 57s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:16:36 ft skin s10 d2 r1 convnext_tiny.fb_in22k: bacc 0.5236 (linear 0.5068, exp58 0.5068) loss 0.011 57s
+14:17:26 ft eurosat s10 d0 r1 densenet121.tv_in1k: bacc 0.8305 (linear 0.8209, exp58 0.8208) loss 0.020 50s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:17:56 ft eurosat s5 d2 r1 efficientnet_b0.ra_in1k: bacc 0.4086 (linear 0.7405, exp58 0.7405) loss 0.171 30s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:19:14 ft eurosat s5 d0 r2 efficientnet_b3.ra2_in1k: bacc 0.5548 (linear 0.7872, exp58 0.7866) loss 0.049 78s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:20:30 ft pets s5 d1 r0 efficientnet_b3.ra2_in1k: bacc 0.6473 (linear 0.8932, exp58 0.8927) loss 0.100 76s
+14:21:46 ft pets s5 d2 r2 regnety_032.ra_in1k: bacc 0.7612 (linear 0.8952, exp58 0.8952) loss 0.079 75s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:22:23 ft eurosat s10 d2 r0 resnet50.fb_swsl_ig1b_ft_in1k: bacc 0.8385 (linear 0.8372, exp58 0.8371) loss 0.004 38s
+14:23:31 ft eurosat s25 d2 r2 swin_tiny_patch4_window7_224.ms_in1k: bacc 0.9129 (linear 0.8805, exp58 0.8805) loss 0.005 67s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:25:31 ft dtd s10 d1 r2 vit_base_patch14_dinov2.lvd142m: bacc 0.7298 (linear 0.7144, exp58 0.7144) loss 0.005 120s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:27:33 ft dtd s25 d2 r2 vit_base_patch14_dinov2.lvd142m: bacc 0.7883 (linear 0.7681, exp58 0.7681) loss 0.029 122s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:29:33 ft pets s5 d0 r0 vit_base_patch14_dinov2.lvd142m: bacc 0.8858 (linear 0.9108, exp58 0.9108) loss 0.001 119s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:31:32 ft pets s5 d2 r1 vit_base_patch14_dinov2.lvd142m: bacc 0.8684 (linear 0.9068, exp58 0.9068) loss 0.001 119s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:33:32 ft pets s10 d2 r2 vit_base_patch14_dinov2.lvd142m: bacc 0.9175 (linear 0.9282, exp58 0.9282) loss 0.002 120s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:35:34 ft pets s25 d2 r1 vit_base_patch14_dinov2.lvd142m: bacc 0.9380 (linear 0.9338, exp58 0.9338) loss 0.005 122s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:37:28 ft skin s5 d2 r1 vit_base_patch14_dinov2.lvd142m: bacc 0.4003 (linear 0.3462, exp58 0.3462) loss 0.000 114s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:39:23 ft skin s10 d2 r2 vit_base_patch14_dinov2.lvd142m: bacc 0.5576 (linear 0.5158, exp58 0.5158) loss 0.000 114s
+14:40:54 ft pets s5 d2 r0 vit_base_patch16_224.augreg2_in21k_ft_in1k: bacc 0.8690 (linear 0.8725, exp58 0.8725) loss 0.001 91s
+14:42:23 ft pets s10 d1 r0 vit_base_patch16_224.augreg2_in21k_ft_in1k: bacc 0.8996 (linear 0.9057, exp58 0.9057) loss 0.001 89s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:43:54 ft pets s25 d0 r2 vit_base_patch16_224.augreg2_in21k_ft_in1k: bacc 0.9329 (linear 0.9214, exp58 0.9214) loss 0.004 91s
+14:45:24 ft pets s25 d2 r2 vit_base_patch16_224.augreg2_in21k_ft_in1k: bacc 0.9333 (linear 0.9176, exp58 0.9176) loss 0.003 90s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:46:56 ft dtd s5 d2 r2 vit_base_patch16_clip_224.laion2b: bacc 0.6734 (linear 0.6617, exp58 0.6617) loss 0.006 92s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:48:27 ft dtd s25 d0 r2 vit_base_patch16_clip_224.laion2b: bacc 0.7947 (linear 0.7734, exp58 0.7734) loss 0.028 91s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:49:58 ft dtd s25 d2 r1 vit_base_patch16_clip_224.laion2b: bacc 0.7957 (linear 0.7713, exp58 0.7713) loss 0.035 91s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:51:26 ft eurosat s5 d2 r0 vit_base_patch16_clip_224.laion2b: bacc 0.8327 (linear 0.8367, exp58 0.8367) loss 0.001 88s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:52:54 ft eurosat s10 d2 r2 vit_base_patch16_clip_224.laion2b: bacc 0.9190 (linear 0.8922, exp58 0.8922) loss 0.001 88s
+14:54:23 ft eurosat s25 d1 r0 vit_base_patch16_clip_224.laion2b: bacc 0.9425 (linear 0.9264, exp58 0.9264) loss 0.001 88s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:55:51 ft gtsrb s5 d0 r1 vit_base_patch16_clip_224.laion2b: bacc 0.8790 (linear 0.7043, exp58 0.7043) loss 0.003 88s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:57:20 ft gtsrb s5 d2 r0 vit_base_patch16_clip_224.laion2b: bacc 0.8857 (linear 0.6837, exp58 0.6837) loss 0.003 88s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+14:58:49 ft gtsrb s10 d1 r0 vit_base_patch16_clip_224.laion2b: bacc 0.9403 (linear 0.7621, exp58 0.7621) loss 0.003 89s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:00:20 ft gtsrb s25 d0 r1 vit_base_patch16_clip_224.laion2b: bacc 0.9575 (linear 0.8358, exp58 0.8358) loss 0.004 91s
+15:01:51 ft gtsrb s25 d2 r0 vit_base_patch16_clip_224.laion2b: bacc 0.9597 (linear 0.8370, exp58 0.8370) loss 0.004 91s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:03:20 ft resisc45 s5 d1 r0 vit_base_patch16_clip_224.laion2b: bacc 0.8120 (linear 0.8158, exp58 0.8158) loss 0.004 89s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:04:49 ft resisc45 s10 d0 r1 vit_base_patch16_clip_224.laion2b: bacc 0.8722 (linear 0.8640, exp58 0.8640) loss 0.007 89s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:06:19 ft resisc45 s10 d2 r1 vit_base_patch16_clip_224.laion2b: bacc 0.8715 (linear 0.8618, exp58 0.8618) loss 0.006 89s
+15:07:50 ft resisc45 s25 d1 r1 vit_base_patch16_clip_224.laion2b: bacc 0.9109 (linear 0.8933, exp58 0.8933) loss 0.013 91s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:09:15 ft skin s5 d1 r0 vit_base_patch16_clip_224.laion2b: bacc 0.4545 (linear 0.4608, exp58 0.4608) loss 0.001 85s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:10:41 ft skin s25 d2 r0 vit_base_patch16_clip_224.laion2b: bacc 0.6905 (linear 0.6567, exp58 0.6567) loss 0.002 86s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:12:14 ft eurosat s10 d0 r2 vit_base_patch16_clip_224.openai: bacc 0.8385 (linear 0.8194, exp58 0.8194) loss 0.001 93s
+15:13:43 ft gtsrb s5 d1 r2 vit_base_patch16_clip_224.openai: bacc 0.8424 (linear 0.6332, exp58 0.6332) loss 0.003 89s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:15:13 ft gtsrb s10 d0 r2 vit_base_patch16_clip_224.openai: bacc 0.9233 (linear 0.6843, exp58 0.6843) loss 0.005 90s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:16:43 ft gtsrb s10 d2 r2 vit_base_patch16_clip_224.openai: bacc 0.9416 (linear 0.7049, exp58 0.7049) loss 0.003 90s
+15:18:14 ft gtsrb s25 d1 r2 vit_base_patch16_clip_224.openai: bacc 0.9562 (linear 0.7610, exp58 0.7610) loss 0.007 92s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:19:44 ft resisc45 s5 d0 r2 vit_base_patch16_clip_224.openai: bacc 0.8268 (linear 0.7865, exp58 0.7865) loss 0.005 89s
+15:21:14 ft resisc45 s5 d2 r2 vit_base_patch16_clip_224.openai: bacc 0.8304 (linear 0.7779, exp58 0.7779) loss 0.005 89s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:22:44 ft resisc45 s10 d1 r2 vit_base_patch16_clip_224.openai: bacc 0.8594 (linear 0.8192, exp58 0.8192) loss 0.007 90s
+15:24:15 ft resisc45 s25 d0 r2 vit_base_patch16_clip_224.openai: bacc 0.9093 (linear 0.8746, exp58 0.8746) loss 0.018 92s
+15:25:47 ft resisc45 s25 d2 r2 vit_base_patch16_clip_224.openai: bacc 0.9091 (linear 0.8688, exp58 0.8688) loss 0.019 92s
+15:27:21 ft dtd s5 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.6739 (linear 0.6840, exp58 0.6840) loss 0.006 94s
+15:28:52 ft dtd s5 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.6904 (linear 0.6926, exp58 0.6925) loss 0.006 90s
+15:30:22 ft dtd s10 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.7691 (linear 0.7426, exp58 0.7426) loss 0.007 91s
+15:31:55 ft dtd s25 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.8064 (linear 0.7968, exp58 0.7968) loss 0.023 93s
+15:33:28 ft dtd s25 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.8122 (linear 0.7973, exp58 0.7973) loss 0.048 93s
+15:34:58 ft eurosat s25 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.9275 (linear 0.9038, exp58 0.9038) loss 0.002 90s
+15:36:29 ft gtsrb s5 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.8647 (linear 0.7321, exp58 0.7321) loss 0.003 90s
+15:38:00 ft gtsrb s10 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.9449 (linear 0.7526, exp58 0.7526) loss 0.004 91s
+15:39:31 ft gtsrb s10 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.9432 (linear 0.7522, exp58 0.7522) loss 0.004 91s
+15:41:04 ft gtsrb s25 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.9661 (linear 0.8216, exp58 0.8216) loss 0.005 93s
+15:42:35 ft pets s10 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.9265 (linear 0.9077, exp58 0.9077) loss 0.005 91s
+15:44:06 ft resisc45 s5 d1 r1 vit_base_patch16_siglip_224.webli: bacc 0.8238 (linear 0.8305, exp58 0.8305) loss 0.005 91s
+15:45:37 ft resisc45 s10 d0 r0 vit_base_patch16_siglip_224.webli: bacc 0.8723 (linear 0.8549, exp58 0.8549) loss 0.009 91s
+15:47:09 ft resisc45 s10 d2 r0 vit_base_patch16_siglip_224.webli: bacc 0.8649 (linear 0.8522, exp58 0.8517) loss 0.008 91s
+15:48:42 ft resisc45 s25 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.9064 (linear 0.8880, exp58 0.8880) loss 0.014 93s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:50:08 ft skin s5 d0 r1 vit_base_patch16_siglip_224.webli: bacc 0.4510 (linear 0.4684, exp58 0.4685) loss 0.001 86s
+15:51:35 ft skin s25 d1 r0 vit_base_patch16_siglip_224.webli: bacc 0.6786 (linear 0.6396, exp58 0.6396) loss 0.002 87s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:52:20 ft skin s5 d2 r2 vit_small_patch14_dinov2.lvd142m: bacc 0.4452 (linear 0.3500, exp58 0.3500) loss 0.000 45s
+/kaggle/working/Origin_exp59/experiments/59_equal_compute/run.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
+15:52:53 ft skin s10 d1 r1 vit_small_patch16_224.augreg_in21k_ft_in1k: bacc 0.5328 (linear 0.5397, exp58 0.5396) loss 0.006 33s
+15:52:53 FINETUNE COMPLETE

@@ -12,6 +12,24 @@
 
 Status key: **NEG** = ran, gate failed (do not repeat as-is). **POS** = ran, gate passed. **PART** = partial or reduced-scope. **BLOCKED** = not run; blocker stated. **AUDIT** = no new model evidence, a check of existing numbers or source code. **OPEN** = unresolved question.
 
+## Project status: paused (25 December 2026)
+
+The owner paused the project after exp 59. Do not start new experiments unless the owner resumes it.
+
+| Wing | Status | Conclusion, or what is missing |
+|---|---|---|
+| Frozen model library (47, 50, 51, 53–55, 58, 59) | **Closed** | Beats training from scratch with few labels, which was already known. Loses to fine-tuning the same models at equal inference cost (59). |
+| Small-CNN donor scaling (56, 57) | **Closed** | At 32 labels, gains stop at about 32 donors. Relevance matters more than diversity. |
+| SFS atoms, codebooks, shared subspaces (60, 61) | **Closed** | Negative for networks trained from scratch. |
+| Weight-space merging (52, SFS-021) | **Closed** | Far worse than combining outputs. |
+| Checkpoint statistics and trajectories (15–22, 29–32, 37, 41) | **Closed** | Storing the statistics directly is cheaper. |
+| Cross-architecture transfer, circuit compression (43–46) | **Closed** | Gates failed. |
+| Model selection, then fine-tuning | **Open: first test if resumed** | Fine-tune and average a fixed trio (DINOv2, CLIP, SigLIP) on the exp 59 episodes and compare with the library's picks (.840). If the picks do not win, this wing closes too. |
+| H1, weights with zero target data (13, 27, 48) | Parked | Unsupported, not disproven. Never run on a large public checkpoint corpus. |
+| Mixed-modality library, learned router | Parked | Never tested. |
+| Pruning (DP, DT, WC, BC) | Parked | Small positive result on digits only. |
+| Self-evolving topology | Parked | Idea only (`IDEAS_BACKLOG.md`). |
+
 ## Hypothesis status
 
 | Hypothesis | Status |
@@ -121,7 +139,7 @@ Experiment 09 pair statistics, canonical values: 32 labels mean +0.000112823 (7/
 2. **Exp 45–46 raw evidence is missing.** It was in a chat-supplied `ORIGIN_Circuit_45_46.zip`. Upload that ZIP or mark the experiment as summary-only.
 3. **Remote checkpoint access is blocked for the cloud agents only.** On the owner's PC (19 Dec) Hugging Face works: CIFAR-10 was fetched from the `uoft-cs/cifar10` mirror for exp 55, so corpus preflights can run there. Original note: the agent execution environment cannot resolve github.com or Hugging Face. SFS-001 was executable because its public dataset is bundled with scikit-learn; this does not unblock model-zoo checkpoint experiments.
 
-## Next experiments (in priority order)
+## Next experiments (historical list; the project is paused, see Project status above)
 
 1. **ResNet-18 CIFAR-10 corpus preflight (L5)** once remote files can be fetched: manifest, checksums, safe loading of one final checkpoint per seed, then P4. If it passes, run strict H1 with homogeneous/heterogeneous generators, retrieval, aligned interpolation, PCA/ridge, random controls and target-trained reference.
 2. **SFS-002 automatic primitive discovery** as the next self-contained H2 discriminator; freeze a held-out task suite and compare to typed DSL/program-synthesis and symbolic-regression baselines.
@@ -172,7 +190,8 @@ Every branch is preserved as tag `archive/2026-12-20/<branch>`. SFS files that b
 |---|---|---|---|---|
 | 56 | experiments/56_donor_scaling | CIFAR-10 donor library 16 vs 32 vs 64, 3 seeds, exp-55 tasks | Dense combiner AUC at 32 labels: known classes 0.964→0.970→0.970, unseen 0.894→0.902→0.900. Random-donor control keeps rising (0.704→0.724→0.735 unseen). Sparse 3-donor compiler falls with size (unseen 0.861→0.841→0.836). | PART — library still beats scratch (+0.09–0.12); same-dataset library saturates at ~32 donors. d16 ran before the donor-uniqueness fix (829a29d); d32 used the protocol-fix run; d64 ran on Kaggle (2× T4). |
 | 57 | experiments/57_ceiling_diversity | Ceiling + diversity: CIFAR-10 libraries 16/32/64 at 32–2048 labels; mixed libraries with CIFAR-100/SVHN donors; 4 seeds (Kaggle) | Unseen classes, dense: same64 − same16 = +0.019 (n=32) … +0.013 (n=2048), error −28% at 2048. mix32 ≤ same32 everywhere; mix64 ≈ same64. Scratch catches dense at 2048 labels (.969 vs .967); feat_probe .978. | PART — more donors help when labels allow (label bottleneck, not data); off-domain diversity at equal count does not help; relevance matters. One CNN architecture only. |
-| 58 | experiments/58_library_vs_foundation | 24 frozen public timm models (CNN, ViT, MAE, BEiTv2, EVA02, CLIP, SigLIP, DINOv2) on 6 targets (DTD, EuroSAT, RESISC45, GTSRB, Pets, HAM10000), 5/10/25 shots, 3 draws (Kaggle) | top3_cv_concat beats best of select_cv / DINOv2-B linear / DINOv2-B fine-tune on 5/6 datasets (+1.1 to +2.3 balanced-accuracy points; loses GTSRB −1.5). Paired: 45/54 episodes vs fine-tune, 47/54 vs oracle single model. stack_all 3/6. Edge over fine-tune: +6.8 pts at 5-shot, −0.5 at 25-shot. | POS — gate passed (pre-registered ≥4/6); small margins; ~3× inference params; fine-tune baseline is DINOv2, not the selected model. |
+| 58 | experiments/58_library_vs_foundation | 24 frozen public timm models (CNN, ViT, MAE, BEiTv2, EVA02, CLIP, SigLIP, DINOv2) on 6 targets (DTD, EuroSAT, RESISC45, GTSRB, Pets, HAM10000), 5/10/25 shots, 3 draws (Kaggle) | top3_cv_concat beats best of select_cv / DINOv2-B linear / DINOv2-B fine-tune on 5/6 datasets (+1.1 to +2.3 balanced-accuracy points; loses GTSRB −1.5). Paired: 45/54 episodes vs fine-tune, 47/54 vs oracle single model. stack_all 3/6. Edge over fine-tune: +6.8 pts at 5-shot, −0.5 at 25-shot. | POS — gate passed (pre-registered ≥4/6); small margins; ~3× inference params; fine-tune baseline is DINOv2, not the selected model. **Superseded by exp 59: the win over fine-tuning does not hold.** |
+| 59 | experiments/59_equal_compute | Exp 58 library vs fine-tuning the same models it selects, single and 3-model ensemble (equal inference cost); same 54 episodes, 162 fine-tune jobs (Kaggle) | Integrity 162/162. Mean balanced accuracy: ft_top3_ensemble .840, library .804, ft_selected .804, DINOv2 fine-tune .778. G1 FAIL: library beats the ensemble on 1/6 datasets. G2 PASS: beats ft_selected on 5/6. G3 FAIL: 6/18 episodes at 5-shot. | NEG — frozen reuse does not replace fine-tuning. Whether the library's *selection* helps is untested (no fixed-trio control). |
 | 60 | experiments/60_sfs_atoms | SFS atom suite: 1-D functions, PCA / dictionary / neuron / atom-algebra atoms from 180 sources vs RBF, polynomial, scratch MLP and multitask fine-tuning; in-family, held-out families, compositions; 24 seeds (Kaggle) | All 7 gates fail: held-out families 1/24, composition 4/24, beats fine-tuning 0/24. Learned atoms are worse than random atoms out of family (.53 vs .32 NMSE); a 20→540 source library does not help. Review: unequal tuning weakens G2 (vs equally tuned rbf_src, neuron atoms tie). | NEG — atoms are an in-family prior only |
 | 61 | experiments/61_neuron_codebook | K1: shared neuron codebook across 50 aligned MLPs (Fashion-MNIST, CIFAR-10, 3 populations each), spherical k-means on unit incoming vectors, vs per-model codebooks and a shared weight subspace at equal bits (Kaggle) | No shared vocabulary in deep layers: a single network already needs all 256 codes, K grows ~linearly with the number of networks (exponent 0.86–0.90), 256 shared codes lose 28–53 pts, unseen networks lose 29–32 pts. Shared subspace needs full rank in deep layers. G1/G2/G3 0/6 on both datasets. | NEG — SFS closed as a substrate claim |
 | SFS-015 | research/sfs-015-automatic-dictionary-discovery | Automatic dictionary discovery, 30 seeds | Median NMSE: PCA 0.129, RBF 0.179, NMF 0.219, dictionary 0.263, polynomial 0.354, random 1.43 | PART (synthetic) |
